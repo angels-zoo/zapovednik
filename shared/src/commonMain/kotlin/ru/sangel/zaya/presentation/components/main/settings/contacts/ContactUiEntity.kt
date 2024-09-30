@@ -9,4 +9,8 @@ data class ContactUiEntity(
     val favorite: Boolean,
 ) {
     fun toDbEntity(): ContactEntity = ContactEntity(id, name, phoneNumber, favorite)
+
+    companion object {
+        fun dummy() : ContactUiEntity = ContactUiEntity(1, "someName", "123", true)
+    }
 }

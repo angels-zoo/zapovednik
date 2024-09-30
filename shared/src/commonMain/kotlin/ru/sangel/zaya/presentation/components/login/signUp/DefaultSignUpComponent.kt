@@ -75,5 +75,5 @@ class DefaultSignUpComponent(
         onBack.invoke()
     }
 
-    private fun String.isValidEmail(): Boolean = true
+    private fun String.isValidEmail(): Boolean = isNotBlank() && contains("@")
 }
