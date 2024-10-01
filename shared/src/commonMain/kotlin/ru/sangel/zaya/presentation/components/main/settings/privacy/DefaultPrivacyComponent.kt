@@ -50,29 +50,33 @@ class DefaultPrivacyComponent(
     private fun getContactsPreview() {
         coroutineScope.launchWithExceptionHandler {
             val favs = contactsRepository.favorites.first()
-            var outStr = ""
-
-            favs.forEachIndexed { i, item ->
-                if (i > 2) {
-                    return@forEachIndexed
-                }
-                outStr += "${item.name} "
-            }
-            if (favs.size >= 3) {
-                outStr += "и еще ${favs.size - 3}"
-            }
+            val contactsPreviewText = createContactsPreviewText(favs)
             val showLocationTo =
                 appPrefs.getValue(AppPrefs.SHOW_LOCATION_TO, ShowLocationTo.FAVORITES.name).first() ?: ShowLocationTo.FAVORITES.name
 
-            withContext(Dispatchers.Main) {
-                _model.update {
-                    PrivacyComponent.Model(ShowLocationTo.valueOf(showLocationTo), outStr)
-                }
+            _model.update {
+                PrivacyComponent.Model(ShowLocationTo.valueOf(showLocationTo), contactsPreviewText)
             }
         }
     }
 
     override fun onException(error: String?) {
-        TODO()
+        println(error)
+    }
+
+    companion object {
+        const val MAX_DISPLAYED_CONTACTS = 3
+        fun createContactsPreviewText(favContacts : List<ContactUiEntity>) : String {
+            var outStr = ""
+
+            favContacts.forEachIndexed { i, item ->
+                if (i >= MAX_DISPLAYED_CONTACTS) return@forEachIndexed
+                outStr += "${item.name} "
+            }
+            if (favContacts.size >= MAX_DISPLAYED_CONTACTS) {
+                outStr += "и еще ${favContacts.size - MAX_DISPLAYED_CONTACTS}"
+            }
+            return outStr
+        }
     }
 }

@@ -1,7 +1,6 @@
 package ru.sangel.zaya.presentation.components.main
 
 import com.arkivanov.decompose.ComponentContext
-import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
@@ -9,15 +8,14 @@ import com.arkivanov.decompose.router.stack.pushToFront
 import com.arkivanov.decompose.value.Value
 import kotlinx.serialization.Serializable
 import ru.sangel.zaya.MAIN_STACK
-import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.data.device.DeviceRepository
+import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.data.users.UsersRepository
 import ru.sangel.zaya.presentation.components.main.device.DefaultDeviceComponent
 import ru.sangel.zaya.presentation.components.main.device.connect.DefaultConnectDeviceComponent
 import ru.sangel.zaya.presentation.components.main.map.DefaultMapComponent
 import ru.sangel.zaya.presentation.components.main.settings.DefaultSettingsComponent
 
-@OptIn(ExperimentalDecomposeApi::class)
 class DefaultMainComponent(
     private val componentContext: ComponentContext,
     private val usersRepository: UsersRepository,
@@ -73,10 +71,11 @@ class DefaultMainComponent(
                 )
         }
 
-    private fun connectDeviceComponent() =
-        DefaultConnectDeviceComponent(componentContext, deviceRepository) {
-            navigation.pushToFront(MainConfig.Device)
-        }
+    private fun connectDeviceComponent() = DefaultConnectDeviceComponent(
+        deviceRepository = deviceRepository,
+        onConnected = { navigation.pushToFront(MainConfig.Device) },
+        componentContext = componentContext
+    )
 
     private fun mapComponent() = DefaultMapComponent(mapRepository = mapRepository)
 
@@ -88,7 +87,8 @@ class DefaultMainComponent(
             navigation.pushToFront(MainConfig.AddDevice)
         }
 
-    private fun defaultSettingsComponent(componentContext: ComponentContext) = DefaultSettingsComponent(componentContext)
+    private fun defaultSettingsComponent(componentContext: ComponentContext) =
+        DefaultSettingsComponent(componentContext)
 
     @Serializable
     private sealed interface MainConfig {

@@ -11,17 +11,24 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.device.DeviceRepository
+import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.ConnectDeviceEntity
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.coroutineContext
 
 class DefaultConnectDeviceComponent(
-    private val componentContext: ComponentContext,
     private val deviceRepository: DeviceRepository,
     private val onConnected: () -> Unit,
-) : ConnectDeviceComponent,
-    ComponentContext by componentContext {
+    componentContext: ComponentContext,
+    coroutineContext: CoroutineContext = Dispatchers.IO
+) : ConnectDeviceComponent, BaseComponent(componentContext, coroutineContext) {
+
     private val _model = MutableValue(ConnectDeviceComponent.Model(listOf()))
     override val model: Value<ConnectDeviceComponent.Model> = _model
-    private val coroutineScope = CoroutineScope(Dispatchers.IO)
+
+    override fun onException(error: String?) {
+        println(error)
+    }
 
     override fun observeForDevices() {
         coroutineScope.launch {
@@ -60,8 +67,8 @@ class DefaultConnectDeviceComponent(
                             ConnectDeviceEntity(
                                 advertisement.identifier,
                                 advertisement.name ?: "",
-                            ),
-                        ),
+                            )
+                        )
                     )
                 }
             }
