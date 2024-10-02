@@ -58,16 +58,10 @@ fun ConnectDeviceScreen(
     }
 
     LazyColumn(modifier = Modifier.padding(top = paddingValues.calculateTopPadding())) {
-        if (model.list.isEmpty()) item {
-            Text(text = "Поиск устройств...")
-        }
-        items(model.list.toList()) { connectDeviceEntity ->
-            ConnectDeviceItem(
-                connectDeviceEntity = connectDeviceEntity,
-                onClick = {
-                    component.connect(it, smsPermission::launchMultiplePermissionRequest)
-                }
-            )
+        items(model.list.toList()) {
+            ConnectDeviceItem(connectDeviceEntity = it, {
+                component.connect(it, smsPermission::launchMultiplePermissionRequest)
+            })
         }
     }
 }
@@ -79,9 +73,9 @@ fun ConnectDeviceItem(
 ) {
     Column(
         modifier =
-        Modifier.clickable {
-            onClick.invoke(connectDeviceEntity.id)
-        },
+            Modifier.clickable {
+                onClick.invoke(connectDeviceEntity.id)
+            },
     ) {
         Text(connectDeviceEntity.name)
         Text(connectDeviceEntity.id)

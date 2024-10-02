@@ -61,7 +61,7 @@ class DefaultPrivacyComponent(
     }
 
     override fun onException(error: String?) {
-        println(error)
+        TODO("Not yet implemented")
     }
 
     companion object {

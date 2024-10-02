@@ -53,14 +53,14 @@ class DefaultConnectDeviceComponentTest {
     fun `Check new device added to 'available device' list correctly`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
-        val advertisement = advertisementDummy
+        val advertisement = advertisementStub
         whenever(deviceRepository.getAvaliableDevices()).thenReturn(
             flow { emit(advertisement) }
         )
         whenever(deviceRepository.pairedDevices).thenReturn(
             flow { emit(emptyList()) }
         )
-        whenever(deviceRepository.getDeviceFromDb(address = advertisementDummy.identifier)).thenReturn(
+        whenever(deviceRepository.getDeviceFromDb(address = advertisementStub.identifier)).thenReturn(
             null
         )
         component.observeForDevices()
@@ -77,7 +77,7 @@ class DefaultConnectDeviceComponentTest {
     }
 
     companion object {
-        val advertisementDummy
+        val advertisementStub
             get() = object : Advertisement {
                 override val identifier: Identifier get() = "ad Id"
                 override val isConnectable: Boolean? = true

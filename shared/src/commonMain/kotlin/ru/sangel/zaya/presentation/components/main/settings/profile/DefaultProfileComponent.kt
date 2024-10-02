@@ -53,7 +53,7 @@ class DefaultProfileComponent(
     }
 
     override fun onException(error: String?) {
-        println(error)
+        TODO("Not yet implemented")
     }
 
     private val settingsFields

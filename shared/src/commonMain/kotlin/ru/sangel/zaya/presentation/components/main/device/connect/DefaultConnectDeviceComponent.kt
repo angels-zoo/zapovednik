@@ -27,7 +27,7 @@ class DefaultConnectDeviceComponent(
     override val model: Value<ConnectDeviceComponent.Model> = _model
 
     override fun onException(error: String?) {
-        println(error)
+        TODO("Not yet implemented")
     }
 
     override fun observeForDevices() {

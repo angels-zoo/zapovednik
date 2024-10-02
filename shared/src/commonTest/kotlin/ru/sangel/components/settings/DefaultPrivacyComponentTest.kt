@@ -53,7 +53,7 @@ class DefaultPrivacyComponentTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
         whenever(contactsRepository.favorites).thenReturn(
-            flow { emit(listOf(ContactUiEntity.dummy())) }
+            flow { emit(listOf(ContactUiEntity.stub())) }
         )
         whenever(
             appPrefs.getValue(AppPrefs.SHOW_LOCATION_TO, ShowLocationTo.FAVORITES.name)
@@ -61,7 +61,7 @@ class DefaultPrivacyComponentTest {
             flow { emit(ShowLocationTo.FAVORITES.name) }
         )
         advanceUntilIdle()
-        assertEquals("${ContactUiEntity.dummy().name} ", component.model.value.contactsPreview)
+        assertEquals("${ContactUiEntity.stub().name} ", component.model.value.contactsPreview)
     }
 
     @Test
@@ -70,7 +70,7 @@ class DefaultPrivacyComponentTest {
         val component = buildTestComponent(dispatcher)
         val tooLargeListSize = 5
         whenever(contactsRepository.favorites).thenReturn(
-            flow { emit(List(tooLargeListSize) { ContactUiEntity.dummy() }) }
+            flow { emit(List(tooLargeListSize) { ContactUiEntity.stub() }) }
         )
         whenever(
             appPrefs.getValue(AppPrefs.SHOW_LOCATION_TO, ShowLocationTo.FAVORITES.name)
