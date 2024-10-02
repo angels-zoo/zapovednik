@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.checkerframework.checker.regex.qual.Regex
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.States
@@ -75,5 +76,8 @@ class DefaultSignUpComponent(
         onBack.invoke()
     }
 
-    private fun String.isValidEmail(): Boolean = isNotBlank() && contains("@")
+    companion object {
+        fun String.isValidEmail(): Boolean =
+            Regex("^[\\w.А-я]+@([А-я\\w-]+\\.)+[А-я\\w-]{2,4}$").matches(this)
+    }
 }

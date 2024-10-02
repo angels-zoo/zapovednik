@@ -15,6 +15,7 @@ import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent
+import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent.Companion.isValidEmail
 import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
 import ru.sangel.zaya.presentation.entities.States
 import kotlin.test.Test
@@ -116,5 +117,18 @@ class DefaultSignUpComponentTest {
         signUpComponent.onBack()
 
         verify(onBack).invoke()
+    }
+
+    @Test
+    fun `test email validation function`() {
+        val correctEmail1 = "email@gmail.com"
+        val correctEmail2 = "email123@yandex.рф"
+        val incorrectEmail1 = "`~&@yandex.123"
+        val incorrectEmail2 = "мыло"
+
+        assert(correctEmail1.isValidEmail())
+        assert(correctEmail2.isValidEmail())
+        assert(!incorrectEmail1.isValidEmail())
+        assert(!incorrectEmail2.isValidEmail())
     }
 }
