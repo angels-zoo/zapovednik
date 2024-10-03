@@ -24,7 +24,7 @@ import ru.sangel.zaya.presentation.components.main.settings.root.DefaultSettings
 
 class DefaultSettingsComponent(
     private val componentContext: ComponentContext,
-) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent,
+) : SettingsComponent,
     ComponentContext by componentContext,
     KoinComponent {
     private val contactsRepository: ContactsRepository by inject()
@@ -33,7 +33,7 @@ class DefaultSettingsComponent(
     private val context: Context by inject(Context::class.java)
 
     private val navigation = StackNavigation<Config>()
-    override val stack: Value<ChildStack<*, ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child>> =
+    override val stack: Value<ChildStack<*, SettingsComponent.Child>> =
         childStack(
             navigation,
             serializer = Config.serializer(),
@@ -50,20 +50,20 @@ class DefaultSettingsComponent(
     private fun child(
         config: Config,
         componentContext: ComponentContext,
-    ): ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child =
+    ): SettingsComponent.Child =
         when (config) {
             is Config.Root ->
-                ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Root(settingsRootComponent(componentContext))
+                SettingsComponent.Child.Root(settingsRootComponent(componentContext))
 
-            is Config.Account -> ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Account(profileComponent())
-            is Config.About -> ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.About(aboutAppComponent())
-            is Config.Privacy -> ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Privacy(privacyComponent(componentContext))
+            is Config.Account -> SettingsComponent.Child.Account(profileComponent())
+            is Config.About -> SettingsComponent.Child.About(aboutAppComponent())
+            is Config.Privacy -> SettingsComponent.Child.Privacy(privacyComponent(componentContext))
             is Config.Contacts ->
-                ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Contacts(
+                SettingsComponent.Child.Contacts(
                     contactsComponent(componentContext),
                 )
 
-            is Config.Debug -> ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Debug(debugComponent(componentContext))
+            is Config.Debug -> SettingsComponent.Child.Debug(debugComponent(componentContext))
         }
 
     private fun contactsComponent(componentContext: ComponentContext) =
@@ -73,7 +73,7 @@ class DefaultSettingsComponent(
         )
 
     private fun privacyComponent(componentContext: ComponentContext) =
-        DefaultPrivacyComponent(componentContext, contactsRepository, appPrefs)
+        DefaultPrivacyComponent(contactsRepository, appPrefs, componentContext)
 
     private fun settingsRootComponent(componentContext: ComponentContext) =
         DefaultSettingsRootComponent(
