@@ -12,6 +12,7 @@ plugins {
     alias(libs.plugins.googleGmsGoogleServices)
 }
 kotlin {
+
     jvmToolchain(libs.versions.jdk.get().toInt())
 
     androidTarget()
