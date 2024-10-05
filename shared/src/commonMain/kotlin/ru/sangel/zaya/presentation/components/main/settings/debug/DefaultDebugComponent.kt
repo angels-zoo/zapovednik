@@ -15,20 +15,27 @@ import org.koin.core.component.get
 import org.koin.core.component.inject
 import ru.sangel.zaya.data.messages.MessagesRepository
 import ru.sangel.zaya.data.settings.AppPrefs
+import ru.sangel.zaya.presentation.components.BaseComponent
+import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
 import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.presentation.utils.coroutineExceptionHandler
 import ru.sangel.zaya.presentation.utils.showLogToast
+import kotlin.coroutines.CoroutineContext
 
 class DefaultDebugComponent(
     val componentContext: ComponentContext,
+    coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : DebugComponent,
-    KoinComponent,
-    ComponentContext by componentContext {
+    KoinComponent,BaseComponent(componentContext, coroutineContext){
     private val messagesRepository by inject<MessagesRepository>()
     private val appPrefs by inject<AppPrefs>()
 
     private val _model = MutableValue(DebugComponent.Model("", "", true, States.Loaded))
     override val model: Value<DebugComponent.Model> = _model
+
+    override fun onException(error: String?) {
+        TODO("Not yet implemented")
+    }
 
     override suspend fun observeNumbers() {
         withContext(Dispatchers.IO) {
@@ -43,9 +50,9 @@ class DefaultDebugComponent(
         }
     }
 
-    private val coroutineScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    //private val coroutineScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 
-    private val coroutineExceptionHandler =
+    /*private val coroutineExceptionHandler =
         coroutineExceptionHandler {
             println(it)
             _model.update { model1 ->
@@ -54,10 +61,10 @@ class DefaultDebugComponent(
                 )
             }
             get<Context>().showLogToast(it ?: "")
-        }
+        }*/
 
     override fun smsTofavorites() {
-        coroutineScope.launch(coroutineExceptionHandler) {
+        coroutineScope.launchWithExceptionHandler {
             setLoading()
             messagesRepository.sendMessageToFavorites()
             setLoaded()
@@ -72,7 +79,7 @@ class DefaultDebugComponent(
     }
 
     override fun notificationToNear() {
-        coroutineScope.launch(coroutineExceptionHandler) {
+        coroutineScope.launchWithExceptionHandler {
             setLoading()
             messagesRepository.sendMessagesToNearUsers()
             setLoaded()
@@ -84,13 +91,13 @@ class DefaultDebugComponent(
     override fun updateIncomingNumber(number: String) = _model.update { it.copy(incomingPhoneNumber = number) }
 
     override fun saveNumber() {
-        coroutineScope.launch(coroutineExceptionHandler) {
+        coroutineScope.launchWithExceptionHandler {
             appPrefs.setValue(AppPrefs.EMERGENCY_PHONE_NUMBER, model.value.phoneNubmer)
         }
     }
 
     override fun saveIncomingNumber() {
-        coroutineScope.launch(coroutineExceptionHandler) {
+        coroutineScope.launchWithExceptionHandler {
             appPrefs.setValue(
                 AppPrefs.EMERGENCY_INCOMING_PHONE_NUMBER,
                 model.value.incomingPhoneNumber,
@@ -99,7 +106,7 @@ class DefaultDebugComponent(
     }
 
     override fun changeUpdatingNumbers(boolean: Boolean) {
-        coroutineScope.launch(coroutineExceptionHandler) {
+        coroutineScope.launchWithExceptionHandler {
             appPrefs.setValue(AppPrefs.FETCH_EMERGENCY_NUMBERS, boolean)
             _model.update { it.copy(updateNumbers = boolean) }
         }

@@ -4,12 +4,14 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runBlockingTest
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
@@ -28,22 +30,35 @@ import ru.sangel.zaya.presentation.components.main.settings.debug.DebugComponent
 import ru.sangel.zaya.presentation.components.main.settings.debug.DefaultDebugComponent
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.assertEquals
-
+import com.arkivanov.essenty.lifecycle.Lifecycle
+@OptIn(ExperimentalCoroutinesApi::class)
 class DefaultDebugComponentTest {
 
     private val componentContext: ComponentContext = DefaultComponentContext(LifecycleRegistry())
     private val appPrefs: AppPrefs = mock()
     private val messagesRepository: MessagesRepository = mock()
-    private val testDispatcher = TestCoroutineDispatcher()
+    private val testDispatcher = StandardTestDispatcher()
     private fun buildTestComponent(
         coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler())
     ) = DefaultDebugComponent(
-        componentContext = componentContext,
+        componentContext
+    )
+    private val debugcomp = DefaultDebugComponent(
+        DefaultComponentContext(object : Lifecycle {
+            override val state: Lifecycle.State
+                get() = Lifecycle.State.INITIALIZED
+
+            override fun subscribe(callbacks: Lifecycle.Callbacks) {
+            }
+
+            override fun unsubscribe(callbacks: Lifecycle.Callbacks) {
+            }
+        })
     )
 
     @Before
     fun setUp() {
-        Dispatchers.setMain(StandardTestDispatcher(TestCoroutineScheduler()))
+        Dispatchers.setMain(testDispatcher)
     }
 
     @After
@@ -51,29 +66,14 @@ class DefaultDebugComponentTest {
         Dispatchers.resetMain()
     }
 
-    /*@Test
-    fun `WHEN observeNumbers is called THEN model is updated with phone numbers`() = runTest {
-        val component = buildTestComponent()
-        val num1 = "1234567890"
-        val num2 = "0987654321"
-        whenever(appPrefs.getValue(AppPrefs.EMERGENCY_PHONE_NUMBER)).thenReturn(flow { emit(num1) })
-        whenever(appPrefs.getValue(AppPrefs.EMERGENCY_INCOMING_PHONE_NUMBER)).thenReturn(flow { emit(num2) })
+    @Test
+    fun `WHEN smsTofavorites THEN check model`() = runTest{
 
-        component.observeNumbers()
+        debugcomp.smsTofavorites()
         advanceUntilIdle()
 
-        assertEquals(num1, component.model.value.phoneNubmer)
-        assertEquals(num2, component.model.value.incomingPhoneNumber)
-    }*/
-
-    /*@Test
-    fun `WHEN smsTofavorites THEN check model`() = runTest{
-        val dispatcher = StandardTestDispatcher(testScheduler)
-        val component = buildTestComponent(dispatcher)
-
-        component.smsTofavorites()
         verify(messagesRepository).sendMessageToFavorites()
-    }*/
+    }
 
     /*@Test
     fun `WHEN smsTo112 THEN check model`() = runTest {
