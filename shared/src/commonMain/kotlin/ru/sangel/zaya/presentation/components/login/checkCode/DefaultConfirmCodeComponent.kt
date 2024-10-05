@@ -34,15 +34,6 @@ class DefaultConfirmCodeComponent(
         TODO("Not yet implemented")
     }
 
-    /*private val exceptionHandler =
-        coroutineExceptionHandler { error ->
-            if (error == null) return@coroutineExceptionHandler
-
-            _model.update {
-                ConfirmCodeComponent.Model(it.code, it.timer, States.Error(error))
-            }
-        }*/
-
     override val model: Value<ConfirmCodeComponent.Model> = _model
 
     override fun onCodeChanges(code: String) {
