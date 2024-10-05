@@ -7,17 +7,23 @@ import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.ShowLocationTo
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.settings.AppPrefs
+import ru.sangel.zaya.presentation.components.BaseComponent
+import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactUiEntity
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.coroutineContext
 
 class DefaultPrivacyComponent(
-    private val componentContext: ComponentContext,
     private val contactsRepository: ContactsRepository,
     private val appPrefs: AppPrefs,
-) : PrivacyComponent, ComponentContext by componentContext {
+    componentContext: ComponentContext,
+    coroutineContext: CoroutineContext = Dispatchers.IO
+) : PrivacyComponent, BaseComponent(componentContext, coroutineContext) {
     private val _model =
         MutableValue(
             PrivacyComponent.Model(ShowLocationTo.FAVORITES, ""),
@@ -36,33 +42,41 @@ class DefaultPrivacyComponent(
                 it.contactsPreview,
             )
         }
-        CoroutineScope(Dispatchers.IO).launch {
+        coroutineScope.launchWithExceptionHandler {
             appPrefs.setValue(AppPrefs.SHOW_LOCATION_TO, value.name)
         }
     }
 
     private fun getContactsPreview() {
-        CoroutineScope(Dispatchers.IO).launch {
+        coroutineScope.launchWithExceptionHandler {
             val favs = contactsRepository.favorites.first()
+            val contactsPreviewText = createContactsPreviewText(favs)
+            val showLocationTo =
+                appPrefs.getValue(AppPrefs.SHOW_LOCATION_TO, ShowLocationTo.FAVORITES.name).first() ?: ShowLocationTo.FAVORITES.name
+
+            _model.update {
+                PrivacyComponent.Model(ShowLocationTo.valueOf(showLocationTo), contactsPreviewText)
+            }
+        }
+    }
+
+    override fun onException(error: String?) {
+        TODO("Not yet implemented")
+    }
+
+    companion object {
+        const val MAX_DISPLAYED_CONTACTS = 3
+        fun createContactsPreviewText(favContacts : List<ContactUiEntity>) : String {
             var outStr = ""
 
-            favs.forEachIndexed { i, item ->
-                if (i > 2) {
-                    return@forEachIndexed
-                }
+            favContacts.forEachIndexed { i, item ->
+                if (i >= MAX_DISPLAYED_CONTACTS) return@forEachIndexed
                 outStr += "${item.name} "
             }
-            if (favs.size >= 3) {
-                outStr += "и еще ${favs.size - 3}"
+            if (favContacts.size >= MAX_DISPLAYED_CONTACTS) {
+                outStr += "и еще ${favContacts.size - MAX_DISPLAYED_CONTACTS}"
             }
-            val showLocationTo =
-                appPrefs.getValue(AppPrefs.SHOW_LOCATION_TO, "FAVORITES").first() ?: "FAVORITES"
-
-            withContext(Dispatchers.Main) {
-                _model.update {
-                    PrivacyComponent.Model(ShowLocationTo.valueOf(showLocationTo), outStr)
-                }
-            }
+            return outStr
         }
     }
 }
