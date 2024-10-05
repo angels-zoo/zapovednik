@@ -72,7 +72,7 @@ class DefaultDebugComponent(
     }
 
     override fun smsTo112() {
-        coroutineScope.launch {
+        coroutineScope.launchWithExceptionHandler  {
             messagesRepository.sendMessageToPolice(true)
             setLoaded()
         }
