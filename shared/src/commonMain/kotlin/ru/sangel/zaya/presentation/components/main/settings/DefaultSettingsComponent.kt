@@ -9,11 +9,13 @@ import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.value.Value
 import kotlinx.serialization.Serializable
+import org.koin.android.ext.android.inject
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.java.KoinJavaComponent.inject
 import ru.sangel.zaya.SETTINGS_STACK
 import ru.sangel.zaya.data.contacts.ContactsRepository
+import ru.sangel.zaya.data.messages.MessagesRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.presentation.components.main.settings.about.DefaultAboutAppComponent
 import ru.sangel.zaya.presentation.components.main.settings.contacts.DefaultContactsComponent
@@ -29,6 +31,7 @@ class DefaultSettingsComponent(
     KoinComponent {
     private val contactsRepository: ContactsRepository by inject()
     private val appPrefs: AppPrefs by inject()
+    private val messagesRepository by inject<MessagesRepository>()
 
     private val context: Context by inject(Context::class.java)
 
@@ -85,7 +88,7 @@ class DefaultSettingsComponent(
             { navigation.push(Config.Debug) },
         )
 
-    private fun debugComponent(componentContext: ComponentContext) = DefaultDebugComponent(componentContext)
+    private fun debugComponent(componentContext: ComponentContext) = DefaultDebugComponent(componentContext, messagesRepository, appPrefs)
 
     private fun aboutAppComponent() = DefaultAboutAppComponent()
 

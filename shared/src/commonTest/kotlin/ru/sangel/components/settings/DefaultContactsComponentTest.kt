@@ -40,7 +40,8 @@ class DefaultContactsComponentTest {
         coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler())
     ) = DefaultContactsComponent(
         componentContext = componentContext,
-        contactsRepository = contactsRepository
+        contactsRepository = contactsRepository,
+        coroutineContext
     )
 
     @Before
@@ -51,6 +52,28 @@ class DefaultContactsComponentTest {
     @After
     fun tearDown() {
         Dispatchers.resetMain()
+    }
+
+    @Test
+    fun `WHEN initContacts is called THEN model is updated with allContacts and filteredContacts`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val component = buildTestComponent(dispatcher)
+        val contact1 = ContactUiEntity(1, "Alice", "8233333", false)
+        val contact2 = ContactUiEntity(2, "Bob", "1234556", false)
+        val contact3 = ContactUiEntity(3, "Charlie", "12345676543", true)
+
+        val allContacts = listOf(contact1, contact2, contact3)
+        val contacts = listOf(contact1, contact2)
+        val favContacts = listOf(contact3)
+
+        whenever(contactsRepository.getContacts()).thenReturn(allContacts)
+        whenever(contactsRepository.favorites).thenReturn(flowOf(favContacts))
+
+        component.initContacts()
+        advanceUntilIdle()
+
+        assertEquals(contacts, component.model.value.contacts)
+        assertEquals(favContacts, component.model.value.favContacts)
     }
 
     @Test
@@ -72,6 +95,7 @@ class DefaultContactsComponentTest {
             favorite = false,
         )
         component.addContact(contact)
+        advanceUntilIdle()
         verify(contactsRepository).addFavorite(contact)
     }
 
@@ -86,6 +110,7 @@ class DefaultContactsComponentTest {
             favorite = false,
         )
         component.deleteContact(contact)
+        advanceUntilIdle()
         verify(contactsRepository).deleteFavorite(contact)
     }
 

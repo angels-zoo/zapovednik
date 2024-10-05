@@ -13,6 +13,7 @@ import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.component.inject
+import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.messages.MessagesRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.presentation.components.BaseComponent
@@ -24,11 +25,13 @@ import kotlin.coroutines.CoroutineContext
 
 class DefaultDebugComponent(
     val componentContext: ComponentContext,
+    private val messagesRepository: MessagesRepository,
+    private val appPrefs: AppPrefs,
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : DebugComponent,
     KoinComponent,BaseComponent(componentContext, coroutineContext){
-    private val messagesRepository by inject<MessagesRepository>()
-    private val appPrefs by inject<AppPrefs>()
+    //private val messagesRepository by inject<MessagesRepository>()
+    //private val appPrefs by inject<AppPrefs>()
 
     private val _model = MutableValue(DebugComponent.Model("", "", true, States.Loaded))
     override val model: Value<DebugComponent.Model> = _model

@@ -38,6 +38,7 @@ class DefaultOnboardingComponentTest {
     fun `WHEN toSignIn THEN invoke toSignIn`() {
         onboardingComponent.toSignIn()
         verify(toSignIn).invoke()
+
     }
 
 }

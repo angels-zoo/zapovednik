@@ -39,7 +39,8 @@ class DefaultConfirmCodeComponentTest {
     ) = DefaultConfirmCodeComponent(
         authRepository = authRepository,
         componentContext = DefaultComponentContext(LifecycleRegistry()),
-        toMain = toMain
+        toMain = toMain,
+        coroutineContext
     )
 
     @Before
@@ -53,7 +54,7 @@ class DefaultConfirmCodeComponentTest {
     }
 
     @Test
-    fun `WHEN codeChanges THEN check model`() {
+    fun `WHEN onCodeChanges THEN check model`() {
         val component = buildTestComponent()
         val newCode = "1234567"
 
@@ -64,11 +65,15 @@ class DefaultConfirmCodeComponentTest {
 
     @Test
     fun `WHEN toMain THEN authRepository otp is called with current code`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val component = buildTestComponent(dispatcher)
         val code = "123456"
-        val component = buildTestComponent()
+
         component.onCodeChanges(code)
         component.toMain()
+        advanceUntilIdle()
 
         verify(authRepository).otp(code)
+        verify(toMain).invoke()
     }
 }

@@ -41,19 +41,10 @@ class DefaultDebugComponentTest {
     private fun buildTestComponent(
         coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler())
     ) = DefaultDebugComponent(
-        componentContext
-    )
-    private val debugcomp = DefaultDebugComponent(
-        DefaultComponentContext(object : Lifecycle {
-            override val state: Lifecycle.State
-                get() = Lifecycle.State.INITIALIZED
-
-            override fun subscribe(callbacks: Lifecycle.Callbacks) {
-            }
-
-            override fun unsubscribe(callbacks: Lifecycle.Callbacks) {
-            }
-        })
+        componentContext,
+        messagesRepository,
+        appPrefs,
+        coroutineContext
     )
 
     @Before
@@ -67,20 +58,38 @@ class DefaultDebugComponentTest {
     }
 
     @Test
-    fun `WHEN smsTofavorites THEN check model`() = runTest{
+    fun `WHEN observeNumbers is called THEN model is updated with phone numbers`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val component = buildTestComponent(dispatcher)
+        val num1 = "1234567890"
+        val num2 = "0987654321"
+        whenever(appPrefs.getValue(AppPrefs.EMERGENCY_PHONE_NUMBER)).thenReturn(flow { emit(num1) })
+        whenever(appPrefs.getValue(AppPrefs.EMERGENCY_INCOMING_PHONE_NUMBER)).thenReturn(flow { emit(num2) })
 
-        debugcomp.smsTofavorites()
+        component.observeNumbers()
+        advanceUntilIdle()
+
+        assertEquals(num1, component.model.value.phoneNubmer)
+        assertEquals(num2, component.model.value.incomingPhoneNumber)
+    }
+
+    @Test
+    fun `WHEN smsTofavorites THEN check model`() = runTest{
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val component = buildTestComponent(dispatcher)
+        component.smsTofavorites()
         advanceUntilIdle()
 
         verify(messagesRepository).sendMessageToFavorites()
     }
 
-    /*@Test
+    @Test
     fun `WHEN smsTo112 THEN check model`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
         component.smsTo112()
-        verify(messagesRepository).sendMessageToPolice()
+        advanceUntilIdle()
+        verify(messagesRepository).sendMessageToPolice(true)
     }
 
     @Test
@@ -88,8 +97,9 @@ class DefaultDebugComponentTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
         component.notificationToNear()
+        advanceUntilIdle()
         verify(messagesRepository).sendMessagesToNearUsers()
-    }*/
+    }
     @Test
     fun `WHEN updateNumber THEN check model`() {
         val component = buildTestComponent()
@@ -106,7 +116,7 @@ class DefaultDebugComponentTest {
 
         assertEquals(name, component.model.value.incomingPhoneNumber)
     }
-    /*@Test
+    @Test
     fun `WHEN saveNumber THEN check model`() = runTest{
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
@@ -117,8 +127,8 @@ class DefaultDebugComponentTest {
         advanceUntilIdle()
 
         verify(appPrefs).setValue(AppPrefs.EMERGENCY_PHONE_NUMBER, phoneNumber)
-    }*/
-    /*@Test
+    }
+    @Test
     fun `WHEN saveIncomingNumber THEN check model`() = runTest{
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
@@ -127,17 +137,19 @@ class DefaultDebugComponentTest {
 
         component.updateIncomingNumber(incomingPhone)
         component.saveIncomingNumber()
+        advanceUntilIdle()
 
         verify(appPrefs).setValue(AppPrefs.EMERGENCY_INCOMING_PHONE_NUMBER, incomingPhone)
-    }*/
-   /*@Test
+    }
+   @Test
    fun `WHEN changeUpdatingNumbers THEN check model`() = runTest{
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
 
         val booleanValue = true
         component.changeUpdatingNumbers(booleanValue)
+        advanceUntilIdle()
 
         verify(appPrefs).setValue(AppPrefs.FETCH_EMERGENCY_NUMBERS, booleanValue)
-    }*/
+    }
 }

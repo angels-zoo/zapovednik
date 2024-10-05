@@ -7,15 +7,19 @@ import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pushToFront
 import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
 import ru.sangel.zaya.MAIN_STACK
 import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.main.device.DefaultDeviceComponent
 import ru.sangel.zaya.presentation.components.main.device.connect.DefaultConnectDeviceComponent
 import ru.sangel.zaya.presentation.components.main.map.DefaultMapComponent
 import ru.sangel.zaya.presentation.components.main.settings.DefaultSettingsComponent
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.coroutineContext
 
 @OptIn(ExperimentalDecomposeApi::class)
 class DefaultMainComponent(
@@ -84,10 +88,9 @@ class DefaultMainComponent(
         DefaultDeviceComponent(
             componentContext,
             deviceRepository,
-        ) {
-            navigation.pushToFront(MainConfig.AddDevice)
-        }
-
+            usersRepository,
+            toAddDevice = { navigation.pushToFront(MainConfig.AddDevice) }
+        )
     private fun defaultSettingsComponent(componentContext: ComponentContext) = DefaultSettingsComponent(componentContext)
 
     @Serializable

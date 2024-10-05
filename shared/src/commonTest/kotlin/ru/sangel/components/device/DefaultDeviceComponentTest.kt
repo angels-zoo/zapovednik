@@ -20,6 +20,7 @@ import org.junit.After
 import org.junit.Before
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.kotlin.whenever
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.data.entities.UserEntity
@@ -36,22 +37,27 @@ import kotlin.test.assertEquals
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultDeviceComponentTest {
+    private val componentContext: ComponentContext = DefaultComponentContext(LifecycleRegistry())
+    private val testDispatcher = StandardTestDispatcher()
 
     private val deviceRepository: DeviceRepository = mock()
     private val usersRepository: UsersRepository = mock()
 
     private val toAddDevice: () -> Unit = mock()
+
     private fun buildTestComponent(
         coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler())
     ) = DefaultDeviceComponent(
         deviceRepository = deviceRepository,
         toAddDevice = toAddDevice,
-        componentContext = DefaultComponentContext(LifecycleRegistry())
+        componentContext = componentContext,
+        coroutineContext = coroutineContext,
+        usersRepository = usersRepository
     )
 
     @Before
     fun setUp() {
-        Dispatchers.setMain(StandardTestDispatcher(TestCoroutineScheduler()))
+        Dispatchers.setMain(testDispatcher)
     }
 
     @After
@@ -59,21 +65,10 @@ class DefaultDeviceComponentTest {
         Dispatchers.resetMain()
     }
 
-    /*@Test
-    fun `WHEN getUser THEN check model`() = runTest {
-        val dispatcher = StandardTestDispatcher(testScheduler)
-        val component = buildTestComponent(dispatcher)
-        val userStub = UserEntity.stub()
-        whenever(usersRepository.getMine()).thenReturn(userStub)
-        component.getUser()
-        advanceUntilIdle()
-        assertEquals(UserEntity.stub(), component.model.value.name)
-    }*/
-
     @Test
     fun `WHEN setBluetoothAvailability THEN check model`() {
         val component = buildTestComponent()
-        val availability = false
+        val availability = true
         component.setBluetoothAvailability(availability)
 
         assertEquals(availability, component.model.value.bluetoothAvailable)
