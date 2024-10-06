@@ -16,8 +16,7 @@ class DefaultContactsComponent(
     private val componentContext: ComponentContext,
     private val contactsRepository: ContactsRepository,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-) : ContactsComponent, BaseComponent(componentContext, coroutineContext),
-    ComponentContext by componentContext {
+) : ContactsComponent, BaseComponent(componentContext, coroutineContext){
     private val _model =
         MutableValue(
             ContactsComponent.Model(

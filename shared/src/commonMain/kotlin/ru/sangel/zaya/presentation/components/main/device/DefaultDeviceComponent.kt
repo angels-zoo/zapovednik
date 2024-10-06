@@ -20,7 +20,7 @@ class DefaultDeviceComponent(
     private val usersRepository: UsersRepository,
     private val toAddDevice: () -> Unit,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-) : DeviceComponent, BaseComponent(componentContext, coroutineContext), ComponentContext by componentContext {
+) : DeviceComponent, BaseComponent(componentContext, coroutineContext) {
     private val _model = MutableValue(DeviceComponent.Model("", true, emptyList()))
 
     override val model: Value<DeviceComponent.Model> = _model

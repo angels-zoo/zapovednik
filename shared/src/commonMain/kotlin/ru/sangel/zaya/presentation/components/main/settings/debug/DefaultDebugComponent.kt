@@ -28,8 +28,7 @@ class DefaultDebugComponent(
     private val messagesRepository: MessagesRepository,
     private val appPrefs: AppPrefs,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-) : DebugComponent,
-    KoinComponent,BaseComponent(componentContext, coroutineContext){
+) : DebugComponent,BaseComponent(componentContext, coroutineContext){
 
     private val _model = MutableValue(DebugComponent.Model("", "", true, States.Loaded))
     override val model: Value<DebugComponent.Model> = _model
