@@ -66,6 +66,15 @@ class DefaultDeviceComponentTest {
     }
 
     @Test
+    fun `WHEN getuser THEN check model`() {
+        val component = buildTestComponent()
+        val availability = true
+        component.setBluetoothAvailability(availability)
+
+        assertEquals(availability, component.model.value.bluetoothAvailable)
+    }
+
+    @Test
     fun `WHEN setBluetoothAvailability THEN check model`() {
         val component = buildTestComponent()
         val availability = true

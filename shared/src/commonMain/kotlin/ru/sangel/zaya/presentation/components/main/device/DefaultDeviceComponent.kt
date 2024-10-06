@@ -23,8 +23,6 @@ class DefaultDeviceComponent(
 ) : DeviceComponent, BaseComponent(componentContext, coroutineContext), ComponentContext by componentContext {
     private val _model = MutableValue(DeviceComponent.Model("", true, emptyList()))
 
-    //private val usersRepository: UsersRepository by inject(UsersRepository::class.java)
-
     override val model: Value<DeviceComponent.Model> = _model
 
     override fun onException(error: String?) {

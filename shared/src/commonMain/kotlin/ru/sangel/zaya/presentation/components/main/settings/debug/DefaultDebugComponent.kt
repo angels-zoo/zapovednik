@@ -30,8 +30,6 @@ class DefaultDebugComponent(
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : DebugComponent,
     KoinComponent,BaseComponent(componentContext, coroutineContext){
-    //private val messagesRepository by inject<MessagesRepository>()
-    //private val appPrefs by inject<AppPrefs>()
 
     private val _model = MutableValue(DebugComponent.Model("", "", true, States.Loaded))
     override val model: Value<DebugComponent.Model> = _model
@@ -52,19 +50,6 @@ class DefaultDebugComponent(
             }
         }
     }
-
-    //private val coroutineScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
-
-    /*private val coroutineExceptionHandler =
-        coroutineExceptionHandler {
-            println(it)
-            _model.update { model1 ->
-                model1.copy(
-                    states = States.Error(it.toString()),
-                )
-            }
-            get<Context>().showLogToast(it ?: "")
-        }*/
 
     override fun smsTofavorites() {
         coroutineScope.launchWithExceptionHandler {

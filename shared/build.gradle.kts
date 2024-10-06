@@ -12,24 +12,10 @@ plugins {
     alias(libs.plugins.googleGmsGoogleServices)
 }
 kotlin {
-    androidTarget {
-        compilations.all {
-            kotlinOptions {
-                jvmTarget = "17"
-            }
-        }
-    }
-//
-//    listOf(
-//        iosX64(),
-//        iosArm64(),
-//        iosSimulatorArm64()
-//    ).forEach {
-//        it.binaries.framework {
-//            baseName = "shared"
-//            isStatic = true
-//        }
-//    }
+
+    jvmToolchain(libs.versions.jdk.get().toInt())
+
+    androidTarget()
 
     sourceSets {
         androidMain.dependencies {

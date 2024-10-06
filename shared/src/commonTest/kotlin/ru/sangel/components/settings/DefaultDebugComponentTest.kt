@@ -31,6 +31,8 @@ import ru.sangel.zaya.presentation.components.main.settings.debug.DefaultDebugCo
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.assertEquals
 import com.arkivanov.essenty.lifecycle.Lifecycle
+
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultDebugComponentTest {
 
@@ -63,8 +65,10 @@ class DefaultDebugComponentTest {
         val component = buildTestComponent(dispatcher)
         val num1 = "1234567890"
         val num2 = "0987654321"
-        whenever(appPrefs.getValue(AppPrefs.EMERGENCY_PHONE_NUMBER)).thenReturn(flow { emit(num1) })
-        whenever(appPrefs.getValue(AppPrefs.EMERGENCY_INCOMING_PHONE_NUMBER)).thenReturn(flow { emit(num2) })
+        val numberFlow = flow { emit(num1) }
+        val incomNumberFlow = flow { emit(num2) }
+        whenever(appPrefs.getValue(AppPrefs.EMERGENCY_PHONE_NUMBER)).thenReturn(numberFlow)
+        whenever(appPrefs.getValue(AppPrefs.EMERGENCY_INCOMING_PHONE_NUMBER)).thenReturn(incomNumberFlow)
 
         component.observeNumbers()
         advanceUntilIdle()
