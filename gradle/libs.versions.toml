@@ -111,6 +111,7 @@ androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version
 
 
 [plugins]
+jetbrainsCompose = { id = "org.jetbrains.compose", version = "1.6.11" }
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 androidLibrary = { id = "com.android.library", version.ref = "agp" }
 kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
