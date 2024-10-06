@@ -9,14 +9,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.auth.AuthRepository
+import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.presentation.utils.coroutineExceptionHandler
+import kotlin.coroutines.CoroutineContext
 
 class DefaultConfirmCodeComponent(
     private val authRepository: AuthRepository,
     private val componentContext: ComponentContext,
     private val toMain: () -> Unit,
-) : ConfirmCodeComponent,
+    coroutineContext: CoroutineContext = Dispatchers.IO,
+) : ConfirmCodeComponent, BaseComponent(componentContext, coroutineContext),
     ComponentContext by componentContext {
     private val _model =
         MutableValue(
@@ -27,14 +30,9 @@ class DefaultConfirmCodeComponent(
             ),
         )
 
-    private val exceptionHandler =
-        coroutineExceptionHandler { error ->
-            if (error == null) return@coroutineExceptionHandler
-
-            _model.update {
-                ConfirmCodeComponent.Model(it.code, it.timer, States.Error(error))
-            }
-        }
+    override fun onException(error: String?) {
+        TODO("Not yet implemented")
+    }
 
     override val model: Value<ConfirmCodeComponent.Model> = _model
 
@@ -45,7 +43,7 @@ class DefaultConfirmCodeComponent(
     }
 
     override fun toMain() {
-        CoroutineScope(Dispatchers.IO).launch(exceptionHandler) {
+        coroutineScope.launchWithExceptionHandler {
             authRepository.otp(_model.value.code)
             withContext(Dispatchers.Main) {
                 toMain.invoke()
