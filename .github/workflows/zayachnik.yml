@@ -6,8 +6,8 @@ on:
   schedule:
      - cron: "04 00 * * 0"
 
-
-# env:
+env:
+    ZAPOVEDNIK_PATH: /home/runner/work/zapovednik/zapovednik
 #   KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
 #   RELEASE_SIGN_KEY_ALIAS: ${{ secrets.RELEASE_SIGN_KEY_ALIAS }}
 #   RELEASE_SIGN_KEY_PASSWORD: ${{ secrets.RELEASE_SIGN_KEY_PASSWORD }}
@@ -28,18 +28,18 @@ jobs:
           cache: gradle
 
       - name: Create google-services.json
-        run: touch /home/runner/work/sangel/sangel/zaya/google-services.json
+        run: touch $ZAPOVEDNIK_PATH/zaya/google-services.json
 
       - name: Putting data into google-services.json
         env:
           DATA: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: echo $DATA > /home/runner/work/sangel/sangel/zaya/google-services.json
+        run: echo $DATA > $ZAPOVEDNIK_PATH/zaya/google-services.json
 
       # - name: Decode Keystore
       #   env:
       #     ENCODED_STRING: ${{ secrets.KEYSTORE_FILE }}
       #   run: |
-      #     TMP_KEYSTORE_FILE_PATH=/home/runner/work/sangel/sangel/zaya/keystore
+      #     TMP_KEYSTORE_FILE_PATH=$ZAPOVEDNIK_PATH/zaya/keystore
       #     mkdir "${TMP_KEYSTORE_FILE_PATH}"
       #     echo $ENCODED_STRING | base64 -di > "${TMP_KEYSTORE_FILE_PATH}"/mezhendosina_key.jks
       - name: Grant execute permission for gradlew
@@ -51,7 +51,7 @@ jobs:
         uses: actions/upload-artifact@v3
         with:
           name: SGO app.apk
-          path: /home/runner/work/sangel/sangel/zaya/build/outputs/apk/release/zaya-release-unsigned.apk
+          path: $ZAPOVEDNIK_PATH/zaya/build/outputs/apk/release/zaya-release-unsigned.apk
 
   upload-to-disk:
     needs: [ build-apk ]
@@ -64,7 +64,7 @@ jobs:
           path: ./
       
       - name: rename APK
-        run: mv /home/runner/work/sangel/sangel/zaya-release-unsigned.apk /home/runner/work/sangel/sangel/app-debug.apk
+        run: mv $ZAPOVEDNIK_PATH/zaya-release-unsigned.apk $ZAPOVEDNIK_PATH/app-debug.apk
 
       - name: get upload json
         id: get_upload_json
@@ -84,7 +84,7 @@ jobs:
 
       - name: upload apk
         id: upload_apk
-        run: curl -X ${{steps.get_upload_method.outputs.method}} -T /home/runner/work/sangel/sangel/app-debug.apk "${{steps.get_upload_url.outputs.url}}" 
+        run: curl -X ${{steps.get_upload_method.outputs.method}} -T $ZAPOVEDNIK_PATH/app-debug.apk "${{steps.get_upload_url.outputs.url}}" 
 
   
   send-url-to-chat:
