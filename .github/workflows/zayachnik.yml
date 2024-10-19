@@ -28,7 +28,7 @@ jobs:
           cache: gradle
 
       - name: Create google-services.json
-        run: touch "$ZAPOVEDNIK_PATH/zaya/google-services.json"
+        run: touch '$ZAPOVEDNIK_PATH/zaya/google-services.json'
 
       - name: Putting data into google-services.json
         env:
@@ -51,7 +51,7 @@ jobs:
         uses: actions/upload-artifact@v3
         with:
           name: SGO app.apk
-          path: "$ZAPOVEDNIK_PATH/zaya/build/outputs/apk/release/zaya-release-unsigned.apk"
+          path: '$ZAPOVEDNIK_PATH/zaya/build/outputs/apk/release/zaya-release-unsigned.apk'
 
   upload-to-disk:
     needs: [ build-apk ]
