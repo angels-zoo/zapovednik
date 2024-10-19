@@ -8,6 +8,10 @@ on:
 
 env:
     ZAPOVEDNIK_PATH: /home/runner/work/zapovednik/zapovednik
+    BUILT_APK_ARTIFACT_NAME: zaya.apk
+    GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fzaya%2Fzaya-debug.apk&overwrite=true
+    TELEGRAM_MESSAGE_JSON: '{"chat_id": "-1002003867686", "text": "Собралась новая версия заи\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw"}'
+    TELEGRAM_SEND_MESSAGE_URL: https://api.telegram.org/bot${{ secrets.TELEGRAM_API_TOKEN }}/sendMessage
 #   KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
 #   RELEASE_SIGN_KEY_ALIAS: ${{ secrets.RELEASE_SIGN_KEY_ALIAS }}
 #   RELEASE_SIGN_KEY_PASSWORD: ${{ secrets.RELEASE_SIGN_KEY_PASSWORD }}
@@ -17,8 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-        with:
-          ref: dev
 
       - name: set up JDK 11
         uses: actions/setup-java@v3
@@ -45,13 +47,13 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Build with Gradle
-        run: ./gradlew :zaya:assembleRelease --stacktrace
+        run: ./gradlew :zaya:assembleDebug --stacktrace
 
       - name: Get built APK
         uses: actions/upload-artifact@v3
         with:
-          name: SGO app.apk
-          path: "${{ env.ZAPOVEDNIK_PATH }}/zaya/build/outputs/apk/release/zaya-release-unsigned.apk"
+          name: ${{ env.BUILT_APK_ARTIFACT_NAME }}
+          path: "${{ env.ZAPOVEDNIK_PATH }}/zaya/build/outputs/apk/debug/zaya-debug.apk"
 
   upload-to-disk:
     needs: [ build-apk ]
@@ -60,19 +62,16 @@ jobs:
       - name: Get APK
         uses: actions/download-artifact@v3
         with: 
-          name: SGO app.apk
+          name: ${{ env.BUILT_APK_ARTIFACT_NAME }}
           path: ./
       
       - name: rename APK
-        run: mv "${{ env.ZAPOVEDNIK_PATH }}/zaya-release-unsigned.apk" "${{ env.ZAPOVEDNIK_PATH }}/app-debug.apk"
+        run: mv "${{ env.ZAPOVEDNIK_PATH }}/zaya-debug.apk" "${{ env.ZAPOVEDNIK_PATH }}/app-debug.apk"
 
       - name: get upload json
         id: get_upload_json
         run: |
-          echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth ${{ secrets.YNDX_DISK_API_KEY }}" "https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fzaya%2Fzaya-debug.apk&overwrite=true") >> "$GITHUB_OUTPUT"
-
-      - name: print json
-        run: echo "${{steps.get_upload_json.outputs.json}}"
+          echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth ${{ secrets.YNDX_DISK_API_KEY }}" "${{ env.GET_UPLOAD_JSON_URL }}") >> "$GITHUB_OUTPUT"
 
       - name: get upload url
         id: get_upload_url
@@ -93,4 +92,4 @@ jobs:
     steps:
       - name: Send file to Telegram channel
         run: |
-          curl -X POST -H 'Content-Type: application/json' -d '{"chat_id": "-1002003867686", "text": "https://disk.yandex.ru/d/o28zQZ909jAqGw"}' https://api.telegram.org/bot${{ secrets.TELEGRAM_API_TOKEN }}/sendMessage
+          curl -X POST -H 'Content-Type: application/json' -d ${{ env.TELEGRAM_MESSAGE_JSON }} ${{ env.TELEGRAM_SEND_MESSAGE_URL }}
