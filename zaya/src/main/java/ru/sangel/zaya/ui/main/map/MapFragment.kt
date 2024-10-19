@@ -5,11 +5,8 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
-import com.yandex.mapkit.Animation
 import com.yandex.mapkit.MapKitFactory
 import com.yandex.mapkit.layers.ObjectEvent
-import com.yandex.mapkit.map.CameraPosition
-import com.yandex.mapkit.map.CameraUpdateReason
 import com.yandex.mapkit.map.IconStyle
 import com.yandex.mapkit.map.RotationType
 import com.yandex.mapkit.mapview.MapView
@@ -18,11 +15,9 @@ import com.yandex.mapkit.user_location.UserLocationView
 import com.yandex.runtime.image.ImageProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import org.koin.core.context.GlobalContext.get
 import ru.sangel.zaya.R
 import ru.sangel.zaya.databinding.FragmentMapBinding
 import ru.sangel.zaya.data.map.MapPoints
@@ -61,8 +56,8 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
         }
 
         setupUserLocationLayer()
-        observeMapZoom()
-        observeMapCameraPosition()
+        viewModel.observeMapZoom(mapView!!)
+        viewModel.observeMapCameraPosition(mapView!!)
     }
 
     override fun onStop() {
@@ -71,6 +66,7 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
         mapView?.onStop()
         super.onStop()
     }
+
 
     private fun observeMapPoints() {
         val map = mapView!!.mapWindow.map
@@ -88,37 +84,6 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
                     } else {
                         mapPoints.updatePoint(it.userId, it.location)
                     }
-                }
-            }
-        }
-    }
-
-    private fun observeMapCameraPosition() {
-        mapView?.mapWindow?.map?.addCameraListener { _, cameraPosition, cameraUpdateReason, _ ->
-            if (cameraUpdateReason == CameraUpdateReason.GESTURES) {
-                viewModel.setZoom(cameraPosition.zoom)
-            }
-            viewModel.updateCamera(cameraPosition)
-        }
-    }
-
-    private fun observeMapZoom() {
-        CoroutineScope(Dispatchers.Main).launch {
-            viewModel.zoom.collect {
-                mapView?.let { mapView ->
-                    val cameraPosition = mapView.mapWindow.map.cameraPosition
-                    val newCameraPosition =
-                        CameraPosition(
-                            cameraPosition.target,
-                            it,
-                            cameraPosition.azimuth,
-                            cameraPosition.tilt,
-                        )
-                    mapView.mapWindow.map.move(
-                        newCameraPosition,
-                        Animation(Animation.Type.LINEAR, 1f),
-                        null,
-                    )
                 }
             }
         }
