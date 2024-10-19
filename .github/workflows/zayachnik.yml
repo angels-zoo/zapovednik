@@ -10,7 +10,6 @@ env:
     ZAPOVEDNIK_PATH: /home/runner/work/zapovednik/zapovednik
     BUILT_APK_ARTIFACT_NAME: zaya.apk
     GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fzaya%2Fzaya-debug.apk&overwrite=true
-    TELEGRAM_MESSAGE_JSON: '{"chat_id": "-1002003867686", "text": "Собралась новая версия заи\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw " }'
     TELEGRAM_SEND_MESSAGE_URL: https://api.telegram.org/bot${{ secrets.TELEGRAM_API_TOKEN }}/sendMessage
 #   KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
 #   RELEASE_SIGN_KEY_ALIAS: ${{ secrets.RELEASE_SIGN_KEY_ALIAS }}
@@ -92,4 +91,4 @@ jobs:
     steps:
       - name: Send file to Telegram channel
         run: |
-          curl -X POST -H 'Content-Type: application/json' -d "${{ env.TELEGRAM_MESSAGE_JSON }}" ${{ env.TELEGRAM_SEND_MESSAGE_URL }}
+          curl -X POST -H 'Content-Type: application/json' -d '{"chat_id": "-1002003867686", "text": "Собралась новая версия заи\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw " }' ${{ env.TELEGRAM_SEND_MESSAGE_URL }}
