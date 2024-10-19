@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,7 +22,7 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import ru.sangel.zaya.ShowLocationTo
 import ru.sangel.zaya.R
-import ru.sangel.zaya.ui.theme.SangelTheme
+import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.components.main.settings.privacy.PrivacyComponent
 
 @Composable
@@ -60,10 +61,10 @@ private fun PrivacyRadioButton(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onClick)
-                .padding(horizontal = 46.dp),
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 46.dp),
     ) {
         RadioButton(
             selected = selected,
@@ -82,10 +83,11 @@ private fun PrivacyRadioButton(
 @Preview(device = "id:pixel_3a")
 @Preview(device = "id:pixel_fold")
 @Composable
-private fun a() {
-    SangelTheme {
-        PrivacyScreen(
-            component =
+private fun PrivacyScreenPreview() {
+    SangelTheme(darkTheme = false) {
+        Surface {
+            PrivacyScreen(
+                component =
                 object : PrivacyComponent {
                     //
                     override val model: Value<PrivacyComponent.Model> =
@@ -97,6 +99,7 @@ private fun a() {
                         TODO("Not yet implemented")
                     }
                 },
-        )
+            )
+        }
     }
 }

@@ -12,24 +12,10 @@ plugins {
     alias(libs.plugins.googleGmsGoogleServices)
 }
 kotlin {
-    androidTarget {
-        compilations.all {
-            kotlinOptions {
-                jvmTarget = "1.8"
-            }
-        }
-    }
-//
-//    listOf(
-//        iosX64(),
-//        iosArm64(),
-//        iosSimulatorArm64()
-//    ).forEach {
-//        it.binaries.framework {
-//            baseName = "shared"
-//            isStatic = true
-//        }
-//    }
+
+    jvmToolchain(libs.versions.jdk.get().toInt())
+
+    androidTarget()
 
     sourceSets {
         androidMain.dependencies {
@@ -74,6 +60,8 @@ kotlin {
                 implementation(libs.koin.test.junit5)
                 implementation(libs.koin.test)
                 implementation(libs.koin.test.junit4)
+                implementation(libs.mockito.core)
+                implementation(libs.mockito.kotlin)
             }
         }
         androidNativeTest.dependencies {
@@ -94,8 +82,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 

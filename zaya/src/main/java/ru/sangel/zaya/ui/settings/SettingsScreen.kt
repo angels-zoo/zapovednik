@@ -5,21 +5,22 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.sangel.zaya.ui.components.SettingsButton
-import ru.sangel.zaya.ui.theme.SangelTheme
+import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.components.main.settings.root.SettingsRootComponent
 
 @Composable
 fun SettingsScreen(component: SettingsRootComponent) {
     LazyColumn(
         modifier =
-            Modifier
-                .fillMaxSize()
-                .padding(horizontal = 46.dp, vertical = 32.dp),
+        Modifier
+            .fillMaxSize()
+            .padding(horizontal = 46.dp, vertical = 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         items(component.items) {
@@ -36,17 +37,19 @@ fun SettingsScreen(component: SettingsRootComponent) {
 @Composable
 private fun PrevSettingsScreen() {
     SangelTheme {
-        SettingsScreen(
-            object : SettingsRootComponent {
-                override val items: List<Pair<String, () -> Unit>>
-                    get() =
-                        listOf(
-                            "Аккаунт" to {},
-                            "Аккаунт" to {},
-                            "Аккаунт" to {},
-                            "Аккаунт" to {},
-                        )
-            },
-        )
+        Surface {
+            SettingsScreen(
+                object : SettingsRootComponent {
+                    override val items: List<Pair<String, () -> Unit>>
+                        get() =
+                            listOf(
+                                "Аккаунт" to {},
+                                "Аккаунт" to {},
+                                "Аккаунт" to {},
+                                "Аккаунт" to {},
+                            )
+                },
+            )
+        }
     }
 }

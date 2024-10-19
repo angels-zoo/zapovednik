@@ -9,12 +9,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.contacts.ContactsRepository
+import ru.sangel.zaya.presentation.components.BaseComponent
+import kotlin.coroutines.CoroutineContext
 
 class DefaultContactsComponent(
     private val componentContext: ComponentContext,
     private val contactsRepository: ContactsRepository,
-) : ContactsComponent,
-    ComponentContext by componentContext {
+    coroutineContext: CoroutineContext = Dispatchers.IO,
+) : ContactsComponent, BaseComponent(componentContext, coroutineContext){
     private val _model =
         MutableValue(
             ContactsComponent.Model(
@@ -26,8 +28,12 @@ class DefaultContactsComponent(
 
     override val model: Value<ContactsComponent.Model> = _model
 
+    override fun onException(error: String?) {
+        TODO("Not yet implemented")
+    }
+
     override fun initContacts() {
-        CoroutineScope(Dispatchers.IO).launch {
+        coroutineScope.launchWithExceptionHandler {
             val allContacts = contactsRepository.getContacts()
 
             withContext(Dispatchers.Main) {
@@ -67,13 +73,13 @@ class DefaultContactsComponent(
     }
 
     override fun addContact(contact: ContactUiEntity) {
-        CoroutineScope(Dispatchers.IO).launch {
+        coroutineScope.launchWithExceptionHandler {
             contactsRepository.addFavorite(contact)
         }
     }
 
     override fun deleteContact(contact: ContactUiEntity) {
-        CoroutineScope(Dispatchers.IO).launch {
+        coroutineScope.launchWithExceptionHandler {
             contactsRepository.deleteFavorite(contact)
         }
     }

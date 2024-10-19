@@ -9,11 +9,13 @@ import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.value.Value
 import kotlinx.serialization.Serializable
+import org.koin.android.ext.android.inject
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.java.KoinJavaComponent.inject
 import ru.sangel.zaya.SETTINGS_STACK
 import ru.sangel.zaya.data.contacts.ContactsRepository
+import ru.sangel.zaya.data.messages.MessagesRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.presentation.components.main.settings.about.DefaultAboutAppComponent
 import ru.sangel.zaya.presentation.components.main.settings.contacts.DefaultContactsComponent
@@ -24,16 +26,17 @@ import ru.sangel.zaya.presentation.components.main.settings.root.DefaultSettings
 
 class DefaultSettingsComponent(
     private val componentContext: ComponentContext,
-) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent,
+) : SettingsComponent,
     ComponentContext by componentContext,
     KoinComponent {
     private val contactsRepository: ContactsRepository by inject()
     private val appPrefs: AppPrefs by inject()
+    private val messagesRepository by inject<MessagesRepository>()
 
     private val context: Context by inject(Context::class.java)
 
     private val navigation = StackNavigation<Config>()
-    override val stack: Value<ChildStack<*, ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child>> =
+    override val stack: Value<ChildStack<*, SettingsComponent.Child>> =
         childStack(
             navigation,
             serializer = Config.serializer(),
@@ -50,20 +53,20 @@ class DefaultSettingsComponent(
     private fun child(
         config: Config,
         componentContext: ComponentContext,
-    ): ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child =
+    ): SettingsComponent.Child =
         when (config) {
             is Config.Root ->
-                ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Root(settingsRootComponent(componentContext))
+                SettingsComponent.Child.Root(settingsRootComponent(componentContext))
 
-            is Config.Account -> ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Account(profileComponent())
-            is Config.About -> ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.About(aboutAppComponent())
-            is Config.Privacy -> ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Privacy(privacyComponent(componentContext))
+            is Config.Account -> SettingsComponent.Child.Account(profileComponent())
+            is Config.About -> SettingsComponent.Child.About(aboutAppComponent())
+            is Config.Privacy -> SettingsComponent.Child.Privacy(privacyComponent(componentContext))
             is Config.Contacts ->
-                ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Contacts(
+                SettingsComponent.Child.Contacts(
                     contactsComponent(componentContext),
                 )
 
-            is Config.Debug -> ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child.Debug(debugComponent(componentContext))
+            is Config.Debug -> SettingsComponent.Child.Debug(debugComponent(componentContext))
         }
 
     private fun contactsComponent(componentContext: ComponentContext) =
@@ -73,7 +76,7 @@ class DefaultSettingsComponent(
         )
 
     private fun privacyComponent(componentContext: ComponentContext) =
-        DefaultPrivacyComponent(componentContext, contactsRepository, appPrefs)
+        DefaultPrivacyComponent(contactsRepository, appPrefs, componentContext)
 
     private fun settingsRootComponent(componentContext: ComponentContext) =
         DefaultSettingsRootComponent(
@@ -85,7 +88,7 @@ class DefaultSettingsComponent(
             { navigation.push(Config.Debug) },
         )
 
-    private fun debugComponent(componentContext: ComponentContext) = DefaultDebugComponent(componentContext)
+    private fun debugComponent(componentContext: ComponentContext) = DefaultDebugComponent(componentContext, messagesRepository, appPrefs)
 
     private fun aboutAppComponent() = DefaultAboutAppComponent()
 

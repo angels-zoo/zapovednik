@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,6 +22,7 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.accompanist.permissions.rememberPermissionState
+import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.components.main.device.connect.ConnectDeviceComponent
 import ru.sangel.zaya.presentation.entities.ConnectDeviceEntity
 
@@ -87,25 +89,29 @@ fun ConnectDeviceItem(
 @Preview(device = "id:pixel_fold")
 @Composable
 private fun PreviewConnectDeviceScreen() {
-    ConnectDeviceScreen(
-        paddingValues = PaddingValues(),
-        component =
-            object : ConnectDeviceComponent {
-                override val model: Value<ConnectDeviceComponent.Model> =
-                    MutableValue(
-                        ConnectDeviceComponent.Model(emptyList()),
-                    )
+    SangelTheme {
+        Surface {
+            ConnectDeviceScreen(
+                paddingValues = PaddingValues(),
+                component =
+                object : ConnectDeviceComponent {
+                    override val model: Value<ConnectDeviceComponent.Model> =
+                        MutableValue(
+                            ConnectDeviceComponent.Model(emptyList()),
+                        )
 
-                override fun observeForDevices() {
-                    TODO("Not yet implemented")
-                }
+                    override fun observeForDevices() {
+                        TODO("Not yet implemented")
+                    }
 
-                override fun connect(
-                    id: String,
-                    onConnected: () -> Unit,
-                ) {
-                    TODO("Not yet implemented")
-                }
-            },
-    )
+                    override fun connect(
+                        id: String,
+                        onConnected: () -> Unit,
+                    ) {
+                        TODO("Not yet implemented")
+                    }
+                },
+            )
+        }
+    }
 }
