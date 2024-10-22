@@ -5,25 +5,26 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import com.yandex.mapkit.Animation
 import com.yandex.mapkit.MapKitFactory
 import com.yandex.mapkit.layers.ObjectEvent
+import com.yandex.mapkit.map.CameraPosition
+import com.yandex.mapkit.map.CameraUpdateReason
 import com.yandex.mapkit.map.IconStyle
 import com.yandex.mapkit.map.RotationType
 import com.yandex.mapkit.mapview.MapView
-import com.yandex.mapkit.user_location.UserLocationObjectListener
 import com.yandex.mapkit.user_location.UserLocationView
 import com.yandex.runtime.image.ImageProvider
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.sangel.zaya.R
 import ru.sangel.zaya.databinding.FragmentMapBinding
-import ru.sangel.zaya.data.map.MapPoints
 import ru.sangel.zaya.presentation.map.MapViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.repeatOnLifecycle
 
-class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener {
+class MapFragment : Fragment(R.layout.fragment_map){
     private var mapView: MapView? = null
     private val viewModel: MapViewModel by viewModel()
     private var binding: FragmentMapBinding? = null
@@ -56,8 +57,8 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
         }
 
         setupUserLocationLayer()
-        viewModel.observeMapZoom(mapView!!)
-        viewModel.observeMapCameraPosition(mapView!!)
+        observeMapZoom(mapView!!)
+        observeMapCameraPosition(mapView!!)
     }
 
     override fun onStop() {
@@ -70,19 +71,60 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
 
     private fun observeMapPoints() {
         val map = mapView!!.mapWindow.map
-        val mapPoints: MapPoints = get()
-        CoroutineScope(Dispatchers.Main).launch {
-            viewModel.mapPoints.collect { points ->
-                points.forEach {
-                    if (!mapPoints.isPointExist(it.userId)) {
-                        mapPoints.addPoint(
-                            it.userId,
-                            map.mapObjects
-                                .addPlacemark()
-                                .setupNearUser(requireContext(), it.location, null, it.name),
+        viewModel.viewModelScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){
+                viewModel.mapPoints.collect { points ->
+                    val actions = points.map { point ->
+                        if (! viewModel.mapPts.isPointExist(point.userId)) MapPointAction.ADD to point
+                        else MapPointAction.UPDATE to point
+                    }
+                    actions.forEach{(action, point) ->
+                        when (action){
+                            MapPointAction.ADD -> {
+                                viewModel.mapPts.addPoint(
+                                    point.userId,
+                                    map.mapObjects
+                                        .addPlacemark()
+                                        .setupNearUser(requireContext(), point.location, null, point.name),
+                                )
+                            }
+                            MapPointAction.UPDATE -> {
+                                viewModel.mapPts.updatePoint(point.userId, point.location)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun observeMapCameraPosition(mapView: MapView) {
+        mapView?.mapWindow?.map?.addCameraListener { _, cameraPosition, cameraUpdateReason, _ ->
+            if (cameraUpdateReason == CameraUpdateReason.GESTURES) {
+                viewModel.setZoom(cameraPosition.zoom)
+            }
+            viewModel.updateCamera(cameraPosition)
+        }
+    }
+
+    private fun observeMapZoom(mapView: MapView) {
+        viewModel.viewModelScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.zoom.collect {
+                    mapView?.let { mapView ->
+                        val cameraPosition = mapView.mapWindow.map.cameraPosition
+                        val newCameraPosition =
+                            CameraPosition(
+                                cameraPosition.target,
+                                it,
+                                cameraPosition.azimuth,
+                                cameraPosition.tilt,
+                            )
+                        mapView.mapWindow.map.move(
+                            newCameraPosition,
+                            Animation(Animation.Type.LINEAR, 1f),
+                            null,
                         )
-                    } else {
-                        mapPoints.updatePoint(it.userId, it.location)
                     }
                 }
             }
@@ -100,31 +142,14 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
             val userLocation = mapKit.createUserLocationLayer(mapView.mapWindow)
             userLocation.isVisible = true
 
-            userLocation.setObjectListener(this)
         }
     }
 
-    override fun onObjectAdded(p0: UserLocationView) {
-        p0.pin.setIcon(
-            ImageProvider.fromResource(
-                requireContext(),
-                R.drawable.ic_map_pin,
-            ),
-            IconStyle().setScale(0.5f),
-        )
+    companion object {
+        enum class MapPointAction {
+            ADD,
+            UPDATE
+        }
     }
-
-    override fun onObjectUpdated(
-        p0: UserLocationView,
-        p1: ObjectEvent,
-    ) {
-        p0.arrow.setIcon(
-            ImageProvider.fromResource(requireContext(), R.drawable.ic_map_user),
-            IconStyle()
-                .setScale(0.5f)
-                .setRotationType(RotationType.ROTATE),
-        )
-    }
-
-    override fun onObjectRemoved(p0: UserLocationView) {}
 }
+
