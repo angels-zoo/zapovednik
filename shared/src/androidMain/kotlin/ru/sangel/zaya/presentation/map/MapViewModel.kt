@@ -62,4 +62,17 @@ class MapViewModel(
         val permission = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
         return permission == PackageManager.PERMISSION_GRANTED
     }
+
+    fun getPointAction(point: MapPointUiEntity): MapPointAction {
+        return if (!mapPts.isPointExist(point.userId)) {
+            MapPointAction.ADD
+        } else {
+            MapPointAction.UPDATE
+        }
+    }
+
+    enum class MapPointAction {
+        ADD,
+        UPDATE
+    }
 }

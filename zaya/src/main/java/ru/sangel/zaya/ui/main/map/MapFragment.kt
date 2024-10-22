@@ -74,13 +74,10 @@ class MapFragment : Fragment(R.layout.fragment_map){
         viewModel.viewModelScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){
                 viewModel.mapPoints.collect { points ->
-                    val actions = points.map { point ->
-                        if (! viewModel.mapPts.isPointExist(point.userId)) MapPointAction.ADD to point
-                        else MapPointAction.UPDATE to point
-                    }
-                    actions.forEach{(action, point) ->
+                    points.map{point ->
+                        val action = viewModel.getPointAction(point)
                         when (action){
-                            MapPointAction.ADD -> {
+                            MapViewModel.MapPointAction.ADD -> {
                                 viewModel.mapPts.addPoint(
                                     point.userId,
                                     map.mapObjects
@@ -88,10 +85,11 @@ class MapFragment : Fragment(R.layout.fragment_map){
                                         .setupNearUser(requireContext(), point.location, null, point.name),
                                 )
                             }
-                            MapPointAction.UPDATE -> {
+                            MapViewModel.MapPointAction.UPDATE -> {
                                 viewModel.mapPts.updatePoint(point.userId, point.location)
                             }
                         }
+
                     }
                 }
             }
@@ -142,13 +140,6 @@ class MapFragment : Fragment(R.layout.fragment_map){
             val userLocation = mapKit.createUserLocationLayer(mapView.mapWindow)
             userLocation.isVisible = true
 
-        }
-    }
-
-    companion object {
-        enum class MapPointAction {
-            ADD,
-            UPDATE
         }
     }
 }
