@@ -8,14 +8,9 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import com.yandex.mapkit.Animation
 import com.yandex.mapkit.MapKitFactory
-import com.yandex.mapkit.layers.ObjectEvent
 import com.yandex.mapkit.map.CameraPosition
 import com.yandex.mapkit.map.CameraUpdateReason
-import com.yandex.mapkit.map.IconStyle
-import com.yandex.mapkit.map.RotationType
 import com.yandex.mapkit.mapview.MapView
-import com.yandex.mapkit.user_location.UserLocationView
-import com.yandex.runtime.image.ImageProvider
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.sangel.zaya.R
@@ -23,6 +18,7 @@ import ru.sangel.zaya.databinding.FragmentMapBinding
 import ru.sangel.zaya.presentation.map.MapViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.repeatOnLifecycle
+import ru.sangel.zaya.presentation.map.MapPointAction
 
 class MapFragment : Fragment(R.layout.fragment_map){
     private var mapView: MapView? = null
@@ -59,6 +55,7 @@ class MapFragment : Fragment(R.layout.fragment_map){
         setupUserLocationLayer()
         observeMapZoom(mapView!!)
         observeMapCameraPosition(mapView!!)
+        observeMapPoints()
     }
 
     override fun onStop() {
@@ -71,28 +68,25 @@ class MapFragment : Fragment(R.layout.fragment_map){
 
     private fun observeMapPoints() {
         val map = mapView!!.mapWindow.map
-        viewModel.viewModelScope.launch {
-            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){
-                viewModel.mapPoints.collect { points ->
-                    points.map{point ->
-                        val action = viewModel.getPointAction(point)
-                        when (action){
-                            MapViewModel.MapPointAction.ADD -> {
-                                viewModel.mapPts.addPoint(
-                                    point.userId,
-                                    map.mapObjects
-                                        .addPlacemark()
-                                        .setupNearUser(requireContext(), point.location, null, point.name),
-                                )
-                            }
-                            MapViewModel.MapPointAction.UPDATE -> {
-                                viewModel.mapPts.updatePoint(point.userId, point.location)
-                            }
+        viewModel.viewModelScope.launch{
+            viewModel.mapPoints.collect { event ->
+                when (event) {
+                    is MapPointAction.AddPoint -> {
+                        if (!viewModel.mapPts.isPointExist(event.userId)) {
+                            viewModel.mapPts.addPoint(
+                                event.userId,
+                                map.mapObjects
+                                    .addPlacemark()
+                                    .setupNearUser(requireContext(), event.location, null, event.name),
+                            )
                         }
-
+                    }
+                    is MapPointAction.UpdatePoint -> {
+                        viewModel.mapPts.updatePoint(event.userId, event.location)
                     }
                 }
             }
+
         }
     }
 
