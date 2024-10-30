@@ -5,7 +5,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import ru.sangel.common.R
 
-val sangelFontFamily =
+val SangelFontFamily =
     FontFamily(
         Font(R.font.aavanteltlight, FontWeight.Light),
         Font(R.font.aavanteltlight, FontWeight.Normal),
