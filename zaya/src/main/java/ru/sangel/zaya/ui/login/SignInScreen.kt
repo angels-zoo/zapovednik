@@ -38,9 +38,7 @@ fun SignInScreen(component: SignInComponent) {
     val snackbarHostState = remember { SnackbarHostState() }
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(
-            space = 30.dp
-        ),
+        verticalArrangement = Arrangement.spacedBy(space = 30.dp),
         modifier = Modifier
             .fillMaxSize()
             .padding(
@@ -56,8 +54,8 @@ fun SignInScreen(component: SignInComponent) {
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
-            value = model.emailOrPhone,
-            onValueChange = component::onEmailOrPhoneFieldChange,
+            value = model.phoneTextField,
+            onValueChange = component::onPhoneFieldChange,
             shape = MaterialTheme.shapes.medium,
             singleLine = true,
             placeholder = {
@@ -73,6 +71,7 @@ fun SignInScreen(component: SignInComponent) {
         ) {
             LoginButton(
                 onClick = component::signIn,
+                enabled = model.canNavigateToNextScreen,
                 content = {
                     Text(
                         text = stringResource(R.string.sign_in_button_text),
@@ -104,12 +103,12 @@ private fun SignInPreview() {
                         get() =
                             MutableValue(
                                 SignInComponent.Model(
-                                    emailOrPhone = "",
+                                    phoneTextField = "",
                                     state = States.Loaded
                                 ),
                             )
 
-                    override fun onEmailOrPhoneFieldChange(email: String) {
+                    override fun onPhoneFieldChange(phone: String) {
                         TODO("Not yet implemented")
                     }
 
