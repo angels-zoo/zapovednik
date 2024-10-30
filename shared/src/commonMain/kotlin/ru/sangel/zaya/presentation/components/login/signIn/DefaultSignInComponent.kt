@@ -6,7 +6,6 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.auth.AuthRepository
@@ -20,16 +19,10 @@ class DefaultSignInComponent(
     private val componentContext: ComponentContext,
     private val toCheckCode: () -> Unit,
     private val toSignUp: (email: String) -> Unit,
-) : SignInComponent,
-    ComponentContext by componentContext {
-    private val _model =
-        MutableValue<SignInComponent.Model>(
-            SignInComponent.Model(
-                "",
-                "",
-                States.Loaded,
-            ),
-        )
+) : SignInComponent, ComponentContext by componentContext {
+
+    private val _model = MutableValue(SignInComponent.Model.default())
+
     private val exceptionHandler =
         coroutineExceptionHandler { errorMessage ->
             if (errorMessage == null) return@coroutineExceptionHandler
@@ -43,12 +36,8 @@ class DefaultSignInComponent(
 
     override val model: Value<SignInComponent.Model> = _model
 
-    override fun onEmailChange(email: String) {
-        _model.update { it.copy(email = email) }
-    }
-
-    override fun onPasswordChange(password: String) {
-        _model.update { it.copy(password = password) }
+    override fun onEmailOrPhoneFieldChange(email: String) {
+        _model.update { it.copy(emailOrPhone = email) }
     }
 
     override fun signIn() {
@@ -56,14 +45,7 @@ class DefaultSignInComponent(
         val messagingToken = firebaseRepository.getMessagingToken()
         messagingToken.addOnSuccessListener { token ->
             CoroutineScope(Dispatchers.IO).launch(exceptionHandler) {
-                authRepository.signIn(
-                    token,
-                    _model.value.email,
-                    _model.value.password,
-                )
-                withContext(Dispatchers.Main) {
-                    toCheckCode.invoke()
-                }
+                TODO()
             }
         }
         messagingToken.addOnFailureListener { exception ->
@@ -71,7 +53,7 @@ class DefaultSignInComponent(
         }
     }
 
-    override fun toSignUp() = toSignUp(model.value.email)
+    override fun toSignUp() = toSignUp(model.value.emailOrPhone)
 
     override fun toCheckCode() {
         toCheckCode.invoke()

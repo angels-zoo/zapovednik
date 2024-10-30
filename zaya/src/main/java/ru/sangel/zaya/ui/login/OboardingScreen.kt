@@ -36,7 +36,7 @@ fun OnboardingScreen(component: OnboardingComponent) {
         Column(modifier = Modifier.fillMaxSize()) {
 
             Column(
-                Modifier.fillMaxSize(),
+                Modifier.fillMaxSize().padding(32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Bottom,
             ) {

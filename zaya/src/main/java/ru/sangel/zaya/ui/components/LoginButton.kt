@@ -2,6 +2,7 @@ package ru.sangel.zaya.ui.components
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -21,13 +22,13 @@ fun LoginButton(
 ) {
     Button(
         onClick = onClick,
-        contentPadding = PaddingValues(horizontal = 78.dp, vertical = 16.dp),
+        contentPadding = PaddingValues(vertical = 16.dp),
         content = content,
-        modifier = modifier,
-        colors =
-        ButtonDefaults.buttonColors(
+        modifier = modifier.fillMaxWidth(),
+        colors = ButtonDefaults.buttonColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
         ),
+        shape = MaterialTheme.shapes.medium
     )
 }
 
