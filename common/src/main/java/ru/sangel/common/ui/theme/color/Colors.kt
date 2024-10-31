@@ -14,6 +14,7 @@ object FigmaColors {
     val s_red = Color(0xFFBB2E2E)
     val major_black = Color(0xFF1A1A1A)
     val minor_grey = Color(0xFF939191)
+    val major_white = Color(0xFFFFFFFF)
 }
 
 @Immutable
@@ -22,7 +23,8 @@ data class ExtendedColors(
     val sGreen: Color,
     val sRed: Color,
     val majorBlack: Color,
-    val minorGrey: Color
+    val minorGrey: Color,
+    val majorWhite: Color
 )
 
 val LocalExtendedColors = staticCompositionLocalOf<ExtendedColors> {
@@ -38,7 +40,8 @@ fun SangelDefaultThemeExtendedColors(
     sGreen = FigmaColors.s_green,
     sRed = FigmaColors.s_red,
     majorBlack = FigmaColors.major_black,
-    minorGrey = FigmaColors.minor_grey
+    minorGrey = FigmaColors.minor_grey,
+    majorWhite = FigmaColors.major_white
 )
 
 val SangelLightColorScheme = lightColorScheme(

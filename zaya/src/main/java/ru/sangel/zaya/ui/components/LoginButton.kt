@@ -1,13 +1,19 @@
 package ru.sangel.zaya.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -26,7 +32,10 @@ fun LoginButton(
         content = content,
         modifier = modifier.fillMaxWidth(),
         colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            containerColor = SangelTheme.colors.sGreen,
+            disabledContainerColor = SangelTheme.colors.majorGreen,
+            contentColor = SangelTheme.colors.majorWhite,
+            disabledContentColor = SangelTheme.colors.majorWhite
         ),
         shape = MaterialTheme.shapes.medium,
         enabled = enabled
@@ -37,11 +46,29 @@ fun LoginButton(
 @Composable
 private fun PreviewLoginButton() {
     SangelTheme {
-        LoginButton(
-            onClick = { /*TODO*/ },
-            content = {
-                Text("123")
+        Surface {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(
+                    space = 16.dp,
+                    alignment = Alignment.CenterVertically
+                ),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxSize().padding(16.dp)
+            ) {
+                LoginButton(
+                    onClick = { /*TODO*/ },
+                    content = {
+                        Text("123")
+                    }
+                )
+                LoginButton(
+                    onClick = { /*TODO*/ },
+                    content = {
+                        Text("123")
+                    },
+                    enabled = false
+                )
             }
-        )
+        }
     }
 }

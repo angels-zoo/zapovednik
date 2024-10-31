@@ -20,7 +20,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.sangel.common.ui.theme.SangelTheme
-import ru.sangel.common.ui.theme.s_green
 import ru.sangel.zaya.R
 
 @Composable
@@ -37,7 +36,7 @@ fun SignUpButton(
         content = {
             Text(
                 text = text,
-                color = s_green,
+                color = SangelTheme.colors.sGreen,
                 style = MaterialTheme.typography.titleSmall
             )
         },
@@ -46,7 +45,7 @@ fun SignUpButton(
         ),
         border = BorderStroke(
             width = 2.dp,
-            color = s_green
+            color = SangelTheme.colors.sGreen
         )
     )
 }
