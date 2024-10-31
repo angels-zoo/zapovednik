@@ -60,7 +60,8 @@ class DefaultSignInComponent(
         }
     }
 
-    private fun String.isValidRussianPhoneNumber() : Boolean = Regex(
-        """^(8|\+7)[\- ]?\(?\d{3}\)?[\- ]?\d{3}[\- ]?\d{2}[\- ]?\d{2}${'$'}"""
-    ).matches(this)
+    companion object {
+        private const val PHONE_PATTERN = """^(8|\+7)[\- ]?\(?\d{3}\)?[\- ]?\d{3}[\- ]?\d{2}[\- ]?\d{2}${'$'}"""
+        private fun String.isValidRussianPhoneNumber() = Regex(PHONE_PATTERN).matches(this)
+    }
 }
