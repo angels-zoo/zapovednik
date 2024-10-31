@@ -37,7 +37,7 @@ fun SignUpButton(
             Text(
                 text = text,
                 color = SangelTheme.colors.sGreen,
-                style = MaterialTheme.typography.titleSmall
+                style = SangelTheme.textStyles.bodyTxtInter
             )
         },
         colors = ButtonDefaults.buttonColors().copy(

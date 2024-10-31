@@ -12,6 +12,10 @@ import ru.sangel.common.ui.theme.color.ExtendedColors
 import ru.sangel.common.ui.theme.color.LocalExtendedColors
 import ru.sangel.common.ui.theme.color.SangelLightColorScheme
 import ru.sangel.common.ui.theme.color.SangelDefaultThemeExtendedColors
+import ru.sangel.common.ui.theme.type.ExtendedTextStyles
+import ru.sangel.common.ui.theme.type.LocalExtendedTextStyles
+import ru.sangel.common.ui.theme.type.SangelDefaultThemeExtendedTextStyles
+import ru.sangel.common.ui.theme.type.SangelTypography
 
 @Composable
 fun SangelTheme(
@@ -29,7 +33,10 @@ fun SangelTheme(
     val shapes = SangelShapes
     val typography = SangelTypography()
 
-    CompositionLocalProvider(LocalExtendedColors provides SangelDefaultThemeExtendedColors()) {
+    CompositionLocalProvider(
+        LocalExtendedColors provides SangelDefaultThemeExtendedColors(),
+        LocalExtendedTextStyles provides SangelDefaultThemeExtendedTextStyles()
+    ) {
         MaterialTheme(
             colorScheme = colors,
             typography = typography,
@@ -40,7 +47,6 @@ fun SangelTheme(
 }
 
 object SangelTheme {
-    val colors: ExtendedColors
-        @Composable
-        get() = LocalExtendedColors.current
+    val colors: ExtendedColors @Composable get() = LocalExtendedColors.current
+    val textStyles: ExtendedTextStyles @Composable get() = LocalExtendedTextStyles.current
 }

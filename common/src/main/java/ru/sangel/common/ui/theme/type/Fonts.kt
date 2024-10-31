@@ -1,4 +1,4 @@
-package ru.sangel.common.ui.theme
+package ru.sangel.common.ui.theme.type
 
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -13,3 +13,8 @@ val SangelFontFamily =
         Font(R.font.aavanteltdemibold, FontWeight.Medium),
         Font(R.font.aavanteltdemibold, FontWeight.SemiBold),
     )
+
+val InterFontFamily = FontFamily(
+    Font(R.font.inter_18pt_regular, FontWeight.Normal),
+    Font(R.font.inter_18pt_semi_bold, FontWeight.SemiBold)
+)

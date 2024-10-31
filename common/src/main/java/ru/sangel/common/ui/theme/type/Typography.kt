@@ -1,11 +1,15 @@
-package ru.sangel.common.ui.theme
+package ru.sangel.common.ui.theme.type
 
 import android.annotation.SuppressLint
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import ru.sangel.common.ui.theme.color.FigmaColors
 
 @SuppressLint("ComposableNaming")
 @Composable
@@ -27,4 +31,36 @@ fun SangelTypography() = Typography(
     titleLarge = MaterialTheme.typography.titleLarge
         .merge(fontFamily = SangelFontFamily)
         .merge(TextStyle(fontWeight = FontWeight.Bold))
+)
+
+object FigmaTextStyles {
+    val body_txt_inter = TextStyle(
+        fontSize = 16.sp,
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.SemiBold,
+        color = FigmaColors.major_white
+    )
+    val minor_txt_inter = TextStyle(
+        fontSize = 16.sp,
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Light,
+        color = FigmaColors.major_black
+    )
+}
+
+@Immutable
+data class ExtendedTextStyles(
+    val bodyTxtInter: TextStyle,
+    val minorTxtInter: TextStyle
+)
+
+val LocalExtendedTextStyles = staticCompositionLocalOf<ExtendedTextStyles> {
+    error("no extended text styles provided")
+}
+
+@SuppressLint("ComposableNaming")
+@Composable
+fun SangelDefaultThemeExtendedTextStyles() : ExtendedTextStyles = ExtendedTextStyles(
+    bodyTxtInter = FigmaTextStyles.body_txt_inter,
+    minorTxtInter = FigmaTextStyles.minor_txt_inter
 )
