@@ -3,26 +3,28 @@ package ru.sangel.zaya.presentation.map
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import androidx.annotation.DrawableRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.yandex.mapkit.layers.ObjectEvent
 import com.yandex.mapkit.map.CameraPosition
 import com.yandex.mapkit.map.IconStyle
+import com.yandex.mapkit.map.PlacemarkMapObject
 import com.yandex.mapkit.map.RotationType
 import com.yandex.mapkit.user_location.UserLocationView
 import com.yandex.runtime.image.ImageProvider
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
-import ru.sangel.zaya.data.map.MapPointsImpl
+import ru.sangel.zaya.data.map.MapPoints
 import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.domain.MapUseCase
 
 class MapViewModel(
     private val mapUseCase: MapUseCase,
-    private val mapRepository: MapRepository
+    private val mapRepository: MapRepository,
+    private val mapPointsI: MapPoints
 ) : ViewModel() {
 
-    val mapPts = MapPointsImpl()
+    val mapPts = mapPointsI
 
     val mapPoints = flow {
         mapUseCase.mapPoints.collect { points ->
@@ -62,8 +64,8 @@ class MapViewModel(
         return permission == PackageManager.PERMISSION_GRANTED
     }
 
-    fun onObjectAdded(p0: UserLocationView, context: Context, resourceId: Int) {
-        p0.pin.setIcon(
+    fun onObjectAdded(p0: PlacemarkMapObject, context: Context, @DrawableRes resourceId: Int) {
+        p0.setIcon(
             ImageProvider.fromResource(
                 context,
                 resourceId,
@@ -73,12 +75,11 @@ class MapViewModel(
     }
 
     fun onObjectUpdated(
-        p0: UserLocationView,
-        p1: ObjectEvent,
+        p0: PlacemarkMapObject,
         context: Context,
-        resourceId: Int
+        @DrawableRes resourceId: Int
     ) {
-        p0.arrow.setIcon(
+        p0.setIcon(
             ImageProvider.fromResource(context, resourceId),
             IconStyle()
                 .setScale(0.5f)

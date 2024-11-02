@@ -6,6 +6,9 @@ import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewModelScope
 import com.yandex.mapkit.Animation
 import com.yandex.mapkit.MapKitFactory
 import com.yandex.mapkit.map.CameraPosition
@@ -15,12 +18,11 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.sangel.zaya.R
 import ru.sangel.zaya.databinding.FragmentMapBinding
-import ru.sangel.zaya.presentation.map.MapViewModel
-import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.repeatOnLifecycle
 import ru.sangel.zaya.presentation.map.MapPointAction
+import ru.sangel.zaya.presentation.map.MapViewModel
 
-class MapFragment : Fragment(R.layout.fragment_map){
+
+class MapFragment : Fragment(R.layout.fragment_map) {
     private var mapView: MapView? = null
     private val viewModel: MapViewModel by viewModel()
     private var binding: FragmentMapBinding? = null
@@ -58,6 +60,11 @@ class MapFragment : Fragment(R.layout.fragment_map){
         observeMapPoints()
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        viewModel.mapPts.deleteAllPoints()
+    }
+
     override fun onStop() {
         val mapKit = MapKitFactory.getInstance()
         mapKit.onStop()
@@ -65,28 +72,40 @@ class MapFragment : Fragment(R.layout.fragment_map){
         super.onStop()
     }
 
-
     private fun observeMapPoints() {
         val map = mapView!!.mapWindow.map
-        viewModel.viewModelScope.launch{
-            viewModel.mapPoints.collect { event ->
-                when (event) {
-                    is MapPointAction.AddPoint -> {
-                        if (!viewModel.mapPts.isPointExist(event.userId)) {
-                            viewModel.mapPts.addPoint(
-                                event.userId,
-                                map.mapObjects
+        viewModel.viewModelScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){
+                viewModel.mapPoints.collect { event ->
+                    when (event) {
+                        is MapPointAction.AddPoint -> {
+                            if (!viewModel.mapPts.isPointExist(event.userId)) {
+                                val mark = map.mapObjects
                                     .addPlacemark()
-                                    .setupNearUser(requireContext(), event.location, null, event.name),
-                            )
+                                    .setupNearUser(requireContext(), event.location, null, event.name)
+                                viewModel.mapPts.addPoint(
+                                    event.userId,
+                                    mark,
+                                )
+                                viewModel.onObjectAdded(mark, requireContext(), R.drawable.ic_map_user)
+
+                            }
                         }
-                    }
-                    is MapPointAction.UpdatePoint -> {
-                        viewModel.mapPts.updatePoint(event.userId, event.location)
+                        is MapPointAction.UpdatePoint -> {
+                            val mark = viewModel.mapPts.getPoint(event.userId)
+                            viewModel.mapPts.updatePoint(event.userId, event.location)
+                            if (mark != null) {
+                                mark.geometry = event.location
+                                viewModel.onObjectUpdated(
+                                    mark,
+                                    requireContext(),
+                                    R.drawable.ic_map_user
+                                )
+                            }
+                        }
                     }
                 }
             }
-
         }
     }
 
@@ -133,7 +152,6 @@ class MapFragment : Fragment(R.layout.fragment_map){
             val mapKit = MapKitFactory.getInstance()
             val userLocation = mapKit.createUserLocationLayer(mapView.mapWindow)
             userLocation.isVisible = true
-
         }
     }
 }
