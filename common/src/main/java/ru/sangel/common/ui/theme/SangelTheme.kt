@@ -4,7 +4,6 @@ import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -312,12 +311,11 @@ fun SangelTheme(
             bodySmall = MaterialTheme.typography.bodySmall.merge(fontFamily = sangelFontFamily),
             labelMedium = MaterialTheme.typography.labelMedium.merge(fontFamily = sangelFontFamily),
         )
-    val shapes =
-        Shapes(
-            small = RoundedCornerShape(4.dp),
-            medium = RoundedCornerShape(4.dp),
-            large = RoundedCornerShape(0.dp),
-        )
+    val shapes = Shapes(
+        small = RoundedCornerShape(8.dp),
+        medium = RoundedCornerShape(16.dp),
+        large = RoundedCornerShape(32.dp),
+    )
 
     MaterialTheme(
         colorScheme = colors,

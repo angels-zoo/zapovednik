@@ -2,6 +2,7 @@ package ru.sangel.common.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+val s_green = Color(0xFF7C8C39)
 val primaryLight = Color(0xFF596336)
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFFB8C28D)

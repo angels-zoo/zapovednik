@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="start">НАЧАТЬ</string>
-    <string name="login">Войдите в свой аккаунт</string>
+    <string name="login">Вход SANGEL</string>
     <string name="enter_code">Введите код из письма</string>
     <string name="my_devices">Мои устройства</string>
     <string name="braclet_s">Браслет S</string>
@@ -15,7 +15,7 @@
     <string name="contacts">Контакты</string>
     <string name="all_around">Все поблизости</string>
     <string name="all_around_caption">Все пользователи смогу увидеть вашу геолокацию</string>
-    <string name="sign_up">Регистрация</string>
+    <string name="sign_up">Зарегистрироваться</string>
     <string name="name">Имя</string>
     <string name="your_name">Ваше имя…</string>
     <string name="_7_952_812_751_82">+7 (952) 812 75–12</string>
@@ -42,4 +42,6 @@
     <string name="change_photo">Изменить фото</string>
     <string name="second_name">Фамилия</string>
     <string name="last_name_example">Иванова</string>
+    <string name="email_or_phone_placeholder">Телефон или почта</string>
+    <string name="sign_in_button_text">Войти</string>
 </resources>

@@ -2,7 +2,7 @@ package ru.sangel.zaya.ui.components
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -15,19 +15,21 @@ import ru.sangel.common.ui.theme.SangelTheme
 
 @Composable
 fun LoginButton(
-    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
     content: @Composable (RowScope) -> Unit,
 ) {
     Button(
         onClick = onClick,
-        contentPadding = PaddingValues(horizontal = 78.dp, vertical = 16.dp),
+        contentPadding = PaddingValues(vertical = 16.dp),
         content = content,
-        modifier = modifier,
-        colors =
-        ButtonDefaults.buttonColors(
+        modifier = modifier.fillMaxWidth(),
+        colors = ButtonDefaults.buttonColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
         ),
+        shape = MaterialTheme.shapes.medium,
+        enabled = enabled
     )
 }
 
@@ -35,8 +37,11 @@ fun LoginButton(
 @Composable
 private fun PreviewLoginButton() {
     SangelTheme {
-        LoginButton(onClick = { /*TODO*/ }) {
-            Text("123")
-        }
+        LoginButton(
+            onClick = { /*TODO*/ },
+            content = {
+                Text("123")
+            }
+        )
     }
 }

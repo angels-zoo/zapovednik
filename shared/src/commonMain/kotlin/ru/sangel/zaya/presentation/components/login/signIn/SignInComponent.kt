@@ -6,9 +6,7 @@ import ru.sangel.zaya.presentation.entities.States
 interface SignInComponent {
     val model: Value<Model>
 
-    fun onEmailChange(email: String)
-
-    fun onPasswordChange(password: String)
+    fun onPhoneFieldChange(phone: String)
 
     fun signIn()
 
@@ -17,8 +15,8 @@ interface SignInComponent {
     fun toCheckCode()
 
     data class Model(
-        val email: String,
-        val password: String,
-        val state: States,
+        val phoneTextField: String = "",
+        val state: States = States.Loaded,
+        val canNavigateToNextScreen: Boolean = false
     )
 }
