@@ -1,6 +1,5 @@
 package ru.sangel.common.ui.theme.color
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -31,9 +30,8 @@ val LocalExtendedColors = staticCompositionLocalOf<ExtendedColors> {
     error("no extended colors provided")
 }
 
-@SuppressLint("ComposableNaming")
 @Composable
-fun SangelDefaultThemeExtendedColors(
+fun sangelDefaultThemeExtendedColors(
     isDarkTheme: Boolean = isSystemInDarkTheme()
 ) : ExtendedColors = ExtendedColors(
     majorGreen = FigmaColors.major_green,
@@ -44,7 +42,7 @@ fun SangelDefaultThemeExtendedColors(
     majorWhite = FigmaColors.major_white
 )
 
-val SangelLightColorScheme = lightColorScheme(
+val sangelLightColorScheme = lightColorScheme(
     primary = primaryLight,
     onPrimary = onPrimaryLight,
     primaryContainer = primaryContainerLight,

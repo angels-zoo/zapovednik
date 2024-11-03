@@ -10,12 +10,12 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import ru.sangel.common.ui.theme.color.ExtendedColors
 import ru.sangel.common.ui.theme.color.LocalExtendedColors
-import ru.sangel.common.ui.theme.color.SangelLightColorScheme
-import ru.sangel.common.ui.theme.color.SangelDefaultThemeExtendedColors
+import ru.sangel.common.ui.theme.color.sangelLightColorScheme
+import ru.sangel.common.ui.theme.color.sangelDefaultThemeExtendedColors
 import ru.sangel.common.ui.theme.type.ExtendedTextStyles
 import ru.sangel.common.ui.theme.type.LocalExtendedTextStyles
-import ru.sangel.common.ui.theme.type.SangelDefaultThemeExtendedTextStyles
-import ru.sangel.common.ui.theme.type.SangelTypography
+import ru.sangel.common.ui.theme.type.sangelDefaultThemeExtendedTextStyles
+import ru.sangel.common.ui.theme.type.sangelTypography
 
 @Composable
 fun SangelTheme(
@@ -29,13 +29,13 @@ fun SangelTheme(
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
         }
     }
-    val colors = SangelLightColorScheme
-    val shapes = SangelShapes
-    val typography = SangelTypography()
+    val colors = sangelLightColorScheme
+    val shapes = sangelShapes
+    val typography = sangelTypography()
 
     CompositionLocalProvider(
-        LocalExtendedColors provides SangelDefaultThemeExtendedColors(),
-        LocalExtendedTextStyles provides SangelDefaultThemeExtendedTextStyles()
+        LocalExtendedColors provides sangelDefaultThemeExtendedColors(),
+        LocalExtendedTextStyles provides sangelDefaultThemeExtendedTextStyles()
     ) {
         MaterialTheme(
             colorScheme = colors,

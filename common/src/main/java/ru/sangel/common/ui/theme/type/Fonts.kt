@@ -5,7 +5,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import ru.sangel.common.R
 
-val SangelFontFamily =
+val sangelFontFamily =
     FontFamily(
         Font(R.font.aavanteltlight, FontWeight.Light),
         Font(R.font.aavanteltlight, FontWeight.Normal),
@@ -14,7 +14,7 @@ val SangelFontFamily =
         Font(R.font.aavanteltdemibold, FontWeight.SemiBold),
     )
 
-val InterFontFamily = FontFamily(
+val interFontFamily = FontFamily(
     Font(R.font.inter_18pt_regular, FontWeight.Normal),
     Font(R.font.inter_18pt_semi_bold, FontWeight.SemiBold)
 )
