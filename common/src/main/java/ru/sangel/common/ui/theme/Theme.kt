@@ -10,12 +10,11 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import ru.sangel.common.ui.theme.color.ExtendedColors
 import ru.sangel.common.ui.theme.color.LocalExtendedColors
-import ru.sangel.common.ui.theme.color.sangelLightColorScheme
 import ru.sangel.common.ui.theme.color.sangelDefaultThemeExtendedColors
+import ru.sangel.common.ui.theme.color.sangelLightColorScheme
 import ru.sangel.common.ui.theme.type.ExtendedTextStyles
 import ru.sangel.common.ui.theme.type.LocalExtendedTextStyles
 import ru.sangel.common.ui.theme.type.sangelDefaultThemeExtendedTextStyles
-import ru.sangel.common.ui.theme.type.sangelTypography
 
 @Composable
 fun SangelTheme(
@@ -31,7 +30,6 @@ fun SangelTheme(
     }
     val colors = sangelLightColorScheme
     val shapes = sangelShapes
-    val typography = sangelTypography()
 
     CompositionLocalProvider(
         LocalExtendedColors provides sangelDefaultThemeExtendedColors(),
@@ -39,7 +37,6 @@ fun SangelTheme(
     ) {
         MaterialTheme(
             colorScheme = colors,
-            typography = typography,
             shapes = shapes,
             content = content,
         )
