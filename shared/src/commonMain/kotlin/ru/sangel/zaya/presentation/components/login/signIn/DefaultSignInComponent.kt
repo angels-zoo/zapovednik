@@ -16,7 +16,7 @@ class DefaultSignInComponent(
     coroutineContext: CoroutineContext = Dispatchers.IO,
     private val authRepository: AuthRepository,
     private val firebaseRepository: FirebaseRepository,
-    private val toCheckCode: () -> Unit,
+    private val toCheckCode: (phoneNumber: String) -> Unit,
     private val toSignUp: (email: String) -> Unit,
 ) : SignInComponent, BaseComponent(componentContext, coroutineContext) {
 
@@ -32,10 +32,10 @@ class DefaultSignInComponent(
         }
     }
 
-    override fun toSignUp() = toSignUp(model.value.phoneTextField)
+    override fun toSignUp() = toSignUp(_model.value.phoneTextField)
 
     override fun toCheckCode() {
-        toCheckCode.invoke()
+        toCheckCode(_model.value.phoneTextField)
     }
 
     override fun onException(error: String?) {

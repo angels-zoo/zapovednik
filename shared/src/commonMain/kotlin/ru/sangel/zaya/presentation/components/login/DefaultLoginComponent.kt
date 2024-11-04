@@ -7,9 +7,7 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.value.Value
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.serialization.Serializable
 import ru.sangel.zaya.LOGIN_STACK
 import ru.sangel.zaya.data.auth.AuthRepository
@@ -49,21 +47,26 @@ class DefaultLoginComponent(
             is LoginConfig.Onboarding ->
                 LoginComponent.Child.Onboarding(onboardingComponent(componentContext))
 
-            is LoginConfig.SignIn ->
-                LoginComponent.Child.SignIn(
-                    signInComponent(componentContext),
-                )
+            is LoginConfig.SignIn -> LoginComponent.Child.SignIn(signInComponent(componentContext))
 
-            is LoginConfig.ConfirmCode ->
-                LoginComponent.Child.ConfirmCode(confirmCodeComponent(componentContext))
+            is LoginConfig.ConfirmCode -> LoginComponent.Child.ConfirmCode(
+                confirmCodeComponent(
+                    componentContext = componentContext,
+                    phoneNumber = config.phoneNumber
+                )
+            )
 
             is LoginConfig.SignUp -> LoginComponent.Child.SignUp(signUpComponent(config.withMail))
         }
 
     private fun signUpComponent(email: String) =
-        DefaultSignUpComponent(email, authRepository, componentContext, { navigation.pop() }) {
-            navigation.push(LoginConfig.ConfirmCode)
-        }
+        DefaultSignUpComponent(
+            email = email,
+            authRepository = authRepository,
+            componentContext = componentContext,
+            onBack = { navigation.pop() },
+            toCheckCode = { navigation.push(LoginConfig.ConfirmCode(phoneNumber = it)) }
+        )
 
     private fun onboardingComponent(componentContext: ComponentContext) =
         DefaultOnboardingComponent(componentContext) {
@@ -76,17 +79,19 @@ class DefaultLoginComponent(
             authRepository = authRepository,
             componentContext = componentContext,
             toCheckCode = {
-                navigation.push(LoginConfig.ConfirmCode)
+                navigation.push(LoginConfig.ConfirmCode(phoneNumber = it))
             },
             toSignUp = {
                 navigation.push(LoginConfig.SignUp(it))
             }
         )
 
-    private fun confirmCodeComponent(componentContext: ComponentContext) =
+    private fun confirmCodeComponent(componentContext: ComponentContext, phoneNumber : String) =
         DefaultConfirmCodeComponent(
             authRepository = authRepository,
-            componentContext = componentContext
+            componentContext = componentContext,
+            phoneNumber = phoneNumber,
+            backToSignIn = ::onBack
         )
 
     override fun onException(error: String?) {
@@ -111,6 +116,6 @@ class DefaultLoginComponent(
         ) : LoginConfig
 
         @Serializable
-        data object ConfirmCode : LoginConfig
+        data class ConfirmCode(val phoneNumber: String) : LoginConfig
     }
 }

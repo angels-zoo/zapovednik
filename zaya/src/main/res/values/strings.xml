@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="start">НАЧАТЬ</string>
-    <string name="login">Вход SANGEL</string>
-    <string name="enter_code">Введите код из письма</string>
+    <string name="enter_sangel">Вход SANGEL</string>
+    <string name="enter_code">Введите код из SMS:</string>
     <string name="my_devices">Мои устройства</string>
     <string name="braclet_s">Браслет S</string>
     <string name="account">Аккаунт</string>
@@ -43,5 +43,7 @@
     <string name="second_name">Фамилия</string>
     <string name="last_name_example">Иванова</string>
     <string name="phone_number_placeholder">Телефон</string>
-    <string name="sign_in_button_text">Войти</string>
+    <string name="enter">Войти</string>
+    <string name="code_has_been_sent_to_number">На номер %1$s был отправлен код-подтвержение.</string>
+    <string name="get_new_code_in">Получить новый код через</string>
 </resources>

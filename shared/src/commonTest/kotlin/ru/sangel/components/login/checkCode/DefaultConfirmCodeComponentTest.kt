@@ -28,8 +28,9 @@ class DefaultConfirmCodeComponentTest {
     ) = DefaultConfirmCodeComponent(
         authRepository = authRepository,
         componentContext = DefaultComponentContext(LifecycleRegistry()),
-        toMain = enterCode,
-        coroutineContext
+        phoneNumber = "",
+        coroutineContext = coroutineContext,
+        backToSignIn = {}
     )
 
     @Before

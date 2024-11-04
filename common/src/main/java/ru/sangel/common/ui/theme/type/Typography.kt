@@ -9,22 +9,33 @@ import androidx.compose.ui.unit.sp
 import ru.sangel.common.ui.theme.color.FigmaColors
 
 object FigmaTextStyles {
-    val body_txt_inter = TextStyle(
+    val minor_txt = TextStyle(
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Normal,
+        color = FigmaColors.minor_grey
+    )
+    val body_txt = TextStyle(
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
-        color = FigmaColors.major_white
+        color = FigmaColors.major_black
     )
-    val minor_txt_inter = TextStyle(
-        fontSize = 16.sp,
-        fontWeight = FontWeight.Light,
+    val header = TextStyle(
+        fontSize = 24.sp,
+        fontWeight = FontWeight.Bold,
+        color = FigmaColors.major_black
+    )
+    val for_comments = TextStyle(
+        fontSize = 14.sp,
+        fontWeight = FontWeight.Thin,
         color = FigmaColors.major_black
     )
 }
 
 @Immutable
 data class ExtendedTextStyles(
-    val bodyTxtInter: TextStyle,
-    val minorTxtInter: TextStyle
+    val minorTxt: TextStyle,
+    val bodyTxt: TextStyle,
+    val header: TextStyle,
 )
 
 val LocalExtendedTextStyles = staticCompositionLocalOf<ExtendedTextStyles> {
@@ -33,6 +44,7 @@ val LocalExtendedTextStyles = staticCompositionLocalOf<ExtendedTextStyles> {
 
 @Composable
 fun sangelDefaultThemeExtendedTextStyles() : ExtendedTextStyles = ExtendedTextStyles(
-    bodyTxtInter = FigmaTextStyles.body_txt_inter,
-    minorTxtInter = FigmaTextStyles.minor_txt_inter
+    minorTxt = FigmaTextStyles.minor_txt,
+    bodyTxt = FigmaTextStyles.body_txt,
+    header = FigmaTextStyles.header
 )

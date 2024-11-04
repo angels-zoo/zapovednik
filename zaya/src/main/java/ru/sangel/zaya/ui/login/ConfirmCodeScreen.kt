@@ -1,131 +1,167 @@
 package ru.sangel.zaya.ui.login
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.UrlAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withAnnotation
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
+import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent
-import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.ui.components.CodeField
-import ru.sangel.zaya.ui.components.ErrorState
-import ru.sangel.zaya.ui.components.LoginButton
-import ru.sangel.common.ui.theme.SangelTheme
+import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 
 @OptIn(ExperimentalTextApi::class)
 @Composable
 fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
-    val model by component.model.subscribeAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
-    ErrorState(model.state, snackbarHostState)
 
-    Scaffold(
+    val model by component.model.subscribeAsState()
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+            .padding(46.dp),
+        verticalArrangement = Arrangement.spacedBy(
+            space = 24.dp,
+            alignment = Alignment.CenterVertically
+        )
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(it)
-                .padding(horizontal = 32.dp)
+        Text(
+            text = stringResource(R.string.enter_sangel),
+            style = SangelTheme.textStyles.header,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center
+        )
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.CenterStart
         ) {
-            Text(
-                stringResource(R.string.enter_code),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                contentDescription = "back",
+                tint = SangelTheme.colors.sGreen,
+                modifier = Modifier
+                    .size(60.dp)
+                    .clip(CircleShape)
+                    .clickable(
+                        onClick = { component.backToSignIn() }
+                    )
             )
-            Spacer(modifier = Modifier.size(8.dp))
-            CodeField(value = model.code, length = 6, onValueChange = component::onCodeChanges)
-                Text(
-                    buildAnnotatedString {
-                        append("Выслать новый код можно через ")
-                        withStyle(style = SpanStyle(textDecoration = TextDecoration.Underline)) {
-                            withAnnotation(UrlAnnotation("sangel://signIn")) {
-                                append(model.timer.toTimer())
-                            }
-                        }
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
-            Spacer(modifier = Modifier.size(64.dp))
-            Column(
+            Text(
+                text = stringResource(id = R.string.enter_code),
+                style = SangelTheme.textStyles.bodyTxt,
                 modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                LoginButton(onClick = component::backToSignIn) {
-                    Text(text = "ОТПРАВИТЬ КОД", fontSize = 12.sp)
-                }
-            }
+                textAlign = TextAlign.Center
+            )
         }
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            CodeField(
+                value = model.code,
+                length = ConfirmCodeComponent.Model.CODE_LENGTH,
+                onValueChange = component::onCodeChanges
+            )
+            Text(
+                text = buildAnnotatedString {
+                    append(
+                        text = stringResource(
+                            id = R.string.code_has_been_sent_to_number,
+                            component.phoneNumber
+                        )
+                    )
+                    append("\n\n")
+                    append(
+                        text = stringResource(id = R.string.get_new_code_in) + " "
+                    )
+                    withStyle(style = SpanStyle(textDecoration = TextDecoration.Underline)) {
+                        withAnnotation(UrlAnnotation("sangel://signIn")) {
+                            append(model.secondsLeftFormatted)
+                        }
+                    }
+                },
+                style = SangelTheme.textStyles.minorTxt,
+            )
+        }
+        SangelButtonWideGreen(
+            enabled = model.isCodeValid,
+            onClick = component::enter,
+            content = {
+                Text(
+                    text = stringResource(id = R.string.enter),
+                    style = SangelTheme.textStyles.bodyTxt,
+                    color = SangelTheme.colors.majorWhite
+                )
+            }
+        )
     }
 }
 
-private fun Int.toTimer(): String = "$this секунд"
-
+@Preview(device = "id:pixel_3a")
 @Preview(device = "id:Nexus One")
 @Preview(device = "id:Galaxy Nexus")
 @Preview(device = "id:Nexus 4")
-@Preview(device = "id:pixel_3a")
 @Preview(device = "id:pixel_fold")
 @Composable
 private fun SignInPreview() {
     SangelTheme {
-        ConfirmCodeScreen(
-            object : ConfirmCodeComponent {
-                override val model: Value<ConfirmCodeComponent.Model>
-                    get() =
-                        MutableValue(
-                            ConfirmCodeComponent.Model("", 0, States.Loaded),
-                        )
+        Surface {
+            ConfirmCodeScreen(
+                object : ConfirmCodeComponent {
+                    override val model: Value<ConfirmCodeComponent.Model>
+                        get() = MutableValue(ConfirmCodeComponent.Model())
+                    override val phoneNumber: String
+                        get() = "+79932191514"
 
-                override fun onCodeChanges(code: String) {
-                    TODO("Not yet implemented")
-                }
+                    override fun onCodeChanges(code: String) {
+                        TODO("Not yet implemented")
+                    }
 
-                override fun backToSignIn() {
-                    TODO("Not yet implemented")
-                }
+                    override fun backToSignIn() {
+                        TODO("Not yet implemented")
+                    }
 
-                override fun enter() {
-                    TODO("Not yet implemented")
-                }
+                    override fun enter() {
+                        TODO("Not yet implemented")
+                    }
 
-                override fun resendCode() {
-                    TODO("Not yet implemented")
+                    override fun resendCode() {
+                        TODO("Not yet implemented")
+                    }
                 }
-            },
-        )
+            )
+        }
     }
 }

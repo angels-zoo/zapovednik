@@ -18,13 +18,16 @@ import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.presentation.utils.coroutineExceptionHandler
 import kotlin.coroutines.CoroutineContext
 
+/**
+ * @param toCheckCode navigate with phone number, on which the sms will be sent
+ */
 class DefaultSignUpComponent(
     private val email: String,
     private val authRepository: AuthRepository,
     componentContext: ComponentContext,
     private val onBack: () -> Unit,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-    private val toCheckCode: () -> Unit,
+    private val toCheckCode: (String) -> Unit,
 ) : SignUpComponent, BaseComponent(componentContext, coroutineContext) {
     private val _model =
         MutableValue(
@@ -60,9 +63,7 @@ class DefaultSignUpComponent(
                         middleName = middleName,
                         phone = phoneNumber,
                     )
-                    withContext(Dispatchers.Main) {
-                        toCheckCode.invoke()
-                    }
+                    toCheckCode(TODO())
                 } else {
                     _model.update {
                         it.copy(state = States.Error("Email не соответсвует формату"))

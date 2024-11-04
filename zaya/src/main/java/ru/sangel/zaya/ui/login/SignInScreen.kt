@@ -28,9 +28,8 @@ import com.arkivanov.decompose.value.Value
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent
-import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.ui.components.ErrorState
-import ru.sangel.zaya.ui.components.LoginButton
+import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SignUpButton
 
 @Composable
@@ -48,7 +47,7 @@ fun SignInScreen(component: SignInComponent) {
             )
     ) {
         Text(
-            text = stringResource(R.string.login),
+            text = stringResource(R.string.enter_sangel),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
@@ -62,7 +61,7 @@ fun SignInScreen(component: SignInComponent) {
             placeholder = {
                 Text(
                     text = stringResource(id = R.string.phone_number_placeholder),
-                    style = SangelTheme.textStyles.minorTxtInter
+                    style = SangelTheme.textStyles.minorTxt
                 )
             },
             modifier = Modifier.fillMaxWidth(),
@@ -74,13 +73,14 @@ fun SignInScreen(component: SignInComponent) {
                 alignment = Alignment.CenterVertically
             )
         ) {
-            LoginButton(
+            SangelButtonWideGreen(
                 onClick = component::toCheckCode,
                 enabled = model.canNavigateToNextScreen,
                 content = {
                     Text(
-                        text = stringResource(R.string.sign_in_button_text),
-                        style = SangelTheme.textStyles.bodyTxtInter
+                        text = stringResource(R.string.enter),
+                        style = SangelTheme.textStyles.bodyTxt,
+                        color = SangelTheme.colors.majorWhite
                     )
                 }
             )

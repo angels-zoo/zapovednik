@@ -35,7 +35,7 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import ru.sangel.zaya.R
 import ru.sangel.zaya.ui.components.ErrorState
-import ru.sangel.zaya.ui.components.LoginButton
+import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
 
@@ -75,7 +75,7 @@ fun SignUpScreen(component: SignUpComponent) {
             )
         },
         floatingActionButton = {
-            LoginButton(onClick = component::singUp, modifier = Modifier.navigationBarsPadding()) {
+            SangelButtonWideGreen(onClick = component::singUp, modifier = Modifier.navigationBarsPadding()) {
                 Text(stringResource(R.string.next))
             }
         },
