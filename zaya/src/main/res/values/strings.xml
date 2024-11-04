@@ -42,6 +42,6 @@
     <string name="change_photo">Изменить фото</string>
     <string name="second_name">Фамилия</string>
     <string name="last_name_example">Иванова</string>
-    <string name="email_or_phone_placeholder">Телефон или почта</string>
+    <string name="phone_number_placeholder">Телефон</string>
     <string name="sign_in_button_text">Войти</string>
 </resources>
