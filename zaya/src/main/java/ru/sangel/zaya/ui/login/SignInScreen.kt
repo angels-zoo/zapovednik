@@ -59,7 +59,10 @@ fun SignInScreen(component: SignInComponent) {
             shape = MaterialTheme.shapes.medium,
             singleLine = true,
             placeholder = {
-                Text(text = stringResource(id = R.string.email_or_phone_placeholder))
+                Text(
+                    text = stringResource(id = R.string.email_or_phone_placeholder),
+                    style = SangelTheme.textStyles.minorTxtInter
+                )
             },
             modifier = Modifier.fillMaxWidth(),
         )
@@ -75,7 +78,7 @@ fun SignInScreen(component: SignInComponent) {
                 content = {
                     Text(
                         text = stringResource(R.string.sign_in_button_text),
-                        fontSize = 12.sp
+                        style = SangelTheme.textStyles.bodyTxtInter
                     )
                 }
             )
