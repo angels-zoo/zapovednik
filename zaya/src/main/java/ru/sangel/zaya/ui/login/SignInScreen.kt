@@ -75,7 +75,7 @@ fun SignInScreen(component: SignInComponent) {
             )
         ) {
             LoginButton(
-                onClick = component::signIn,
+                onClick = component::toCheckCode,
                 enabled = model.canNavigateToNextScreen,
                 content = {
                     Text(
@@ -105,19 +105,9 @@ private fun SignInPreview() {
             SignInScreen(
                 object : SignInComponent {
                     override val model: Value<SignInComponent.Model>
-                        get() =
-                            MutableValue(
-                                SignInComponent.Model(
-                                    phoneTextField = "",
-                                    state = States.Loaded
-                                ),
-                            )
+                        get() = MutableValue(SignInComponent.Model())
 
                     override fun onPhoneFieldChange(phone: String) {
-                        TODO("Not yet implemented")
-                    }
-
-                    override fun signIn() {
                         TODO("Not yet implemented")
                     }
 

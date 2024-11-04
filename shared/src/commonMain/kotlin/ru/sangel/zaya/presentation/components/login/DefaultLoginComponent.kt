@@ -15,23 +15,22 @@ import ru.sangel.zaya.LOGIN_STACK
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.data.settings.AppPrefs
+import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.checkCode.DefaultConfirmCodeComponent
 import ru.sangel.zaya.presentation.components.login.onboarding.DefaultOnboardingComponent
 import ru.sangel.zaya.presentation.components.login.signIn.DefaultSignInComponent
 import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent
+import kotlin.coroutines.CoroutineContext
 
 class DefaultLoginComponent(
     private val authRepository: AuthRepository,
     private val firebaseRepository: FirebaseRepository,
     private val appPrefs: AppPrefs,
     private val componentContext: ComponentContext,
-    private val toMain: () -> Unit,
-) : LoginComponent,
-    ComponentContext by componentContext {
+    coroutineContext: CoroutineContext = Dispatchers.IO
+) : LoginComponent, BaseComponent(componentContext, coroutineContext) {
+
     private val navigation = StackNavigation<LoginConfig>()
-
-    private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-
     override val stack: Value<ChildStack<*, LoginComponent.Child>> =
         childStack(
             source = navigation,
@@ -41,10 +40,6 @@ class DefaultLoginComponent(
             handleBackButton = true,
             childFactory = ::child,
         )
-
-    override fun onBack() {
-        navigation.pop()
-    }
 
     private fun child(
         config: LoginConfig,
@@ -81,14 +76,26 @@ class DefaultLoginComponent(
             authRepository = authRepository,
             componentContext = componentContext,
             toCheckCode = {
-                toMain.invoke()
+                navigation.push(LoginConfig.ConfirmCode)
             },
-        ) {
-            navigation.push(DefaultLoginComponent.LoginConfig.SignUp(it))
-        }
+            toSignUp = {
+                navigation.push(LoginConfig.SignUp(it))
+            }
+        )
 
     private fun confirmCodeComponent(componentContext: ComponentContext) =
-        DefaultConfirmCodeComponent(authRepository, componentContext, toMain)
+        DefaultConfirmCodeComponent(
+            authRepository = authRepository,
+            componentContext = componentContext
+        )
+
+    override fun onException(error: String?) {
+        // TODO("Not yet implemented")
+    }
+
+    override fun onBack() {
+        navigation.pop()
+    }
 
     @Serializable
     private sealed interface LoginConfig {

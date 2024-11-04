@@ -60,13 +60,11 @@ class DefaultRootComponent(
 
     private fun loginComponent(componentContext: ComponentContext): LoginComponent =
         DefaultLoginComponent(
-            authRepository,
+            authRepository = authRepository,
             firebaseRepository = firebaseRepository,
             appPrefs = appPrefs,
-            componentContext,
-        ) {
-            navigation.push(TopConfig.Main)
-        }
+            componentContext = componentContext
+        )
 
     private fun mainComponent(componentContext: ComponentContext): MainComponent =
         DefaultMainComponent(

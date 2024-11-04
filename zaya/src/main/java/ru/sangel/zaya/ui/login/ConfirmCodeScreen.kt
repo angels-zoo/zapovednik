@@ -18,7 +18,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.UrlAnnotation
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withAnnotation
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -33,6 +40,7 @@ import ru.sangel.zaya.ui.components.ErrorState
 import ru.sangel.zaya.ui.components.LoginButton
 import ru.sangel.common.ui.theme.SangelTheme
 
+@OptIn(ExperimentalTextApi::class)
 @Composable
 fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
     val model by component.model.subscribeAsState()
@@ -58,25 +66,25 @@ fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
             )
             Spacer(modifier = Modifier.size(8.dp))
             CodeField(value = model.code, length = 6, onValueChange = component::onCodeChanges)
-//                Text(
-//                    buildAnnotatedString {
-//                        append("Выслать новый код можно через ")
-//                        withStyle(style = SpanStyle(textDecoration = TextDecoration.Underline)) {
-//                            withAnnotation(UrlAnnotation("sangel://signIn")) {
-//                                append(model.timer.toTimer())
-//                            }
-//                        }
-//                    },
-//                    style = MaterialTheme.typography.labelLarge,
-//                    fontWeight = FontWeight.Medium,
-//                    color = MaterialTheme.colorScheme.onBackground,
-//                )
+                Text(
+                    buildAnnotatedString {
+                        append("Выслать новый код можно через ")
+                        withStyle(style = SpanStyle(textDecoration = TextDecoration.Underline)) {
+                            withAnnotation(UrlAnnotation("sangel://signIn")) {
+                                append(model.timer.toTimer())
+                            }
+                        }
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
             Spacer(modifier = Modifier.size(64.dp))
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                LoginButton(onClick = component::toMain) {
+                LoginButton(onClick = component::backToSignIn) {
                     Text(text = "ОТПРАВИТЬ КОД", fontSize = 12.sp)
                 }
             }
@@ -106,7 +114,15 @@ private fun SignInPreview() {
                     TODO("Not yet implemented")
                 }
 
-                override fun toMain() {
+                override fun backToSignIn() {
+                    TODO("Not yet implemented")
+                }
+
+                override fun enter() {
+                    TODO("Not yet implemented")
+                }
+
+                override fun resendCode() {
                     TODO("Not yet implemented")
                 }
             },

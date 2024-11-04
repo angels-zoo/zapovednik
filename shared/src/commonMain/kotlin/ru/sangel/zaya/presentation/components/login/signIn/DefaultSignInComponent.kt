@@ -32,19 +32,6 @@ class DefaultSignInComponent(
         }
     }
 
-    override fun signIn() {
-        _model.update { it.copy(state = States.Loading) }
-        val messagingToken = firebaseRepository.getMessagingToken()
-        messagingToken.addOnSuccessListener { token ->
-            coroutineScope.launchWithExceptionHandler {
-                // TODO(#476115)
-            }
-        }
-        messagingToken.addOnFailureListener { exception ->
-            _model.update { it.copy(state = States.Error(exception.localizedMessage ?: "")) }
-        }
-    }
-
     override fun toSignUp() = toSignUp(model.value.phoneTextField)
 
     override fun toCheckCode() {

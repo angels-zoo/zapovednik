@@ -8,11 +8,19 @@ interface ConfirmCodeComponent {
 
     fun onCodeChanges(code: String)
 
-    fun toMain()
+    fun backToSignIn()
+
+    fun enter()
+
+    fun resendCode()
 
     data class Model(
-        val code: String,
-        val timer: Int,
-        val state: States,
-    )
+        val code: String = "",
+        val timer: Int = TIME_BETWEEN_CODES_SECONDS,
+        val state: States = States.Loaded,
+    ) {
+        companion object {
+            private const val TIME_BETWEEN_CODES_SECONDS = 60
+        }
+    }
 }

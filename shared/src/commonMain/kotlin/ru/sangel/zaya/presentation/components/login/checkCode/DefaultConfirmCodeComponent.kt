@@ -1,9 +1,11 @@
 package ru.sangel.zaya.presentation.components.login.checkCode
 
+import android.util.Log
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
+import com.arkivanov.essenty.backhandler.BackHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -17,23 +19,10 @@ import kotlin.coroutines.CoroutineContext
 class DefaultConfirmCodeComponent(
     private val authRepository: AuthRepository,
     private val componentContext: ComponentContext,
-    private val toMain: () -> Unit,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-) : ConfirmCodeComponent, BaseComponent(componentContext, coroutineContext),
-    ComponentContext by componentContext {
-    private val _model =
-        MutableValue(
-            ConfirmCodeComponent.Model(
-                "",
-                30,
-                States.Loaded,
-            ),
-        )
+) : ConfirmCodeComponent, BaseComponent(componentContext, coroutineContext) {
 
-    override fun onException(error: String?) {
-        TODO("Not yet implemented")
-    }
-
+    private val _model = MutableValue(ConfirmCodeComponent.Model())
     override val model: Value<ConfirmCodeComponent.Model> = _model
 
     override fun onCodeChanges(code: String) {
@@ -42,12 +31,20 @@ class DefaultConfirmCodeComponent(
         }
     }
 
-    override fun toMain() {
-        coroutineScope.launchWithExceptionHandler {
-            authRepository.otp(_model.value.code)
-            withContext(Dispatchers.Main) {
-                toMain.invoke()
-            }
-        }
+    override fun backToSignIn() {
+        TODO()
     }
+
+    override fun enter() {
+        TODO("Not yet implemented")
+    }
+
+    override fun resendCode() {
+        TODO("Not yet implemented")
+    }
+
+    override fun onException(error: String?) {
+        Log.d("TAG", error.toString())
+    }
+
 }

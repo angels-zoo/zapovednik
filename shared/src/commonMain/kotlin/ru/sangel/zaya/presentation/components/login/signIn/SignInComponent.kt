@@ -8,8 +8,6 @@ interface SignInComponent {
 
     fun onPhoneFieldChange(phone: String)
 
-    fun signIn()
-
     fun toSignUp()
 
     fun toCheckCode()
