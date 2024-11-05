@@ -46,4 +46,5 @@
     <string name="enter">Войти</string>
     <string name="code_has_been_sent_to_number">На номер %1$s был отправлен код-подтвержение.</string>
     <string name="get_new_code_in">Получить новый код через</string>
+    <string name="get_new_code">Получить новый код.</string>
 </resources>

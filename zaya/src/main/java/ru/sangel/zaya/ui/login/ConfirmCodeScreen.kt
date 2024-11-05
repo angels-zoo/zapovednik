@@ -12,7 +12,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,14 +20,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.UrlAnnotation
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withAnnotation
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -41,7 +40,6 @@ import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeCompone
 import ru.sangel.zaya.ui.components.CodeField
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 
-@OptIn(ExperimentalTextApi::class)
 @Composable
 fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
 
@@ -103,16 +101,30 @@ fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
                         )
                     )
                     append("\n\n")
-                    append(
-                        text = stringResource(id = R.string.get_new_code_in) + " "
-                    )
-                    withStyle(style = SpanStyle(textDecoration = TextDecoration.Underline)) {
-                        withAnnotation(UrlAnnotation("sangel://signIn")) {
+
+                    val underlineSpanStyle = SpanStyle(textDecoration = TextDecoration.Underline)
+                    if (model.secondsLeft > 0) {
+                        append(
+                            text = stringResource(id = R.string.get_new_code_in) + " "
+                        )
+                        withStyle(style = underlineSpanStyle) {
                             append(model.secondsLeftFormatted)
+                        }
+                    } else {
+                        withLink(
+                            link = LinkAnnotation.Clickable(
+                                tag = "TAG",
+                                styles = TextLinkStyles(style = underlineSpanStyle),
+                                linkInteractionListener = {
+                                    component.resendCode()
+                                }
+                            )
+                        ) {
+                            append(stringResource(id = R.string.get_new_code))
                         }
                     }
                 },
-                style = SangelTheme.textStyles.minorTxt,
+                style = SangelTheme.textStyles.minorTxt
             )
         }
         SangelButtonWideGreen(
@@ -141,7 +153,7 @@ private fun SignInPreview() {
             ConfirmCodeScreen(
                 object : ConfirmCodeComponent {
                     override val model: Value<ConfirmCodeComponent.Model>
-                        get() = MutableValue(ConfirmCodeComponent.Model())
+                        get() = MutableValue(ConfirmCodeComponent.Model(secondsLeft = 0))
                     override val phoneNumber: String
                         get() = "+79932191514"
 

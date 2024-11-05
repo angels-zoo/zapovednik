@@ -35,7 +35,7 @@ interface ConfirmCodeComponent {
         }
 
         companion object {
-            private const val TIME_BETWEEN_CODES_SECONDS = 60
+            const val TIME_BETWEEN_CODES_SECONDS = 60
             const val CODE_LENGTH = 6
         }
     }
