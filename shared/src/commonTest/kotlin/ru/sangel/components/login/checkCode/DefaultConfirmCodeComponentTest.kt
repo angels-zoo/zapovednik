@@ -30,7 +30,8 @@ class DefaultConfirmCodeComponentTest {
         componentContext = DefaultComponentContext(LifecycleRegistry()),
         phoneNumber = "",
         coroutineContext = coroutineContext,
-        backToSignIn = {}
+        backToSignIn = {},
+        onCorrectCodeEnter = {}
     )
 
     @Before

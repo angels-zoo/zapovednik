@@ -4,30 +4,22 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
-import com.arkivanov.essenty.lifecycle.Lifecycle
-import com.arkivanov.essenty.lifecycle.doOnDestroy
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.checkerframework.checker.regex.qual.Regex
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.States
-import ru.sangel.zaya.presentation.utils.coroutineExceptionHandler
 import kotlin.coroutines.CoroutineContext
 
 /**
  * @param toCheckCode navigate with phone number, on which the sms will be sent
  */
 class DefaultSignUpComponent(
-    private val email: String,
     private val authRepository: AuthRepository,
-    componentContext: ComponentContext,
+    private val phoneNumber: String,
     private val onBack: () -> Unit,
-    coroutineContext: CoroutineContext = Dispatchers.IO,
     private val toCheckCode: (String) -> Unit,
+    componentContext: ComponentContext,
+    coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : SignUpComponent, BaseComponent(componentContext, coroutineContext) {
     private val _model =
         MutableValue(

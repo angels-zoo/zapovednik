@@ -6,6 +6,7 @@ import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
+import com.arkivanov.decompose.router.stack.replaceCurrent
 import com.arkivanov.decompose.value.Value
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
@@ -56,12 +57,12 @@ class DefaultLoginComponent(
                 )
             )
 
-            is LoginConfig.SignUp -> LoginComponent.Child.SignUp(signUpComponent(config.withMail))
+            is LoginConfig.SignUp -> LoginComponent.Child.SignUp(signUpComponent(config.phoneNumber))
         }
 
-    private fun signUpComponent(email: String) =
+    private fun signUpComponent(phoneNumber: String) =
         DefaultSignUpComponent(
-            email = email,
+            phoneNumber = phoneNumber,
             authRepository = authRepository,
             componentContext = componentContext,
             onBack = { navigation.pop() },
@@ -91,7 +92,10 @@ class DefaultLoginComponent(
             authRepository = authRepository,
             componentContext = componentContext,
             phoneNumber = phoneNumber,
-            backToSignIn = ::onBack
+            backToSignIn = ::onBack,
+            onCorrectCodeEnter = {
+                navigation.replaceCurrent(LoginConfig.SignUp(phoneNumber))
+            }
         )
 
     override fun onException(error: String?) {
@@ -111,9 +115,7 @@ class DefaultLoginComponent(
         data object SignIn : LoginConfig
 
         @Serializable
-        data class SignUp(
-            val withMail: String,
-        ) : LoginConfig
+        data class SignUp(val phoneNumber: String) : LoginConfig
 
         @Serializable
         data class ConfirmCode(val phoneNumber: String) : LoginConfig

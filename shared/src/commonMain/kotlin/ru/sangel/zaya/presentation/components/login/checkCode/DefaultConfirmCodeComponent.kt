@@ -1,6 +1,5 @@
 package ru.sangel.zaya.presentation.components.login.checkCode
 
-import android.util.Log
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
@@ -9,15 +8,16 @@ import com.arkivanov.essenty.lifecycle.doOnCreate
 import kotlinx.coroutines.Dispatchers
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
-import kotlin.coroutines.CoroutineContext
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent.Model
 import kotlin.concurrent.fixedRateTimer
+import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration.Companion.seconds
 
 class DefaultConfirmCodeComponent(
     private val authRepository: AuthRepository,
     override val phoneNumber: String,
     private val backToSignIn: () -> Unit,
+    private val onCorrectCodeEnter: () -> Unit,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : ConfirmCodeComponent, BaseComponent(componentContext, coroutineContext) {
@@ -42,7 +42,7 @@ class DefaultConfirmCodeComponent(
     }
 
     override fun enter() {
-        TODO("Not yet implemented")
+        if (_model.value.isCodeValid && isCodeCorrect()) onCorrectCodeEnter.invoke()
     }
 
     override fun resendCode() {
@@ -51,6 +51,12 @@ class DefaultConfirmCodeComponent(
 
     override fun onException(error: String?) {
         // TODO
+    }
+
+    // Тут надо проверять, правильный ли код ввел юзер. Надо ходить в бэкенд.
+    private fun isCodeCorrect() : Boolean {
+        // TODO
+        return true
     }
 
     private fun startTimer() {
