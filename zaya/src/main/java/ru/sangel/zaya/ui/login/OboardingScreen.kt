@@ -25,99 +25,41 @@ import ru.sangel.zaya.presentation.components.login.onboarding.OnboardingCompone
 
 @Composable
 fun OnboardingScreen(component: OnboardingComponent) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.fillMaxSize()) {
-
-            Column(
-                Modifier.fillMaxSize().padding(32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Bottom,
-            ) {
-                SangelButtonWideGreen(
-                    onClick = component::toSignIn,
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .padding(bottom = 16.dp),
-                ) {
-                    Text(stringResource(R.string.start))
-                    Spacer(modifier = Modifier.size(16.dp))
-                    Image(
-                        painterResource(id = R.drawable.ic_arrow),
-                        null,
-                        modifier = Modifier.width(32.dp),
-                    )
-                }
-            }
+    Column(
+        modifier = Modifier.fillMaxSize().padding(horizontal = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        SangelButtonWideGreen(
+            onClick = component::toSignIn,
+            modifier = Modifier
+        ) {
+            Text(stringResource(R.string.start))
+            Spacer(modifier = Modifier.size(16.dp))
+            Image(
+                painterResource(id = R.drawable.ic_arrow),
+                null,
+                modifier = Modifier.width(32.dp),
+            )
         }
     }
 }
 
-@Preview(device = "id:Nexus One")
-@Composable
-private fun PreviewOboardingScreenSmall() {
-    SangelTheme {
-        OnboardingScreen(
-            object : OnboardingComponent {
-                override fun toSignIn() {
-                    TODO("Not yet implemented")
-                }
-            },
-        )
-    }
-}
-
-@Preview(device = "id:Galaxy Nexus")
-@Composable
-private fun PreviewOboardingScreenGalaxyNexus() {
-    SangelTheme {
-        OnboardingScreen(
-            object : OnboardingComponent {
-                override fun toSignIn() {
-                    TODO("Not yet implemented")
-                }
-            },
-        )
-    }
-}
-
+@Preview(device = "id:pixel_8")
 @Preview(device = "id:Nexus 4")
-@Composable
-private fun PreviewOboardingScreenNexus4() {
-    SangelTheme {
-        OnboardingScreen(
-            object : OnboardingComponent {
-                override fun toSignIn() {
-                    TODO("Not yet implemented")
-                }
-            },
-        )
-    }
-}
-
 @Preview(device = "id:pixel_3a")
-@Composable
-private fun PreviewOboardingScreenPixel3a() {
-    SangelTheme {
-        OnboardingScreen(
-            object : OnboardingComponent {
-                override fun toSignIn() {
-                    TODO("Not yet implemented")
-                }
-            },
-        )
-    }
-}
-
+@Preview(device = "id:Nexus One")
+@Preview(device = "id:Galaxy Nexus")
 @Preview(device = "id:pixel_fold")
 @Composable
-private fun PreviewOboardingScreen() {
+private fun PreviewOnboardingScreen() {
     SangelTheme {
-        OnboardingScreen(
-            object : OnboardingComponent {
-                override fun toSignIn() {
-                    TODO("Not yet implemented")
+        Surface {
+            OnboardingScreen(
+                object : OnboardingComponent {
+                    override fun toSignIn() {}
                 }
-            },
-        )
+            )
+        }
     }
 }

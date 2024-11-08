@@ -45,13 +45,12 @@ fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
 
     val model by component.model.subscribeAsState()
 
-    val padding = 46.dp
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(start = padding, end = padding, top = padding),
+            .padding(32.dp),
         verticalArrangement = Arrangement.spacedBy(
-            space = 24.dp,
+            space = 18.dp,
             alignment = Alignment.CenterVertically
         )
     ) {

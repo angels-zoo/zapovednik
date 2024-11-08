@@ -14,15 +14,12 @@ import ru.sangel.common.ui.theme.SangelTheme
 
 @Composable
 fun OnboardingFirstCard(modifier: Modifier = Modifier) {
-        Image(
-            painterResource(id = R.drawable.ic_first_onboarding),
-            null,
-            modifier =
-            Modifier
-                .safeDrawingPadding()
-                .padding(28.dp)
-                .fillMaxWidth(),
-        )
+    Image(
+        painterResource(id = R.drawable.ic_first_onboarding),
+        null,
+        modifier = modifier
+            .fillMaxWidth()
+    )
 }
 
 @Preview(backgroundColor = 0xFFF1C064, showBackground = true)

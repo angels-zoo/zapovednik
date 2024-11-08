@@ -38,7 +38,10 @@ fun SignInScreen(component: SignInComponent) {
     val snackbarHostState = remember { SnackbarHostState() }
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(space = 30.dp),
+        verticalArrangement = Arrangement.spacedBy(
+            alignment = Alignment.CenterVertically,
+            space = 30.dp
+        ),
         modifier = Modifier
             .fillMaxSize()
             .padding(
