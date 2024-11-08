@@ -29,6 +29,8 @@ interface SignUpComponent {
         val password: String,
         val state: States,
     ) {
+        val canRegister: Boolean get() = false
+
         companion object {
             fun init(): Model =
                 Model(

@@ -21,16 +21,13 @@ class DefaultSignUpComponent(
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : SignUpComponent, BaseComponent(componentContext, coroutineContext) {
-    private val _model =
-        MutableValue(
-            SignUpComponent.Model.init(),
-        )
+
+    private val _model = MutableValue(SignUpComponent.Model.init())
+    override val model: Value<SignUpComponent.Model> = _model
 
     override fun onException(error: String?) {
         TODO("Not yet implemented")
     }
-
-    override val model: Value<SignUpComponent.Model> = _model
 
     override fun changeName(name: String) = _model.update { it.copy(firstName = name) }
 

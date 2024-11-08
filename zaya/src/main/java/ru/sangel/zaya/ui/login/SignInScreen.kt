@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -30,6 +29,7 @@ import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent
 import ru.sangel.zaya.ui.components.ErrorState
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
+import ru.sangel.zaya.ui.components.SangelTextField
 import ru.sangel.zaya.ui.components.SignUpButton
 
 @Composable
@@ -56,19 +56,11 @@ fun SignInScreen(component: SignInComponent) {
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
-        OutlinedTextField(
-            value = model.phoneTextField,
-            onValueChange = component::onPhoneFieldChange,
-            shape = MaterialTheme.shapes.medium,
-            singleLine = true,
-            placeholder = {
-                Text(
-                    text = stringResource(id = R.string.phone_number_placeholder),
-                    style = SangelTheme.textStyles.minorTxt
-                )
-            },
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
+        SangelTextField(
+            text = model.phoneTextField,
+            onTextChange = component::onPhoneFieldChange,
+            placeholderText = stringResource(id = R.string.phone),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
         )
         Column(
             verticalArrangement = Arrangement.spacedBy(

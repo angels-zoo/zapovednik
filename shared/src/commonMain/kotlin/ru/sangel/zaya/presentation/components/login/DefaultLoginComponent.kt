@@ -94,7 +94,7 @@ class DefaultLoginComponent(
             phoneNumber = phoneNumber,
             backToSignIn = ::onBack,
             onCorrectCodeEnter = {
-                navigation.replaceCurrent(LoginConfig.SignUp(phoneNumber))
+                navigation.push(LoginConfig.SignUp(phoneNumber))
             }
         )
 

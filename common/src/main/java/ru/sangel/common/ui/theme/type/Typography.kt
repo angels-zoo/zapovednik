@@ -36,6 +36,7 @@ data class ExtendedTextStyles(
     val minorTxt: TextStyle,
     val bodyTxt: TextStyle,
     val header: TextStyle,
+    val forComments: TextStyle
 )
 
 val LocalExtendedTextStyles = staticCompositionLocalOf<ExtendedTextStyles> {
@@ -46,5 +47,6 @@ val LocalExtendedTextStyles = staticCompositionLocalOf<ExtendedTextStyles> {
 fun sangelDefaultThemeExtendedTextStyles() : ExtendedTextStyles = ExtendedTextStyles(
     minorTxt = FigmaTextStyles.minor_txt,
     bodyTxt = FigmaTextStyles.body_txt,
-    header = FigmaTextStyles.header
+    header = FigmaTextStyles.header,
+    forComments = FigmaTextStyles.for_comments
 )
