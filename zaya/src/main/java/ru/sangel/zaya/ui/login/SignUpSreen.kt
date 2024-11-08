@@ -41,7 +41,10 @@ import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SignUpScreen(component: SignUpComponent) {
+fun SignUpScreen(
+    component: SignUpComponent,
+    modifier: Modifier = Modifier
+) {
     val model by component.model.subscribeAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     ErrorState(model.state, snackbarHostState)
@@ -61,26 +64,10 @@ fun SignUpScreen(component: SignUpComponent) {
                             stringResource(id = R.string.back),
                         )
                     }
-                },
-                actions = {
-                    Image(
-                        painterResource(id = R.drawable.ic_logo),
-                        null,
-                        modifier =
-                            Modifier
-                                .padding(end = 16.dp)
-                                .size(24.dp),
-                    )
-                },
+                }
             )
         },
-        floatingActionButton = {
-            SangelButtonWideGreen(onClick = component::singUp, modifier = Modifier.navigationBarsPadding()) {
-                Text(stringResource(R.string.next))
-            }
-        },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        floatingActionButtonPosition = FabPosition.Center,
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) {
         LazyColumn(
             modifier =
@@ -123,6 +110,14 @@ fun SignUpScreen(component: SignUpComponent) {
                     placeholder = stringResource(R.string.password),
                 )
             }
+            item {
+                SangelButtonWideGreen(
+                    onClick = component::singUp,
+                    modifier = Modifier.navigationBarsPadding()
+                ) {
+                    Text(stringResource(R.string.next))
+                }
+            }
         }
     }
 }
@@ -148,6 +143,7 @@ private fun SignUpTextField(
     )
 }
 
+@Preview(device = "id:pixel_8")
 @Preview(device = "id:Nexus One", showSystemUi = true)
 @Preview(device = "id:Galaxy Nexus")
 @Preview(device = "id:Nexus 4")

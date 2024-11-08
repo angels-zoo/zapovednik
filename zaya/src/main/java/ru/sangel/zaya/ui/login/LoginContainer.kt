@@ -15,10 +15,15 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -26,12 +31,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.fade
+import com.arkivanov.decompose.extensions.compose.stack.animation.scale
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ru.sangel.zaya.presentation.components.login.LoginComponent
 import ru.sangel.zaya.ui.components.LoginImage
 import ru.sangel.zaya.ui.components.OnboardingFirstCard
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginContainer(loginComponent: LoginComponent) {
 
@@ -66,7 +73,7 @@ fun LoginContainer(loginComponent: LoginComponent) {
             Children(
                 stack = loginComponent.stack,
                 animation = stackAnimation { _ ->
-                    fade(animationSpec = tween(delayMillis = 100))
+                    fade(tween())
                 },
                 modifier = Modifier
                     .animateContentSize(tween(400))
@@ -83,7 +90,20 @@ fun LoginContainer(loginComponent: LoginComponent) {
                     is LoginComponent.Child.Onboarding -> OnboardingScreen(component = config.onboardingComponent)
                     is LoginComponent.Child.SignIn -> SignInScreen(component = config.signInComponent)
                     is LoginComponent.Child.ConfirmCode -> ConfirmCodeScreen(component = config.confirmCodeComponent)
-                    is LoginComponent.Child.SignUp -> SignUpScreen(component = config.signUpComponent)
+                    is LoginComponent.Child.SignUp -> {
+                        ModalBottomSheet(
+                            onDismissRequest = loginComponent::onBack,
+                            windowInsets = WindowInsets(top = 0),
+                            sheetState = rememberModalBottomSheetState(true),
+                            dragHandle = {},
+                            modifier = Modifier
+                                .consumeWindowInsets(WindowInsets.safeDrawing)
+                        ) {
+                            SignUpScreen(
+                                component = config.signUpComponent
+                            )
+                        }
+                    }
                 }
             }
             Spacer(
