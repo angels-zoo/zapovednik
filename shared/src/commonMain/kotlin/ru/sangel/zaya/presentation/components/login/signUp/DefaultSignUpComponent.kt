@@ -1,5 +1,6 @@
 package ru.sangel.zaya.presentation.components.login.signUp
 
+import android.graphics.Bitmap
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
@@ -8,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.States
+import ru.sangel.zaya.presentation.utils.Validator
 import kotlin.coroutines.CoroutineContext
 
 /**
@@ -29,7 +31,7 @@ class DefaultSignUpComponent(
         TODO("Not yet implemented")
     }
 
-    override fun changeName(name: String) = _model.update { it.copy(firstName = name) }
+    override fun changeFirstName(name: String) = _model.update { it.copy(firstName = name) }
 
     override fun changePhone(phone: String) = _model.update { it.copy(phoneNumber = phone) }
 
@@ -43,7 +45,7 @@ class DefaultSignUpComponent(
                 _model.update {
                     it.copy(state = States.Loading)
                 }
-                if (email.isValidEmail()) {
+                if (Validator.isValidEmail(email)) {
                     authRepository.signUp(
                         email = email,
                         password = password,
@@ -77,8 +79,7 @@ class DefaultSignUpComponent(
         }
     }
 
-    companion object {
-        fun String.isValidEmail(): Boolean = Regex(EMAIL_PATTERN).matches(this)
-        private const val EMAIL_PATTERN = "^[\\w.А-я]+@([А-я\\w-]+\\.)+[А-я\\w-]{2,4}$"
+    override fun changePhoto(bitmap: Bitmap) {
+        _model.update { it.copy(photo = bitmap) }
     }
 }

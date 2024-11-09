@@ -9,6 +9,7 @@ import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.States
+import ru.sangel.zaya.presentation.utils.Validator
 import kotlin.coroutines.CoroutineContext
 
 class DefaultSignInComponent(
@@ -27,7 +28,7 @@ class DefaultSignInComponent(
         _model.update {
             it.copy(
                 phoneTextField = phone,
-                canNavigateToNextScreen = phone.isValidRussianPhoneNumber()
+                canNavigateToNextScreen = Validator.isValidRussianPhoneNumber(phone)
             )
         }
     }
@@ -45,10 +46,5 @@ class DefaultSignInComponent(
                 state = States.Error(error),
             )
         }
-    }
-
-    companion object {
-        private const val PHONE_PATTERN = """^(8|\+7)[\- ]?\(?\d{3}\)?[\- ]?\d{3}[\- ]?\d{2}[\- ]?\d{2}${'$'}"""
-        private fun String.isValidRussianPhoneNumber() = Regex(PHONE_PATTERN).matches(this)
     }
 }

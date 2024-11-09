@@ -1,5 +1,6 @@
 package ru.sangel.zaya.ui.login
 
+import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -89,26 +90,28 @@ fun SignUpScreen(
             )
         }
         item {
-            PhotoPlaceholder()
+            PhotoPlaceholder(
+                saveBitmap = { bitmap -> component.changePhoto(bitmap)}
+            )
         }
         item {
             SangelTextField(
                 text = model.secondName,
-                onTextChange = component::changeName,
+                onTextChange = component::changeFirstName,
                 placeholderText = stringResource(R.string.second_name)
             )
         }
         item {
             SangelTextField(
                 text = model.firstName,
-                onTextChange = component::changeName,
+                onTextChange = component::changeFirstName,
                 placeholderText = stringResource(R.string.first_name),
             )
         }
         item {
             SangelTextField(
                 text = model.middleName,
-                onTextChange = component::changeName,
+                onTextChange = component::changeFirstName,
                 placeholderText = stringResource(R.string.middle_name),
             )
         }
@@ -200,7 +203,7 @@ private fun PreviewSignUpScreen() {
                 override val model: Value<SignUpComponent.Model>
                     get() = MutableValue(SignUpComponent.Model.init())
 
-                override fun changeName(name: String) {
+                override fun changeFirstName(name: String) {
                     TODO("Not yet implemented")
                 }
 
@@ -213,6 +216,10 @@ private fun PreviewSignUpScreen() {
                 }
 
                 override fun changePassword(password: String) {
+                    TODO("Not yet implemented")
+                }
+
+                override fun changePhoto(bitmap: Bitmap) {
                     TODO("Not yet implemented")
                 }
 

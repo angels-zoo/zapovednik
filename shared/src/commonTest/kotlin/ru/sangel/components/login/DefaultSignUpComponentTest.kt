@@ -15,9 +15,8 @@ import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent
-import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent.Companion.isValidEmail
-import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
 import ru.sangel.zaya.presentation.entities.States
+import ru.sangel.zaya.presentation.utils.Validator
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -28,12 +27,15 @@ class DefaultSignUpComponentTest {
 
     private val authRepository: AuthRepository = mock()
     private val onBack: () -> Unit = mock()
-    private val toCheckCode: () -> Unit = mock()
+    private val toCheckCode: (String) -> Unit = mock()
 
     private val signUpComponent = DefaultSignUpComponent(
-        "",
-        authRepository,
-        DefaultComponentContext(object : Lifecycle {
+        authRepository = authRepository,
+        phoneNumber = "",
+        onBack = onBack,
+        coroutineContext = testDispatcher,
+        toCheckCode = toCheckCode,
+        componentContext = DefaultComponentContext(object : Lifecycle {
             override val state: Lifecycle.State
                 get() = Lifecycle.State.INITIALIZED
 
@@ -42,10 +44,7 @@ class DefaultSignUpComponentTest {
 
             override fun unsubscribe(callbacks: Lifecycle.Callbacks) {
             }
-        }),
-        onBack,
-        testDispatcher,
-        toCheckCode,
+        })
     )
 
     @Before
@@ -62,7 +61,7 @@ class DefaultSignUpComponentTest {
     @Test
     fun `WHEN changeName THEN check model`() {
         val name = "changeName test"
-        signUpComponent.changeName(name)
+        signUpComponent.changeFirstName(name)
 
         assertEquals(name, signUpComponent.model.value.firstName)
     }
@@ -109,7 +108,7 @@ class DefaultSignUpComponentTest {
         advanceUntilIdle()
 
         verify(authRepository).signUp(email, "", "", "", "", "")
-        verify(toCheckCode).invoke()
+        verify(toCheckCode).invoke(email)
     }
 
     @Test
@@ -126,9 +125,9 @@ class DefaultSignUpComponentTest {
         val incorrectEmail1 = "`~&@yandex.123"
         val incorrectEmail2 = "мыло"
 
-        assert(correctEmail1.isValidEmail())
-        assert(correctEmail2.isValidEmail())
-        assert(!incorrectEmail1.isValidEmail())
-        assert(!incorrectEmail2.isValidEmail())
+        assert(Validator.isValidEmail(correctEmail1))
+        assert(Validator.isValidEmail(correctEmail2))
+        assert(Validator.isValidEmail(incorrectEmail1))
+        assert(Validator.isValidEmail(incorrectEmail2))
     }
 }

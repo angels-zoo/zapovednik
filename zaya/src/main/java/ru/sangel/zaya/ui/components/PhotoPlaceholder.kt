@@ -48,7 +48,9 @@ private val defaultBitmap: Bitmap = BitmapFactory.decodeResource(
 )
 
 @Composable
-fun PhotoPlaceholder() {
+fun PhotoPlaceholder(
+    saveBitmap: (Bitmap) -> Unit
+) {
     var isPhotoLoaded by remember{ mutableStateOf(false)}
     val activity = LocalContext.current as Activity
     val prefs = activity.getSharedPreferences(USER_PHOTO_SP_KEY, Context.MODE_PRIVATE)
@@ -73,6 +75,7 @@ fun PhotoPlaceholder() {
                 val newBitmap = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size)
                 bitmap.value = newBitmap
                 saveBitmapToPrefs(newBitmap)
+                saveBitmap(bitmap.value)
             }
         }
     )
