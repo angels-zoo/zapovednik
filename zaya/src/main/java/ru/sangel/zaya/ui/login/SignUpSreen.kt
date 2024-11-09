@@ -2,23 +2,40 @@ package ru.sangel.zaya.ui.login
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -36,16 +53,19 @@ import ru.sangel.zaya.ui.components.SangelTextField
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SignUpScreen(
-    component: SignUpComponent
+    component: SignUpComponent,
+    paddingValues: PaddingValues = PaddingValues(0.dp)
 ) {
     val model by component.model.subscribeAsState()
 
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(26.dp),
+        contentPadding = paddingValues,
         modifier = Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.background)
             .padding(horizontal = 46.dp)
+            .imePadding()
     ) {
         item {
             CenterAlignedTopAppBar(
@@ -108,6 +128,16 @@ fun SignUpScreen(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
             )
         }
+        items(
+            items = model.consents
+        ) { consent ->
+            ConsentCheckBox(
+                isChecked = consent.isChecked,
+                onClick = {
+                    component.onConsentBoxClick(consent)
+                }
+            )
+        }
         item {
             SangelButtonWideGreen(
                 onClick = component::singUp,
@@ -115,6 +145,42 @@ fun SignUpScreen(
                 enabled = model.canRegister
             ) {
                 Text(stringResource(R.string.register))
+            }
+        }
+        item {
+            Spacer(
+                Modifier.windowInsetsBottomHeight(
+                    WindowInsets.systemBars
+                )
+            )
+        }
+    }
+}
+
+@Composable
+fun ConsentCheckBox(
+    isChecked: Boolean,
+    onClick: () -> Unit
+) {
+    val shape = MaterialTheme.shapes.medium
+    Box(
+        modifier = Modifier
+            .size(42.dp)
+            .clip(shape)
+            .border(2.dp, SangelTheme.colors.minorGrey, shape)
+            .clickable(onClick = onClick)
+    ) {
+        if (isChecked) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(SangelTheme.colors.majorGreen)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = "Consent"
+                )
             }
         }
     }
@@ -157,7 +223,20 @@ private fun PreviewSignUpScreen() {
                 override fun onBack() {
                     TODO("Not yet implemented")
                 }
+
+                override fun onConsentBoxClick(consent: SignUpComponent.Consent) {}
             },
         )
+    }
+}
+
+@Preview
+@Composable
+private fun CheckBoxPreview() {
+    SangelTheme {
+        Surface {
+            ConsentCheckBox(isChecked = false, onClick = {})
+            ConsentCheckBox(isChecked = true, onClick = {})
+        }
     }
 }

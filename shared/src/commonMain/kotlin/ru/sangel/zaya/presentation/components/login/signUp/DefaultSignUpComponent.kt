@@ -66,8 +66,19 @@ class DefaultSignUpComponent(
         onBack.invoke()
     }
 
+    override fun onConsentBoxClick(consent: SignUpComponent.Consent) {
+        _model.update { model ->
+            val newConsents = model.consents.toMutableList().also { list -> list.replaceAll {
+                if (it == consent) consent.copy(isChecked = !consent.isChecked) else it
+            } }
+            model.copy(
+                consents = newConsents
+            )
+        }
+    }
+
     companion object {
-        fun String.isValidEmail(): Boolean =
-            Regex("^[\\w.А-я]+@([А-я\\w-]+\\.)+[А-я\\w-]{2,4}$").matches(this)
+        fun String.isValidEmail(): Boolean = Regex(EMAIL_PATTERN).matches(this)
+        private const val EMAIL_PATTERN = "^[\\w.А-я]+@([А-я\\w-]+\\.)+[А-я\\w-]{2,4}$"
     }
 }

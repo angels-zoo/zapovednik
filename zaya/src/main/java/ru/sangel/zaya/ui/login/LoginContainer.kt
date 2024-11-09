@@ -65,7 +65,8 @@ fun LoginContainer(loginComponent: LoginComponent) {
                 }
             }
 
-            val screenHeight = LocalConfiguration.current.screenHeightDp.dp + paddingValues.calculateTopPadding()
+            val screenHeight = LocalConfiguration.current.screenHeightDp.dp +
+                    paddingValues.calculateTopPadding() + paddingValues.calculateBottomPadding()
 
             Children(
                 stack = loginComponent.stack,
@@ -82,20 +83,21 @@ fun LoginContainer(loginComponent: LoginComponent) {
                         }
                     )
                     .background(MaterialTheme.colorScheme.background)
+                    .consumeWindowInsets(paddingValues)
             ) { stack ->
                 when (val config = stack.instance) {
                     is LoginComponent.Child.Onboarding -> OnboardingScreen(component = config.onboardingComponent)
                     is LoginComponent.Child.SignIn -> SignInScreen(component = config.signInComponent)
                     is LoginComponent.Child.ConfirmCode -> ConfirmCodeScreen(component = config.confirmCodeComponent)
                     is LoginComponent.Child.SignUp -> SignUpScreen(
-                        component = config.signUpComponent
+                        component = config.signUpComponent,
+                        paddingValues = paddingValues
                     )
                 }
             }
             Spacer(
                 modifier = Modifier
                     .windowInsetsBottomHeight(WindowInsets.safeDrawing)
-                    .consumeWindowInsets(paddingValues)
             )
         }
     }
