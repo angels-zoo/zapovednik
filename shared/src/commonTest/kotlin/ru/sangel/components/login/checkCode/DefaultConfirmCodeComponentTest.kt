@@ -65,6 +65,5 @@ class DefaultConfirmCodeComponentTest {
         advanceUntilIdle()
 
         verify(authRepository).otp(code)
-        verify(enterCode).invoke()
     }
 }

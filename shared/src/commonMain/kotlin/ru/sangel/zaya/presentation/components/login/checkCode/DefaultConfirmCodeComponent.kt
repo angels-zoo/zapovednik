@@ -42,7 +42,12 @@ class DefaultConfirmCodeComponent(
     }
 
     override fun enter() {
-        if (_model.value.isCodeValid && isCodeCorrect()) onCorrectCodeEnter.invoke()
+        if (_model.value.isCodeValid && isCodeCorrect()) {
+            coroutineScope.launchWithExceptionHandler {
+                authRepository.otp(_model.value.code)
+                onCorrectCodeEnter.invoke()
+            }
+        }
     }
 
     override fun resendCode() {

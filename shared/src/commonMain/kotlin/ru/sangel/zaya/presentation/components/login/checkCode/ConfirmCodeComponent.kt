@@ -24,7 +24,7 @@ interface ConfirmCodeComponent {
         val state: States = States.Loaded
     ) {
         val isCodeValid: Boolean get() {
-            return code.isDigitsOnly() && code.length == CODE_LENGTH
+            return code.length == CODE_LENGTH
         }
 
         val secondsLeftFormatted: String get() {
