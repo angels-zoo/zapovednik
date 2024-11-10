@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -47,6 +48,9 @@ import com.arkivanov.decompose.value.Value
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
+import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
 import ru.sangel.zaya.ui.components.PhotoPlaceholder
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
@@ -95,51 +99,75 @@ fun SignUpScreen(
             )
         }
         item {
+            val field = model.lastName
             SangelTextField(
-                text = model.secondName,
-                onTextChange = component::changeFirstName,
-                placeholderText = stringResource(R.string.second_name)
+                text = field.text,
+                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
+                placeholderText = field.placeholder()
             )
         }
         item {
+            val field = model.firstName
             SangelTextField(
-                text = model.firstName,
-                onTextChange = component::changeFirstName,
-                placeholderText = stringResource(R.string.first_name),
+                text = field.text,
+                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
+                placeholderText = field.placeholder()
             )
         }
         item {
+            val field = model.middleName
             SangelTextField(
-                text = model.middleName,
-                onTextChange = component::changeFirstName,
-                placeholderText = stringResource(R.string.middle_name),
+                text = field.text,
+                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
+                placeholderText = field.placeholder()
             )
         }
         item {
+            val field = model.phone
             SangelTextField(
-                text = model.phoneNumber,
-                onTextChange = component::changePhone,
-                placeholderText = stringResource(R.string.phone),
+                text = field.text,
+                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
+                placeholderText = field.placeholder(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
             )
         }
         item {
+            val field = model.email
             SangelTextField(
-                text = model.email,
-                onTextChange = component::changeMail,
-                placeholderText = stringResource(R.string.e_mail),
+                text = field.text,
+                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
+                placeholderText = field.placeholder(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
             )
         }
+
         items(
             items = model.consents
         ) { consent ->
-            ConsentCheckBox(
-                isChecked = consent.isChecked,
-                onClick = {
-                    component.onConsentBoxClick(consent)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(
+                    space = 12.dp,
+                    alignment = Alignment.Start
+                ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val text = when (consent.consentType) {
+                    Consent.ConsentType.USER_AGREEMENT -> stringResource(id = R.string.user_agreement)
+                    Consent.ConsentType.PERSONAL_DATA -> stringResource(id = R.string.personal_data)
+                    Consent.ConsentType.RULES_OF_DEVICE_USE -> stringResource(id = R.string.rules_of_device)
                 }
-            )
+                ConsentCheckBox(
+                    isChecked = consent.isChecked,
+                    onClick = {
+                        component.onConsentBoxClick(consent)
+                    }
+                )
+                Text(
+                    text = text,
+                    style = SangelTheme.textStyles.forComments,
+                    color = SangelTheme.colors.majorBlack
+                )
+            }
         }
         item {
             SangelButtonWideGreen(
@@ -158,6 +186,15 @@ fun SignUpScreen(
             )
         }
     }
+}
+
+@Composable
+private fun PersonalInfo.placeholder() = when(infoType) {
+    PersonalInfo.InfoType.LAST_NAME -> stringResource(id = R.string.second_name)
+    PersonalInfo.InfoType.FIRST_NAME -> stringResource(id = R.string.first_name)
+    PersonalInfo.InfoType.MIDDLE_NAME -> stringResource(id = R.string.middle_name)
+    PersonalInfo.InfoType.EMAIL -> stringResource(id = R.string.e_mail)
+    PersonalInfo.InfoType.PHONE -> stringResource(id = R.string.phone)
 }
 
 @Composable
@@ -200,22 +237,10 @@ private fun PreviewSignUpScreen() {
     SangelTheme {
         SignUpScreen(
             object : SignUpComponent {
-                override val model: Value<SignUpComponent.Model>
-                    get() = MutableValue(SignUpComponent.Model.init())
+                override val model: Value<ModelSignUp>
+                    get() = MutableValue(ModelSignUp.init())
 
-                override fun changeFirstName(name: String) {
-                    TODO("Not yet implemented")
-                }
-
-                override fun changePhone(phone: String) {
-                    TODO("Not yet implemented")
-                }
-
-                override fun changeMail(mail: String) {
-                    TODO("Not yet implemented")
-                }
-
-                override fun changePassword(password: String) {
+                override fun changePersonalInfoText(personalInfo: PersonalInfo) {
                     TODO("Not yet implemented")
                 }
 
@@ -231,7 +256,7 @@ private fun PreviewSignUpScreen() {
                     TODO("Not yet implemented")
                 }
 
-                override fun onConsentBoxClick(consent: SignUpComponent.Consent) {}
+                override fun onConsentBoxClick(consent: Consent) {}
             },
         )
     }

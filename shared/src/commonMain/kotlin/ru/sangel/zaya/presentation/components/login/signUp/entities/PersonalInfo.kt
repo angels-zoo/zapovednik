@@ -1,0 +1,40 @@
+package ru.sangel.zaya.presentation.components.login.signUp.entities
+
+import androidx.core.text.isDigitsOnly
+import ru.sangel.zaya.presentation.utils.Validator
+
+data class PersonalInfo(
+    val infoType: InfoType,
+    val text: String = ""
+) {
+    // TODO("Сделать нормальную обработку плохого ввода + написать UI с подсказками)
+    val validityForNames = {
+        if (text.isBlank()) Validity.EMPTY
+        else if (text.isDigitsOnly()) Validity.INVALID
+        else Validity.VALID
+    }
+    val validity: Validity get() = when(infoType) {
+        InfoType.FIRST_NAME -> validityForNames()
+        InfoType.LAST_NAME -> validityForNames()
+        InfoType.MIDDLE_NAME -> validityForNames()
+
+        InfoType.EMAIL -> {
+            if (text.isBlank()) Validity.EMPTY
+            else if (Validator.isValidEmail(text)) Validity.VALID
+            else Validity.INVALID
+        }
+        InfoType.PHONE -> {
+            if (text.isBlank()) Validity.EMPTY
+            else if (Validator.isValidRussianPhoneNumber(text)) Validity.INVALID
+            else Validity.VALID
+        }
+    }
+
+    enum class Validity {
+        EMPTY, VALID, INVALID
+    }
+
+    enum class InfoType {
+        LAST_NAME, FIRST_NAME, MIDDLE_NAME, EMAIL, PHONE
+    }
+}

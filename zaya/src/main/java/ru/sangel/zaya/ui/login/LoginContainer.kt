@@ -56,10 +56,7 @@ fun LoginContainer(loginComponent: LoginComponent) {
                     )
             ) {
                 if (stack.active.instance is LoginComponent.Child.Onboarding) {
-                    OnboardingFirstCard(
-                        modifier = Modifier
-                            .safeDrawingPadding()
-                    )
+                    OnboardingFirstCard(paddingValues)
                 } else {
                     LoginImage()
                 }
