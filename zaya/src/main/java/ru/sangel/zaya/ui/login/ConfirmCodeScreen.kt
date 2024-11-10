@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -66,11 +67,11 @@ fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
             contentAlignment = Alignment.CenterStart
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                painter = painterResource(id = R.drawable.back_icon),
                 contentDescription = "back",
                 tint = SangelTheme.colors.sGreen,
                 modifier = Modifier
-                    .size(60.dp)
+                    .size(30.dp)
                     .clip(CircleShape)
                     .clickable(
                         onClick = { component.backToSignIn() }

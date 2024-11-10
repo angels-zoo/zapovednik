@@ -23,21 +23,18 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -55,7 +52,6 @@ import ru.sangel.zaya.ui.components.PhotoPlaceholder
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SignUpScreen(
     component: SignUpComponent,
@@ -73,25 +69,26 @@ fun SignUpScreen(
             .imePadding()
     ) {
         item {
-            CenterAlignedTopAppBar(
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                ),
-                title = {
-                    Text(
-                        text = stringResource(R.string.sign_up),
-                        style = SangelTheme.textStyles.header
-                    )
-                },
-                navigationIcon = {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Start
+                ) {
                     IconButton(onClick = component::onBack) {
                         Image(
-                            Icons.AutoMirrored.Default.KeyboardArrowLeft,
-                            stringResource(id = R.string.back),
+                            painter = painterResource(id = R.drawable.back_icon),
+                            contentDescription = stringResource(id = R.string.back),
                         )
                     }
                 }
-            )
+                Text(
+                    text = stringResource(R.string.sign_up),
+                    style = SangelTheme.textStyles.header
+                )
+            }
         }
         item {
             PhotoPlaceholder(
