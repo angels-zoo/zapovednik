@@ -1,6 +1,5 @@
 package ru.sangel.zaya.presentation.components.login.signUp
 
-import android.graphics.Bitmap
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
@@ -93,8 +92,8 @@ class DefaultSignUpComponent(
         }
     }
 
-    override fun changePhoto(bitmap: Bitmap) {
-        _model.update { it.copy(photo = bitmap) }
+    override fun changePhoto(isPhotoLoaded: Boolean) {
+        _model.update { it.copy(isPhotoLoaded = isPhotoLoaded) }
     }
 
     override fun onException(error: String?) {}

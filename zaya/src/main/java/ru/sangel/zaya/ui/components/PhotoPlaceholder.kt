@@ -56,7 +56,7 @@ private fun SharedPreferences.saveBitmap(bitmap: Bitmap) = ByteArrayOutputStream
 
 @Composable
 fun PhotoPlaceholder(
-    saveBitmap: (Bitmap) -> Unit
+    onSaveBitmap: () -> Unit
 ) {
     var isPhotoLoaded by remember { mutableStateOf(false) }
     val activity = LocalContext.current as Activity
@@ -75,7 +75,7 @@ fun PhotoPlaceholder(
                 val newBitmap = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size)
                 bitmap.value = newBitmap
                 prefs.saveBitmap(newBitmap)
-                saveBitmap(bitmap.value)
+                onSaveBitmap()
                 isPhotoLoaded = true
             }
         }
@@ -83,6 +83,7 @@ fun PhotoPlaceholder(
     LaunchedEffect(bitmap.value) {
         val encodedBitmap = prefs.getString(USER_PHOTO_SP_KEY, null)
         if (encodedBitmap != null) {
+            onSaveBitmap()
             isPhotoLoaded = true
             val byteArray = Base64.decode(encodedBitmap, Base64.DEFAULT)
             val bitmapFromPrefs = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size)

@@ -1,7 +1,6 @@
 package ru.sangel.components.login
 
 import com.arkivanov.decompose.DefaultComponentContext
-import com.arkivanov.essenty.lifecycle.Lifecycle
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -16,8 +15,8 @@ import org.junit.Before
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import ru.sangel.zaya.data.auth.AuthRepository
-import ru.sangel.zaya.presentation.components.login.signIn.DefaultSignInComponent
 import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
 import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
 import ru.sangel.zaya.presentation.entities.States
@@ -154,5 +153,26 @@ class DefaultSignUpComponentTest {
         assert(Validator.isValidEmail(correctEmail2))
         assert(!Validator.isValidEmail(incorrectEmail1))
         assert(!Validator.isValidEmail(incorrectEmail2))
+    }
+
+    @Test
+    fun `WHEN all fields are correct THEN canRegister`() {
+        val correctLastName = PersonalInfo(infoType = PersonalInfo.InfoType.LAST_NAME, "Ivanov")
+        val correctFirstName = PersonalInfo(infoType = PersonalInfo.InfoType.FIRST_NAME, "Ivanov")
+        val correctMiddleName = PersonalInfo(infoType = PersonalInfo.InfoType.MIDDLE_NAME, "Ivanov")
+        val correctPhone = PersonalInfo(infoType = PersonalInfo.InfoType.PHONE, "+79932191534")
+        val correctEmail = PersonalInfo(infoType = PersonalInfo.InfoType.EMAIL, "email@gmail.com")
+
+        val model = ModelSignUp(
+            isPhotoLoaded = true,
+            lastName = correctLastName,
+            firstName = correctFirstName,
+            middleName = correctMiddleName,
+            phone = correctPhone,
+            email = correctEmail,
+            consents = Consent.ConsentType.entries.map { Consent(consentType = it, isChecked = true) }
+        )
+
+        assertEquals(true, model.canRegister)
     }
 }

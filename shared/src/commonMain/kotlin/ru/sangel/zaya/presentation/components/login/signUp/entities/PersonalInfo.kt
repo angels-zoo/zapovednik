@@ -1,6 +1,5 @@
 package ru.sangel.zaya.presentation.components.login.signUp.entities
 
-import androidx.core.text.isDigitsOnly
 import ru.sangel.zaya.presentation.utils.Validator
 
 data class PersonalInfo(
@@ -10,7 +9,7 @@ data class PersonalInfo(
     // TODO("Сделать нормальную обработку плохого ввода + написать UI с подсказками)
     val validityForNames = {
         if (text.isBlank()) Validity.EMPTY
-        else if (text.isDigitsOnly()) Validity.INVALID
+        else if (Regex("""[0-9]""").matches(text)) Validity.INVALID
         else Validity.VALID
     }
     val validity: Validity get() = when(infoType) {
@@ -25,10 +24,10 @@ data class PersonalInfo(
         }
         InfoType.PHONE -> {
             if (text.isBlank()) Validity.EMPTY
-            else if (Validator.isValidRussianPhoneNumber(text)) Validity.INVALID
-            else Validity.VALID
+            else if (Validator.isValidRussianPhoneNumber(text)) Validity.VALID
+            else Validity.INVALID
         }
-    }
+    }.also { println("type = $infoType, valid = $it") }
 
     enum class Validity {
         EMPTY, VALID, INVALID

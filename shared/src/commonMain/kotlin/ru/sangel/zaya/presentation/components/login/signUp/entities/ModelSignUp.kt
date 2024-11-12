@@ -1,10 +1,9 @@
 package ru.sangel.zaya.presentation.components.login.signUp.entities
 
-import android.graphics.Bitmap
 import ru.sangel.zaya.presentation.entities.States
 
 data class ModelSignUp(
-    val photo: Bitmap?,
+    val isPhotoLoaded: Boolean,
 
     val lastName: PersonalInfo,
     val firstName: PersonalInfo,
@@ -13,10 +12,11 @@ data class ModelSignUp(
     val email: PersonalInfo,
 
     val consents: List<Consent>,
-    val state: States
+    val state: States = States.Loaded
 ) {
     val canRegister: Boolean get() {
-        return consents.all { it.isChecked } && photo != null
+        return consents.all { it.isChecked }
+                && isPhotoLoaded
                 && phone.validity == PersonalInfo.Validity.VALID
                 && firstName.validity == PersonalInfo.Validity.VALID
                 && middleName.validity == PersonalInfo.Validity.VALID
@@ -27,7 +27,7 @@ data class ModelSignUp(
     companion object {
         fun init(): ModelSignUp =
             ModelSignUp(
-                photo = null,
+                isPhotoLoaded = false,
 
                 lastName = PersonalInfo(PersonalInfo.InfoType.LAST_NAME),
                 firstName = PersonalInfo(PersonalInfo.InfoType.FIRST_NAME),

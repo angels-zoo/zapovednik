@@ -1,6 +1,5 @@
 package ru.sangel.zaya.ui.login
 
-import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -92,7 +91,7 @@ fun SignUpScreen(
         }
         item {
             PhotoPlaceholder(
-                saveBitmap = { bitmap -> component.changePhoto(bitmap)}
+                onSaveBitmap = { component.changePhoto(isPhotoLoaded = true) }
             )
         }
         item {
@@ -241,7 +240,7 @@ private fun PreviewSignUpScreen() {
                     TODO("Not yet implemented")
                 }
 
-                override fun changePhoto(bitmap: Bitmap) {
+                override fun changePhoto(isPhotoLoaded: Boolean) {
                     TODO("Not yet implemented")
                 }
 
