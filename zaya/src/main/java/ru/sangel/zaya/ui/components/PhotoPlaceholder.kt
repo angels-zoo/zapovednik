@@ -2,6 +2,7 @@ package ru.sangel.zaya.ui.components
 
 import android.app.Activity
 import android.content.Context
+import android.content.SharedPreferences
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -47,21 +48,20 @@ private val defaultBitmap: Bitmap = BitmapFactory.decodeResource(
     android.R.drawable.ic_menu_camera
 )
 
+private fun SharedPreferences.saveBitmap(bitmap: Bitmap) = ByteArrayOutputStream().also { stream ->
+    bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+    val imgAsString = Base64.encodeToString(stream.toByteArray(), Base64.DEFAULT)
+    this.edit { putString(USER_PHOTO_SP_KEY, imgAsString) }
+}
+
 @Composable
 fun PhotoPlaceholder(
     saveBitmap: (Bitmap) -> Unit
 ) {
-    var isPhotoLoaded by remember{ mutableStateOf(false)}
+    var isPhotoLoaded by remember { mutableStateOf(false) }
     val activity = LocalContext.current as Activity
     val prefs = activity.getSharedPreferences(USER_PHOTO_SP_KEY, Context.MODE_PRIVATE)
     val bitmap = remember { mutableStateOf(defaultBitmap) }
-    val saveBitmapToPrefs: (Bitmap) -> Unit = {
-        ByteArrayOutputStream().also { stream ->
-            it.compress(Bitmap.CompressFormat.PNG, 100, stream)
-            val imgAsString = Base64.encodeToString(stream.toByteArray(), Base64.DEFAULT)
-            prefs.edit { putString(USER_PHOTO_SP_KEY, imgAsString) }
-        }
-    }
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent(),
         onResult = { uri ->
@@ -74,17 +74,19 @@ fun PhotoPlaceholder(
             if (byteArray != null) {
                 val newBitmap = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size)
                 bitmap.value = newBitmap
-                saveBitmapToPrefs(newBitmap)
+                prefs.saveBitmap(newBitmap)
                 saveBitmap(bitmap.value)
+                isPhotoLoaded = true
             }
         }
     )
-    LaunchedEffect(bitmap) {
-        val encodedPicture = prefs.getString(USER_PHOTO_SP_KEY, null)
-        if (encodedPicture != null) {
+    LaunchedEffect(bitmap.value) {
+        val encodedBitmap = prefs.getString(USER_PHOTO_SP_KEY, null)
+        if (encodedBitmap != null) {
             isPhotoLoaded = true
-            val bytes = Base64.decode(encodedPicture, Base64.DEFAULT)
-            bitmap.value = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            val byteArray = Base64.decode(encodedBitmap, Base64.DEFAULT)
+            val bitmapFromPrefs = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size)
+            bitmap.value = bitmapFromPrefs
         }
     }
 
@@ -101,7 +103,7 @@ private fun PhotoPlaceholderBox(
     onClick: () -> Unit,
     imageBitmap: ImageBitmap
 ) {
-    val aspectRatio = (268.0/240).toFloat()
+    val aspectRatio = (268.0 / 240).toFloat()
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -128,7 +130,9 @@ private fun PhotoPlaceholderBox(
                     alignment = Alignment.Bottom
                 ),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxSize().padding(vertical = 26.dp, horizontal = 12.dp)
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(vertical = 26.dp, horizontal = 12.dp)
             ) {
                 Text(
                     text = stringResource(id = R.string.load_photo),
