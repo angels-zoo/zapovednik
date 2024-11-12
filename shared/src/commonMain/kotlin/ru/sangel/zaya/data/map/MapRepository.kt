@@ -1,30 +1,24 @@
 package ru.sangel.zaya.data.map
 
-import com.yandex.mapkit.map.CameraPosition
 import kotlinx.coroutines.flow.StateFlow
+import ru.sangel.zaya.data.map.entities.CamPos
 
 interface MapRepository {
-    val zoom: StateFlow<Float>
 
-    val cameraPosition: StateFlow<CameraPosition?>
+    val cameraPosition: StateFlow<CamPos?>
 
     fun plusZoom()
 
     fun minusZoom()
 
-    fun updateCameraPosition(cameraPosition: CameraPosition)
+    fun updateCameraPosition(cameraPosition: CamPos)
 
-    fun setZoom(zoom: Float)
-
-    fun initMap()
+    fun moveCameraToUser()
 
     /**
      * Единоразово отдает местоположение и представляет его ссылкой на Яндекс Карты
      */
     suspend fun getLinkLocation(): String?
 
-    suspend fun updateLocation(
-        latitude: Double,
-        longtitude: Double,
-    )
+    suspend fun updateLocation(lat: Double, lon: Double)
 }

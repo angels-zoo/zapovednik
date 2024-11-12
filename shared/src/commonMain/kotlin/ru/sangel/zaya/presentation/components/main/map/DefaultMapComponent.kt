@@ -6,8 +6,7 @@ class DefaultMapComponent(
     private val mapRepository: MapRepository,
 ) : MapComponent {
 
-    override fun cameraToUser() {
-    }
+    override fun cameraToUser() = mapRepository.moveCameraToUser()
 
     override fun plusZoom() = mapRepository.plusZoom()
 

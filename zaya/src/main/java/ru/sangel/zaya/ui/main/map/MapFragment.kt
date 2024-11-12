@@ -6,14 +6,17 @@ import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewModelScope
 import com.yandex.mapkit.Animation
 import com.yandex.mapkit.MapKitFactory
-import com.yandex.mapkit.map.CameraPosition
+import com.yandex.mapkit.map.CameraListener
 import com.yandex.mapkit.map.CameraUpdateReason
-import com.yandex.mapkit.mapview.MapView
+import com.yandex.mapkit.map.Map
+import com.yandex.mapkit.map.MapWindow
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.sangel.zaya.R
@@ -23,9 +26,12 @@ import ru.sangel.zaya.presentation.map.MapViewModel
 
 
 class MapFragment : Fragment(R.layout.fragment_map) {
-    private var mapView: MapView? = null
+
+    private lateinit var binding: FragmentMapBinding
+    private lateinit var map: Map
+    private lateinit var mapWindow: MapWindow
+
     private val viewModel: MapViewModel by viewModel()
-    private var binding: FragmentMapBinding? = null
 
     private val setupUserLocationLayer =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -35,55 +41,88 @@ class MapFragment : Fragment(R.layout.fragment_map) {
             }
         }
 
-    override fun onStart() {
-        super.onStart()
-        MapKitFactory.getInstance().onStart()
-        mapView?.onStart()
-    }
-
     override fun onViewCreated(
         view: View,
         savedInstanceState: Bundle?,
     ) {
         super.onViewCreated(view, savedInstanceState)
         binding = FragmentMapBinding.bind(view)
-        mapView = binding!!.root
+        mapWindow = binding.root.mapWindow
+        map = mapWindow.map
 
         val currCameraPosition = viewModel.getCameraPosition()
         if (currCameraPosition != null) {
-            mapView!!.mapWindow.map.move(currCameraPosition)
+            map.move(
+                currCameraPosition,
+                Animation(Animation.Type.SMOOTH, 1f),
+                null
+            )
         }
 
         setupUserLocationLayer()
-        observeMapZoom(mapView!!)
-        observeMapCameraPosition(mapView!!)
         observeMapPoints()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        MapKitFactory.getInstance().onStart()
+        binding.root.onStart()
+
+        observeProgrammaticCameraPosition()
+        map.addCameraListener(cameraListener)
+    }
+
+    override fun onStop() {
+        binding.root.onStop()
+        MapKitFactory.getInstance().onStop()
+        super.onStop()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        viewModel.mapPts.deleteAllPoints()
+        viewModel.mMapPoints.deleteAllPoints()
     }
 
-    override fun onStop() {
+    private fun observeProgrammaticCameraPosition() {
+        CoroutineScope(Dispatchers.Main).launch {
+            viewModel.cameraPosition.filterNotNull().collect { cameraPosition ->
+                map.move(
+                    cameraPosition,
+                    Animation(Animation.Type.SMOOTH, 1f),
+                    null
+                )
+            }
+        }
+    }
+
+    private val cameraListener = CameraListener { _, cameraPosition, cameraUpdateReason, _ ->
+        if (cameraUpdateReason == CameraUpdateReason.GESTURES) {
+            viewModel.updateCamera(cameraPosition)
+        }
+    }
+
+    private fun setupUserLocationLayer() {
+        val locationPermission = viewModel.checkPermission(requireContext())
+        if (!locationPermission) {
+            setupUserLocationLayer.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+            return
+        }
         val mapKit = MapKitFactory.getInstance()
-        mapKit.onStop()
-        mapView?.onStop()
-        super.onStop()
+        val userLocation = mapKit.createUserLocationLayer(mapWindow)
+        userLocation.isVisible = true
     }
 
     private fun observeMapPoints() {
-        val map = mapView!!.mapWindow.map
         viewModel.viewModelScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){
                 viewModel.mapPoints.collect { event ->
                     when (event) {
                         is MapPointAction.AddPoint -> {
-                            if (!viewModel.mapPts.isPointExist(event.userId)) {
+                            if (!viewModel.mMapPoints.isPointExist(event.userId)) {
                                 val mark = map.mapObjects
                                     .addPlacemark()
                                     .setupNearUser(requireContext(), event.location, null, event.name)
-                                viewModel.mapPts.addPoint(
+                                viewModel.mMapPoints.addPoint(
                                     event.userId,
                                     mark,
                                 )
@@ -92,8 +131,8 @@ class MapFragment : Fragment(R.layout.fragment_map) {
                             }
                         }
                         is MapPointAction.UpdatePoint -> {
-                            val mark = viewModel.mapPts.getPoint(event.userId)
-                            viewModel.mapPts.updatePoint(event.userId, event.location)
+                            val mark = viewModel.mMapPoints.getPoint(event.userId)
+                            viewModel.mMapPoints.updatePoint(event.userId, event.location)
                             if (mark != null) {
                                 mark.geometry = event.location
                                 viewModel.onObjectUpdated(
@@ -106,52 +145,6 @@ class MapFragment : Fragment(R.layout.fragment_map) {
                     }
                 }
             }
-        }
-    }
-
-    private fun observeMapCameraPosition(mapView: MapView) {
-        mapView?.mapWindow?.map?.addCameraListener { _, cameraPosition, cameraUpdateReason, _ ->
-            if (cameraUpdateReason == CameraUpdateReason.GESTURES) {
-                viewModel.setZoom(cameraPosition.zoom)
-            }
-            viewModel.updateCamera(cameraPosition)
-        }
-    }
-
-    private fun observeMapZoom(mapView: MapView) {
-        viewModel.viewModelScope.launch {
-            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.zoom.collect {
-                    mapView?.let { mapView ->
-                        val cameraPosition = mapView.mapWindow.map.cameraPosition
-                        val newCameraPosition =
-                            CameraPosition(
-                                cameraPosition.target,
-                                it,
-                                cameraPosition.azimuth,
-                                cameraPosition.tilt,
-                            )
-                        mapView.mapWindow.map.move(
-                            newCameraPosition,
-                            Animation(Animation.Type.LINEAR, 1f),
-                            null,
-                        )
-                    }
-                }
-            }
-        }
-    }
-
-    private fun setupUserLocationLayer() {
-        mapView?.let { mapView ->
-            val locationPermission = viewModel.checkPermission(requireContext())
-            if (!locationPermission) {
-                setupUserLocationLayer.launch(Manifest.permission.ACCESS_FINE_LOCATION)
-                return
-            }
-            val mapKit = MapKitFactory.getInstance()
-            val userLocation = mapKit.createUserLocationLayer(mapView.mapWindow)
-            userLocation.isVisible = true
         }
     }
 }

@@ -5,31 +5,33 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.annotation.DrawableRes
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.yandex.mapkit.map.CameraPosition
 import com.yandex.mapkit.map.IconStyle
 import com.yandex.mapkit.map.PlacemarkMapObject
 import com.yandex.mapkit.map.RotationType
 import com.yandex.mapkit.user_location.UserLocationView
 import com.yandex.runtime.image.ImageProvider
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.map
 import ru.sangel.zaya.data.map.MapPoints
 import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.domain.MapUseCase
+import ru.sangel.zaya.utils.toDomain
+import ru.sangel.zaya.utils.toPresentation
 
 class MapViewModel(
     private val mapUseCase: MapUseCase,
     private val mapRepository: MapRepository,
-    private val mapPointsI: MapPoints
+    val mMapPoints: MapPoints
 ) : ViewModel() {
 
-    val mapPts = mapPointsI
+    val cameraPosition: Flow<CameraPosition?> = mapRepository.cameraPosition.map { it?.toPresentation() }
 
     val mapPoints = flow {
         mapUseCase.mapPoints.collect { points ->
             points.forEach { point ->
-                if (!mapPts.isPointExist(point.userId)) {
+                if (!mMapPoints.isPointExist(point.userId)) {
                     emit(MapPointAction.AddPoint(point.userId, point.location, point.name))
                 } else {
                     emit(MapPointAction.UpdatePoint(point.userId, point.location))
@@ -38,25 +40,10 @@ class MapViewModel(
         }
     }
 
-    val zoom = mapRepository.zoom
-
-    fun updateLocation(
-        latitude: Double,
-        longitude: Double,
-    ) {
-        viewModelScope.launch {
-            mapRepository.updateLocation(latitude, longitude)
-        }
-    }
-
-    fun setZoom(zoom: Float) {
-        mapRepository.setZoom(zoom)
-    }
-
-    fun getCameraPosition(): CameraPosition? = mapRepository.cameraPosition.value
+    fun getCameraPosition(): CameraPosition? = mapRepository.cameraPosition.value?.toPresentation()
 
     fun updateCamera(cameraPosition: CameraPosition) {
-        mapRepository.updateCameraPosition(cameraPosition)
+        mapRepository.updateCameraPosition(cameraPosition.toDomain())
     }
 
     fun checkPermission(context: Context): Boolean {

@@ -5,14 +5,15 @@ import com.yandex.mapkit.location.Location
 import com.yandex.mapkit.location.LocationListener
 import com.yandex.mapkit.location.LocationManager
 import com.yandex.mapkit.location.LocationStatus
-import com.yandex.mapkit.map.CameraPosition
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
+import ru.sangel.zaya.data.map.entities.CamPos
 import ru.sangel.zaya.data.map.entities.LocationEntity
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import kotlin.coroutines.resume
@@ -22,35 +23,32 @@ class MapRepositoryImpl(
     private val usersRepository: UsersRemoteRepository,
 ) : MapRepository,
     KoinComponent {
-    private val _zoom = MutableStateFlow(0f)
-    override val zoom: StateFlow<Float> = _zoom
 
-    private val _cameraPosition = MutableStateFlow<CameraPosition?>(null)
-    override val cameraPosition: StateFlow<CameraPosition?> = _cameraPosition
+    private val _cameraPosition = MutableStateFlow<CamPos?>(null)
+    override val cameraPosition: StateFlow<CamPos?> = _cameraPosition
 
     override fun plusZoom() {
         CoroutineScope(Dispatchers.IO).launch {
-            _zoom.emit(_zoom.value + 1f)
+            _cameraPosition.update { it?.copy(zoom = it.zoom + 1) }
         }
     }
 
     override fun minusZoom() {
         CoroutineScope(Dispatchers.IO).launch {
-            _zoom.emit(_zoom.value - 1f)
+            _cameraPosition.update { it?.copy(zoom = it.zoom - 1) }
         }
     }
 
-    override fun updateCameraPosition(cameraPosition: CameraPosition) {
+    override fun updateCameraPosition(cameraPosition: CamPos) {
         _cameraPosition.value = cameraPosition
     }
 
-    override fun setZoom(zoom: Float) {
-        CoroutineScope(Dispatchers.IO).launch {
-            _zoom.emit(zoom)
-        }
+    override fun moveCameraToUser() {
+        _cameraPosition.value = CamPos(lat = 60.0, lon = 60.0)
     }
 
-    override fun initMap() {
+    override suspend fun updateLocation(lat: Double, lon: Double) {
+        usersRepository.setMineLocation(lat, lon)
     }
 
     override suspend fun getLinkLocation(): String? {
@@ -58,13 +56,6 @@ class MapRepositoryImpl(
         val location = getLocationCoarse(locationManager)
 
         return location?.let { "https://yandex.ru/maps/?pt=${it.longitude},${it.latitude}&l=map" }
-    }
-
-    override suspend fun updateLocation(
-        latitude: Double,
-        longtitude: Double,
-    ) {
-        usersRepository.setMineLocation(latitude, longtitude)
     }
 
     private suspend fun getLocationCoarse(
