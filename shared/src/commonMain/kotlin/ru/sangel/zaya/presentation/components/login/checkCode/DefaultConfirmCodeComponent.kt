@@ -6,6 +6,7 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnCreate
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent.Model
@@ -44,8 +45,11 @@ class DefaultConfirmCodeComponent(
     override fun enter() {
         if (_model.value.isCodeValid && isCodeCorrect()) {
             coroutineScope.launchWithExceptionHandler {
-                authRepository.otp(_model.value.code)
-                onCorrectCodeEnter.invoke()
+                // TODO("Тут какая-то логика работы с беком и этой функцией otp. #476115")
+//                authRepository.otp(_model.value.code)
+                withContext(Dispatchers.Main) {
+                    onCorrectCodeEnter()
+                }
             }
         }
     }
@@ -58,9 +62,9 @@ class DefaultConfirmCodeComponent(
         // TODO
     }
 
-    // Тут надо проверять, правильный ли код ввел юзер. Надо ходить в бэкенд.
+    // Тут надо проверять, правильный ли код ввел юзер. Надо ходить в бэкенд. #476115
     private fun isCodeCorrect() : Boolean {
-        // TODO
+        // TODO(#476115)
         return true
     }
 

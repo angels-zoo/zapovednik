@@ -26,6 +26,7 @@ class DefaultLoginComponent(
     private val firebaseRepository: FirebaseRepository,
     private val appPrefs: AppPrefs,
     private val componentContext: ComponentContext,
+    private val toMain: () -> Unit,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : LoginComponent, BaseComponent(componentContext, coroutineContext) {
 
@@ -45,10 +46,13 @@ class DefaultLoginComponent(
         componentContext: ComponentContext,
     ): LoginComponent.Child =
         when (config) {
-            is LoginConfig.Onboarding ->
-                LoginComponent.Child.Onboarding(onboardingComponent(componentContext))
+            is LoginConfig.Onboarding -> LoginComponent.Child.Onboarding(
+                onboardingComponent(componentContext)
+            )
 
-            is LoginConfig.SignIn -> LoginComponent.Child.SignIn(signInComponent(componentContext))
+            is LoginConfig.SignIn -> LoginComponent.Child.SignIn(
+                signInComponent(componentContext)
+            )
 
             is LoginConfig.ConfirmCode -> LoginComponent.Child.ConfirmCode(
                 confirmCodeComponent(
@@ -57,7 +61,9 @@ class DefaultLoginComponent(
                 )
             )
 
-            is LoginConfig.SignUp -> LoginComponent.Child.SignUp(signUpComponent(config.phoneNumber))
+            is LoginConfig.SignUp -> LoginComponent.Child.SignUp(
+                signUpComponent(config.phoneNumber)
+            )
         }
 
     private fun signUpComponent(phoneNumber: String) =
@@ -93,9 +99,7 @@ class DefaultLoginComponent(
             componentContext = componentContext,
             phoneNumber = phoneNumber,
             backToSignIn = ::onBack,
-            onCorrectCodeEnter = {
-                navigation.push(LoginConfig.SignUp(phoneNumber))
-            }
+            onCorrectCodeEnter = toMain
         )
 
     override fun onException(error: String?) {
