@@ -4,9 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class SignInResponseEntity(
-    @SerialName("access_token")
-    val accessToken: String,
+data class GetAccessTokenRequestEntity (
     @SerialName("refresh_token")
     val refreshToken: String,
 )

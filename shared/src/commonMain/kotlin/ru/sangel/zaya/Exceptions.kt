@@ -7,3 +7,7 @@ class TokenNotFoundException() : NullPointerException()
 class EmergencyNumberNotFoundException : NullPointerException("Emergency Number Not Found")
 
 class LocationNotFoundException : NullPointerException("Location Not Found")
+
+class TokenExpiredException : Exception("Invalid refresh-token")
+
+class AuthException : Exception("Wrong code")

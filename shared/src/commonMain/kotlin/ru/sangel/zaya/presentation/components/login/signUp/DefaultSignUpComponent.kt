@@ -52,13 +52,14 @@ class DefaultSignUpComponent(
                     it.copy(state = States.Loading)
                 }
                 if (email.isValidEmail()) {
-                    authRepository.signUp(
-                        email = email,
-                        password = password,
-                        firstName = firstName,
-                        secondName = secondName,
-                        middleName = middleName,
-                        phone = phoneNumber,
+                    authRepository.registration(
+                        "accessToken",
+                        firstName,
+                        secondName,
+                        middleName,
+                        phoneNumber,
+                        email,
+                        null
                     )
                     withContext(Dispatchers.Main) {
                         toCheckCode.invoke()
