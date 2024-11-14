@@ -36,7 +36,8 @@ class AuthRepositoryImpl(
     }
 
     override suspend fun otp(code: String) {
-        authSource.otp(_email ?: throw UserNotFoundException(), code)
+        // TODO("Тут какая-то логика работы с беком и этой функцией otp. #476115")
+//        authSource.otp(_email ?: throw UserNotFoundException(), code)
     }
 
     override suspend fun refreshToken(): String {

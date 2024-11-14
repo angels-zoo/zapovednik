@@ -46,7 +46,7 @@ class DefaultConfirmCodeComponent(
         if (_model.value.isCodeValid && isCodeCorrect()) {
             coroutineScope.launchWithExceptionHandler {
                 // TODO("Тут какая-то логика работы с беком и этой функцией otp. #476115")
-//                authRepository.otp(_model.value.code)
+                authRepository.otp(_model.value.code)
                 withContext(Dispatchers.Main) {
                     onCorrectCodeEnter()
                 }
