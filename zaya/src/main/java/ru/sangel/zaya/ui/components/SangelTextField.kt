@@ -1,23 +1,31 @@
 package ru.sangel.zaya.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import ru.sangel.common.ui.theme.SangelTheme
 
 @Composable
 fun SangelTextField(
-    text : String,
+    text: String,
     onTextChange: (String) -> Unit,
     placeholderText: String = "",
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default
+    isError: Boolean = false,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default
 ) {
     OutlinedTextField(
         value = text,
@@ -31,7 +39,9 @@ fun SangelTextField(
             )
         },
         modifier = Modifier.fillMaxWidth(),
-        keyboardOptions = keyboardOptions
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        isError = isError
     )
 }
 
@@ -43,11 +53,28 @@ private fun SangelTextFieldPreview() {
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            SangelTextField(
-                text = "",
-                onTextChange = {},
-                placeholderText = "Введите имя"
-            )
+            Column(
+                verticalArrangement = Arrangement.spacedBy(
+                    space = 16.dp,
+                    alignment = Alignment.CenterVertically
+                ),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(32.dp)
+            ) {
+                SangelTextField(
+                    text = "",
+                    onTextChange = {},
+                    placeholderText = "Введите имя"
+                )
+                SangelTextField(
+                    text = "123 Имя",
+                    onTextChange = {},
+                    placeholderText = "Введите имя",
+                    isError = true
+                )
+            }
         }
     }
 }

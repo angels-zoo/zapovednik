@@ -110,7 +110,7 @@ class DefaultSignUpComponentTest {
                 text = email
             )
         )
-        component.singUp()
+        component.signUp()
 
         advanceUntilIdle()
         assert(component.model.value.state is States.Error)
@@ -127,7 +127,7 @@ class DefaultSignUpComponentTest {
                 text = email
             )
         )
-        component.singUp()
+        component.signUp()
         advanceUntilIdle()
 
         verify(authRepository).signUp(email, "", "", "", "", "")

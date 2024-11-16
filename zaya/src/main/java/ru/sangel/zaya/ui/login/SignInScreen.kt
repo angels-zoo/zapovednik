@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -15,8 +16,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -27,6 +30,7 @@ import com.arkivanov.decompose.value.Value
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent
+import ru.sangel.zaya.presentation.utils.Validator
 import ru.sangel.zaya.ui.components.ErrorState
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
@@ -56,11 +60,23 @@ fun SignInScreen(component: SignInComponent) {
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
+        val isValid = model.phoneTextField.takeIf { it.isNotBlank() }?.let {
+            Validator.isValidRussianPhoneNumber(it)
+        }
         SangelTextField(
             text = model.phoneTextField,
             onTextChange = component::onPhoneFieldChange,
             placeholderText = stringResource(id = R.string.phone),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+            isError = isValid == false,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Phone,
+                imeAction = if (isValid == true) ImeAction.Done else ImeAction.Default
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = {
+                    component.toCheckCode()
+                }
+            )
         )
         Column(
             verticalArrangement = Arrangement.spacedBy(

@@ -7,9 +7,10 @@ data class PersonalInfo(
     val text: String = ""
 ) {
     // TODO("Сделать нормальную обработку плохого ввода + написать UI с подсказками)
-    val validityForNames = {
+    private val validityForNames = {
         if (text.isBlank()) Validity.EMPTY
-        else if (Regex("""[0-9]""").matches(text)) Validity.INVALID
+        // this regex does not allow any digits in a name
+        else if (Regex("""^.*[0-9]+.*""").matches(text)) Validity.INVALID
         else Validity.VALID
     }
     val validity: Validity get() = when(infoType) {

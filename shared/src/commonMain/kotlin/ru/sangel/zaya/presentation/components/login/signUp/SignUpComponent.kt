@@ -15,7 +15,7 @@ interface SignUpComponent {
 
     fun onConsentBoxClick(consent: Consent)
 
-    fun singUp()
+    fun signUp()
 
     fun onBack()
 }

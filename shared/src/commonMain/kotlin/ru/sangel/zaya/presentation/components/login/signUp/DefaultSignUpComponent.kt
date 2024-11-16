@@ -55,7 +55,7 @@ class DefaultSignUpComponent(
         }
     }
 
-    override fun singUp() {
+    override fun signUp() {
         coroutineScope.launchWithExceptionHandler {
             _model.update { it.copy(state = States.Loading) }
 

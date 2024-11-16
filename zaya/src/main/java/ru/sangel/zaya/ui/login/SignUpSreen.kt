@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -33,8 +34,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -57,6 +61,8 @@ fun SignUpScreen(
     paddingValues: PaddingValues = PaddingValues(0.dp)
 ) {
     val model by component.model.subscribeAsState()
+
+    val focusManager = LocalFocusManager.current
 
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(26.dp),
@@ -99,7 +105,20 @@ fun SignUpScreen(
             SangelTextField(
                 text = field.text,
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
-                placeholderText = field.placeholder()
+                placeholderText = field.placeholder(),
+                isError = field.validity == PersonalInfo.Validity.INVALID,
+                keyboardOptions = KeyboardOptions(
+                    imeAction = when (field.validity) {
+                        PersonalInfo.Validity.EMPTY -> ImeAction.Default
+                        PersonalInfo.Validity.VALID -> ImeAction.Next
+                        PersonalInfo.Validity.INVALID -> ImeAction.None
+                    }
+                ),
+                keyboardActions = KeyboardActions(
+                    onNext = {
+                        focusManager.moveFocus(FocusDirection.Down)
+                    }
+                )
             )
         }
         item {
@@ -107,7 +126,20 @@ fun SignUpScreen(
             SangelTextField(
                 text = field.text,
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
-                placeholderText = field.placeholder()
+                placeholderText = field.placeholder(),
+                isError = field.validity == PersonalInfo.Validity.INVALID,
+                keyboardOptions = KeyboardOptions(
+                    imeAction = when (field.validity) {
+                        PersonalInfo.Validity.EMPTY -> ImeAction.Default
+                        PersonalInfo.Validity.VALID -> ImeAction.Next
+                        PersonalInfo.Validity.INVALID -> ImeAction.None
+                    }
+                ),
+                keyboardActions = KeyboardActions(
+                    onNext = {
+                        focusManager.moveFocus(FocusDirection.Down)
+                    }
+                )
             )
         }
         item {
@@ -115,7 +147,19 @@ fun SignUpScreen(
             SangelTextField(
                 text = field.text,
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
-                placeholderText = field.placeholder()
+                placeholderText = field.placeholder(),
+                keyboardOptions = KeyboardOptions(
+                    imeAction = when (field.validity) {
+                        PersonalInfo.Validity.EMPTY -> ImeAction.Next
+                        PersonalInfo.Validity.VALID -> ImeAction.Next
+                        PersonalInfo.Validity.INVALID -> ImeAction.None
+                    }
+                ),
+                keyboardActions = KeyboardActions(
+                    onNext = {
+                        focusManager.moveFocus(FocusDirection.Down)
+                    }
+                )
             )
         }
         item {
@@ -124,7 +168,20 @@ fun SignUpScreen(
                 text = field.text,
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
                 placeholderText = field.placeholder(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
+                isError = field.validity == PersonalInfo.Validity.INVALID,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Phone,
+                    imeAction = when (field.validity) {
+                        PersonalInfo.Validity.EMPTY -> ImeAction.Default
+                        PersonalInfo.Validity.VALID -> ImeAction.Next
+                        PersonalInfo.Validity.INVALID -> ImeAction.None
+                    }
+                ),
+                keyboardActions = KeyboardActions(
+                    onNext = {
+                        focusManager.moveFocus(FocusDirection.Down)
+                    }
+                )
             )
         }
         item {
@@ -133,7 +190,20 @@ fun SignUpScreen(
                 text = field.text,
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
                 placeholderText = field.placeholder(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+                isError = field.validity == PersonalInfo.Validity.INVALID,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Email,
+                    imeAction = when (field.validity) {
+                        PersonalInfo.Validity.EMPTY -> ImeAction.None
+                        PersonalInfo.Validity.VALID -> if (model.canRegister) ImeAction.Done else ImeAction.Default
+                        PersonalInfo.Validity.INVALID -> ImeAction.None
+                    }
+                ),
+                keyboardActions = KeyboardActions(
+                    onDone = {
+                        component.signUp()
+                    }
+                )
             )
         }
 
@@ -167,7 +237,7 @@ fun SignUpScreen(
         }
         item {
             SangelButtonWideGreen(
-                onClick = component::singUp,
+                onClick = component::signUp,
                 modifier = Modifier.navigationBarsPadding(),
                 enabled = model.canRegister
             ) {
@@ -185,7 +255,7 @@ fun SignUpScreen(
 }
 
 @Composable
-private fun PersonalInfo.placeholder() = when(infoType) {
+private fun PersonalInfo.placeholder() = when (infoType) {
     PersonalInfo.InfoType.LAST_NAME -> stringResource(id = R.string.second_name)
     PersonalInfo.InfoType.FIRST_NAME -> stringResource(id = R.string.first_name)
     PersonalInfo.InfoType.MIDDLE_NAME -> stringResource(id = R.string.middle_name)
@@ -244,7 +314,7 @@ private fun PreviewSignUpScreen() {
                     TODO("Not yet implemented")
                 }
 
-                override fun singUp() {
+                override fun signUp() {
                     TODO("Not yet implemented")
                 }
 
