@@ -1,12 +1,5 @@
 package ru.sangel.zaya.ui.components
 
-import android.app.Activity
-import android.content.Context
-import android.content.SharedPreferences
-import android.content.res.Resources
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.util.Base64
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -31,67 +24,52 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.core.content.edit
 import ru.sangel.common.ui.theme.SangelTheme
-import java.io.ByteArrayOutputStream
 import ru.sangel.zaya.R
-import ru.sangel.zaya.utils.USER_PHOTO_SP_KEY
-import ru.sangel.zaya.utils.defaultBitmap
-import ru.sangel.zaya.utils.saveBitmap
+import ru.sangel.zaya.utils.loadImageBitmapFromFile
+import ru.sangel.zaya.utils.saveImageFromUri
 
 @Composable
 fun PhotoPlaceholder(
     onSaveBitmap: () -> Unit
 ) {
-    var isPhotoLoaded by remember { mutableStateOf(false) }
-    val activity = LocalContext.current as Activity
-    val prefs = activity.getSharedPreferences(USER_PHOTO_SP_KEY, Context.MODE_PRIVATE)
-    val bitmap = remember { mutableStateOf(defaultBitmap) }
+    val context = LocalContext.current
+    var imageBitmap by remember { mutableStateOf<ImageBitmap?>(null) }
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent(),
         onResult = { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
 
-            val stream = activity.contentResolver.openInputStream(uri)
-            val byteArray = stream?.readBytes()
-            stream?.close()
+            val isSaveSuccessful = saveImageFromUri(
+                context = context,
+                imageUri = uri
+            )
 
-            if (byteArray != null) {
-                val newBitmap = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size)
-                bitmap.value = newBitmap
-                prefs.saveBitmap(newBitmap)
+            if (isSaveSuccessful) {
+                imageBitmap = loadImageBitmapFromFile(context)
                 onSaveBitmap()
-                isPhotoLoaded = true
             }
         }
     )
-    LaunchedEffect(bitmap.value) {
-        val encodedBitmap = prefs.getString(USER_PHOTO_SP_KEY, null) ?: return@LaunchedEffect
-        onSaveBitmap()
-        isPhotoLoaded = true
-        val byteArray = Base64.decode(encodedBitmap, Base64.DEFAULT)
-        val bitmapFromPrefs = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size)
-        bitmap.value = bitmapFromPrefs
+    LaunchedEffect(imageBitmap) {
+        imageBitmap = loadImageBitmapFromFile(context)
     }
 
     PhotoPlaceholderBox(
-        isPhotoLoaded = isPhotoLoaded,
         onClick = { galleryLauncher.launch("image/*") },
-        imageBitmap = bitmap.value.asImageBitmap()
+        imageBitmap = imageBitmap
     )
 }
 
 @Composable
 private fun PhotoPlaceholderBox(
-    isPhotoLoaded: Boolean,
     onClick: () -> Unit,
-    imageBitmap: ImageBitmap
+    imageBitmap: ImageBitmap?
 ) {
     val aspectRatio = (268.0 / 240).toFloat()
     Box(
@@ -106,7 +84,7 @@ private fun PhotoPlaceholderBox(
             )
             .clickable(onClick = onClick)
     ) {
-        if (isPhotoLoaded) {
+        if (imageBitmap != null) {
             Image(
                 bitmap = imageBitmap,
                 contentDescription = "User Profile Picture",

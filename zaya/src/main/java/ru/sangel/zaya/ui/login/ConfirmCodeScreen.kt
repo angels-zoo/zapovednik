@@ -41,6 +41,8 @@ import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeCompone
 import ru.sangel.zaya.ui.components.CodeField
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 
+private const val TAG = "ConfirmCodeScreen"
+
 @Composable
 fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
 
@@ -114,7 +116,7 @@ fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
                     } else {
                         withLink(
                             link = LinkAnnotation.Clickable(
-                                tag = "TAG",
+                                tag = TAG,
                                 styles = TextLinkStyles(style = underlineSpanStyle),
                                 linkInteractionListener = {
                                     component.resendCode()
