@@ -43,8 +43,11 @@ class MapRepositoryImpl(
         _cameraPosition.value = cameraPosition
     }
 
-    override fun moveCameraToUser() {
-        _cameraPosition.value = CamPos(lat = 60.0, lon = 60.0)
+    override suspend fun moveCameraToUser() {
+        val locationManager = get<LocationManager>()
+        getLocationCoarse(locationManager)?.let { location ->
+            _cameraPosition.value = CamPos(lat = location.latitude, lon = location.longitude)
+        }
     }
 
     override suspend fun updateLocation(lat: Double, lon: Double) {

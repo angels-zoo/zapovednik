@@ -13,7 +13,7 @@ interface MapRepository {
 
     fun updateCameraPosition(cameraPosition: CamPos)
 
-    fun moveCameraToUser()
+    suspend fun moveCameraToUser()
 
     /**
      * Единоразово отдает местоположение и представляет его ссылкой на Яндекс Карты
