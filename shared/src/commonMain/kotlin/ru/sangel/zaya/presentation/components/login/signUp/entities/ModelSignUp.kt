@@ -17,9 +17,8 @@ data class ModelSignUp(
     val canRegister: Boolean get() {
         return consents.all { it.isChecked }
                 && isPhotoLoaded
-                && phone.validity == PersonalInfo.Validity.VALID
+                && lastName.validity == PersonalInfo.Validity.VALID
                 && firstName.validity == PersonalInfo.Validity.VALID
-                && middleName.validity == PersonalInfo.Validity.VALID
                 && phone.validity == PersonalInfo.Validity.VALID
                 && email.validity == PersonalInfo.Validity.VALID
     }

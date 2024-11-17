@@ -51,6 +51,7 @@ import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
 import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
+import ru.sangel.zaya.ui.components.ConsentCheckBox
 import ru.sangel.zaya.ui.components.PhotoPlaceholder
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
@@ -100,81 +101,28 @@ fun SignUpScreen(
                 onSaveBitmap = { component.changePhoto(isPhotoLoaded = true) }
             )
         }
-        item {
-            val field = model.lastName
+        items(
+            items = listOf(
+                model.lastName,
+                model.firstName,
+                model.middleName,
+                model.phone,
+                model.email
+            )
+        ) { field ->
+            val keyboardActions = when (field.infoType) {
+                PersonalInfo.InfoType.EMAIL -> KeyboardActions(onDone = { component.signUp() })
+                else -> KeyboardActions(onNext = { focusManager.moveFocus(FocusDirection.Down) })
+            }
             SangelTextField(
                 text = field.text,
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
                 placeholderText = field.placeholder(),
-                isError = field.validity == PersonalInfo.Validity.INVALID,
+                isError = field.isFieldError(),
                 keyboardOptions = field.keyboardOptionForPersonalField(),
-                keyboardActions = KeyboardActions(
-                    onNext = {
-                        focusManager.moveFocus(FocusDirection.Down)
-                    }
-                )
+                keyboardActions = keyboardActions
             )
         }
-        item {
-            val field = model.firstName
-            SangelTextField(
-                text = field.text,
-                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
-                placeholderText = field.placeholder(),
-                isError = field.validity == PersonalInfo.Validity.INVALID,
-                keyboardOptions = field.keyboardOptionForPersonalField(),
-                keyboardActions = KeyboardActions(
-                    onNext = {
-                        focusManager.moveFocus(FocusDirection.Down)
-                    }
-                )
-            )
-        }
-        item {
-            val field = model.middleName
-            SangelTextField(
-                text = field.text,
-                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
-                placeholderText = field.placeholder(),
-                keyboardOptions = field.keyboardOptionForPersonalField(),
-                keyboardActions = KeyboardActions(
-                    onNext = {
-                        focusManager.moveFocus(FocusDirection.Down)
-                    }
-                )
-            )
-        }
-        item {
-            val field = model.phone
-            SangelTextField(
-                text = field.text,
-                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
-                placeholderText = field.placeholder(),
-                isError = field.validity == PersonalInfo.Validity.INVALID,
-                keyboardOptions = field.keyboardOptionForPersonalField(),
-                keyboardActions = KeyboardActions(
-                    onNext = {
-                        focusManager.moveFocus(FocusDirection.Down)
-                    }
-                )
-            )
-        }
-        item {
-            val field = model.email
-            SangelTextField(
-                text = field.text,
-                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
-                placeholderText = field.placeholder(),
-                isError = field.validity == PersonalInfo.Validity.INVALID,
-                keyboardOptions = field.keyboardOptionForPersonalField(model.canRegister),
-                keyboardActions = KeyboardActions(
-                    onDone = {
-                        component.signUp()
-                    }
-                )
-            )
-        }
-
         items(
             items = model.consents
         ) { consent ->
@@ -185,11 +133,6 @@ fun SignUpScreen(
                 ),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                val text = when (consent.consentType) {
-                    Consent.ConsentType.USER_AGREEMENT -> stringResource(id = R.string.user_agreement)
-                    Consent.ConsentType.PERSONAL_DATA -> stringResource(id = R.string.personal_data)
-                    Consent.ConsentType.RULES_OF_DEVICE_USE -> stringResource(id = R.string.rules_of_device)
-                }
                 ConsentCheckBox(
                     isChecked = consent.isChecked,
                     onClick = {
@@ -197,7 +140,7 @@ fun SignUpScreen(
                     }
                 )
                 Text(
-                    text = text,
+                    text = consent.consentText(),
                     style = SangelTheme.textStyles.forComments,
                     color = SangelTheme.colors.majorBlack
                 )
@@ -220,6 +163,12 @@ fun SignUpScreen(
             )
         }
     }
+}
+
+@Composable
+private fun PersonalInfo.isFieldError(): Boolean = when (this.infoType) {
+    PersonalInfo.InfoType.MIDDLE_NAME -> false
+    else -> this.validity == PersonalInfo.Validity.INVALID
 }
 
 @Composable
@@ -252,41 +201,19 @@ private fun PersonalInfo.keyboardOptionForPersonalField(
 )
 
 @Composable
+private fun Consent.consentText() : String = when (this.consentType) {
+    Consent.ConsentType.USER_AGREEMENT -> stringResource(id = R.string.user_agreement)
+    Consent.ConsentType.PERSONAL_DATA -> stringResource(id = R.string.personal_data)
+    Consent.ConsentType.RULES_OF_DEVICE_USE -> stringResource(id = R.string.rules_of_device)
+}
+
+@Composable
 private fun PersonalInfo.placeholder() = when (infoType) {
     PersonalInfo.InfoType.LAST_NAME -> stringResource(id = R.string.second_name)
     PersonalInfo.InfoType.FIRST_NAME -> stringResource(id = R.string.first_name)
     PersonalInfo.InfoType.MIDDLE_NAME -> stringResource(id = R.string.middle_name)
     PersonalInfo.InfoType.EMAIL -> stringResource(id = R.string.e_mail)
     PersonalInfo.InfoType.PHONE -> stringResource(id = R.string.phone)
-}
-
-@Composable
-fun ConsentCheckBox(
-    isChecked: Boolean,
-    onClick: () -> Unit
-) {
-    val shape = MaterialTheme.shapes.medium
-    Box(
-        modifier = Modifier
-            .size(42.dp)
-            .clip(shape)
-            .border(2.dp, SangelTheme.colors.minorGrey, shape)
-            .clickable(onClick = onClick)
-    ) {
-        if (isChecked) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(SangelTheme.colors.majorGreen)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
-                    contentDescription = "Consent"
-                )
-            }
-        }
-    }
 }
 
 @Preview(device = "id:pixel_8")
@@ -322,16 +249,5 @@ private fun PreviewSignUpScreen() {
                 override fun onConsentBoxClick(consent: Consent) {}
             },
         )
-    }
-}
-
-@Preview
-@Composable
-private fun CheckBoxPreview() {
-    SangelTheme {
-        Surface {
-            ConsentCheckBox(isChecked = false, onClick = {})
-            ConsentCheckBox(isChecked = true, onClick = {})
-        }
     }
 }
