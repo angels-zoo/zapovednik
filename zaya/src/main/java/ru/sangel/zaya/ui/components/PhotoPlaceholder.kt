@@ -41,18 +41,9 @@ import androidx.core.content.edit
 import ru.sangel.common.ui.theme.SangelTheme
 import java.io.ByteArrayOutputStream
 import ru.sangel.zaya.R
-
-private const val USER_PHOTO_SP_KEY = "profile"
-private val defaultBitmap: Bitmap = BitmapFactory.decodeResource(
-    Resources.getSystem(),
-    android.R.drawable.ic_menu_camera
-)
-
-private fun SharedPreferences.saveBitmap(bitmap: Bitmap) = ByteArrayOutputStream().also { stream ->
-    bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
-    val imgAsString = Base64.encodeToString(stream.toByteArray(), Base64.DEFAULT)
-    this.edit { putString(USER_PHOTO_SP_KEY, imgAsString) }
-}
+import ru.sangel.zaya.utils.USER_PHOTO_SP_KEY
+import ru.sangel.zaya.utils.defaultBitmap
+import ru.sangel.zaya.utils.saveBitmap
 
 @Composable
 fun PhotoPlaceholder(
@@ -81,14 +72,12 @@ fun PhotoPlaceholder(
         }
     )
     LaunchedEffect(bitmap.value) {
-        val encodedBitmap = prefs.getString(USER_PHOTO_SP_KEY, null)
-        if (encodedBitmap != null) {
-            onSaveBitmap()
-            isPhotoLoaded = true
-            val byteArray = Base64.decode(encodedBitmap, Base64.DEFAULT)
-            val bitmapFromPrefs = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size)
-            bitmap.value = bitmapFromPrefs
-        }
+        val encodedBitmap = prefs.getString(USER_PHOTO_SP_KEY, null) ?: return@LaunchedEffect
+        onSaveBitmap()
+        isPhotoLoaded = true
+        val byteArray = Base64.decode(encodedBitmap, Base64.DEFAULT)
+        val bitmapFromPrefs = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size)
+        bitmap.value = bitmapFromPrefs
     }
 
     PhotoPlaceholderBox(

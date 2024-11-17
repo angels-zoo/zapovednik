@@ -150,8 +150,7 @@ fun SignUpScreen(
                 placeholderText = field.placeholder(),
                 keyboardOptions = KeyboardOptions(
                     imeAction = when (field.validity) {
-                        PersonalInfo.Validity.EMPTY -> ImeAction.Next
-                        PersonalInfo.Validity.VALID -> ImeAction.Next
+                        PersonalInfo.Validity.EMPTY, PersonalInfo.Validity.VALID -> ImeAction.Next
                         PersonalInfo.Validity.INVALID -> ImeAction.None
                     }
                 ),
