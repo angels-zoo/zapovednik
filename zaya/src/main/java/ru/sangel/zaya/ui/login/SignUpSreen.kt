@@ -107,13 +107,7 @@ fun SignUpScreen(
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
                 placeholderText = field.placeholder(),
                 isError = field.validity == PersonalInfo.Validity.INVALID,
-                keyboardOptions = KeyboardOptions(
-                    imeAction = when (field.validity) {
-                        PersonalInfo.Validity.EMPTY -> ImeAction.Default
-                        PersonalInfo.Validity.VALID -> ImeAction.Next
-                        PersonalInfo.Validity.INVALID -> ImeAction.None
-                    }
-                ),
+                keyboardOptions = field.keyboardOptionForPersonalField(),
                 keyboardActions = KeyboardActions(
                     onNext = {
                         focusManager.moveFocus(FocusDirection.Down)
@@ -128,13 +122,7 @@ fun SignUpScreen(
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
                 placeholderText = field.placeholder(),
                 isError = field.validity == PersonalInfo.Validity.INVALID,
-                keyboardOptions = KeyboardOptions(
-                    imeAction = when (field.validity) {
-                        PersonalInfo.Validity.EMPTY -> ImeAction.Default
-                        PersonalInfo.Validity.VALID -> ImeAction.Next
-                        PersonalInfo.Validity.INVALID -> ImeAction.None
-                    }
-                ),
+                keyboardOptions = field.keyboardOptionForPersonalField(),
                 keyboardActions = KeyboardActions(
                     onNext = {
                         focusManager.moveFocus(FocusDirection.Down)
@@ -148,12 +136,7 @@ fun SignUpScreen(
                 text = field.text,
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
                 placeholderText = field.placeholder(),
-                keyboardOptions = KeyboardOptions(
-                    imeAction = when (field.validity) {
-                        PersonalInfo.Validity.EMPTY, PersonalInfo.Validity.VALID -> ImeAction.Next
-                        PersonalInfo.Validity.INVALID -> ImeAction.None
-                    }
-                ),
+                keyboardOptions = field.keyboardOptionForPersonalField(),
                 keyboardActions = KeyboardActions(
                     onNext = {
                         focusManager.moveFocus(FocusDirection.Down)
@@ -168,14 +151,7 @@ fun SignUpScreen(
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
                 placeholderText = field.placeholder(),
                 isError = field.validity == PersonalInfo.Validity.INVALID,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Phone,
-                    imeAction = when (field.validity) {
-                        PersonalInfo.Validity.EMPTY -> ImeAction.Default
-                        PersonalInfo.Validity.VALID -> ImeAction.Next
-                        PersonalInfo.Validity.INVALID -> ImeAction.None
-                    }
-                ),
+                keyboardOptions = field.keyboardOptionForPersonalField(),
                 keyboardActions = KeyboardActions(
                     onNext = {
                         focusManager.moveFocus(FocusDirection.Down)
@@ -190,14 +166,7 @@ fun SignUpScreen(
                 onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
                 placeholderText = field.placeholder(),
                 isError = field.validity == PersonalInfo.Validity.INVALID,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Email,
-                    imeAction = when (field.validity) {
-                        PersonalInfo.Validity.EMPTY -> ImeAction.None
-                        PersonalInfo.Validity.VALID -> if (model.canRegister) ImeAction.Done else ImeAction.Default
-                        PersonalInfo.Validity.INVALID -> ImeAction.None
-                    }
-                ),
+                keyboardOptions = field.keyboardOptionForPersonalField(model.canRegister),
                 keyboardActions = KeyboardActions(
                     onDone = {
                         component.signUp()
@@ -252,6 +221,35 @@ fun SignUpScreen(
         }
     }
 }
+
+@Composable
+private fun PersonalInfo.keyboardOptionForPersonalField(
+    canRegister: Boolean = true
+): KeyboardOptions = KeyboardOptions(
+    keyboardType = when (this.infoType) {
+        PersonalInfo.InfoType.EMAIL -> KeyboardType.Email
+        PersonalInfo.InfoType.PHONE -> KeyboardType.Phone
+        else -> KeyboardType.Unspecified
+    },
+    imeAction = when (this.infoType) {
+        PersonalInfo.InfoType.LAST_NAME, PersonalInfo.InfoType.FIRST_NAME, PersonalInfo.InfoType.PHONE -> when (this.validity) {
+            PersonalInfo.Validity.EMPTY -> ImeAction.Default
+            PersonalInfo.Validity.VALID -> ImeAction.Next
+            PersonalInfo.Validity.INVALID -> ImeAction.None
+        }
+
+        PersonalInfo.InfoType.MIDDLE_NAME -> when (this.validity) {
+            PersonalInfo.Validity.EMPTY, PersonalInfo.Validity.VALID -> ImeAction.Next
+            PersonalInfo.Validity.INVALID -> ImeAction.None
+        }
+
+        PersonalInfo.InfoType.EMAIL -> when (this.validity) {
+            PersonalInfo.Validity.EMPTY -> ImeAction.None
+            PersonalInfo.Validity.VALID -> if (canRegister) ImeAction.Done else ImeAction.Default
+            PersonalInfo.Validity.INVALID -> ImeAction.None
+        }
+    }
+)
 
 @Composable
 private fun PersonalInfo.placeholder() = when (infoType) {
