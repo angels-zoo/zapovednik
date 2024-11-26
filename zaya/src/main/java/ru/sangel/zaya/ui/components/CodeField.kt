@@ -108,7 +108,7 @@ fun CodeField(
                                 verticalArrangement = Arrangement.Center,
                             ) {
                                 Text(
-                                    text = if (currentChar == null) "_" else currentChar.toString(),
+                                    text = currentChar?.toString() ?: "_",
                                     style = SangelTheme.textStyles.minorTxt.copy(
                                         fontSize = fontSize,
                                         color = SangelTheme.colors.majorBlack,

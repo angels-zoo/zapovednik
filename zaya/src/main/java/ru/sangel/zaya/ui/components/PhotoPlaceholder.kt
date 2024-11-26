@@ -71,7 +71,9 @@ private fun PhotoPlaceholderBox(
     onClick: () -> Unit,
     imageBitmap: ImageBitmap?
 ) {
-    val aspectRatio = (268.0 / 240).toFloat()
+    val figmaPlaceholderHeight = 268.0f
+    val figmaPlaceholderWidth = 240.0f
+    val aspectRatio = figmaPlaceholderHeight / figmaPlaceholderWidth
     Box(
         modifier = Modifier
             .fillMaxWidth()

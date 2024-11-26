@@ -27,13 +27,11 @@ data class ModelSignUp(
         fun init(): ModelSignUp =
             ModelSignUp(
                 isPhotoLoaded = false,
-
                 lastName = PersonalInfo(PersonalInfo.InfoType.LAST_NAME),
                 firstName = PersonalInfo(PersonalInfo.InfoType.FIRST_NAME),
                 middleName = PersonalInfo(PersonalInfo.InfoType.MIDDLE_NAME),
                 phone = PersonalInfo(PersonalInfo.InfoType.PHONE),
                 email = PersonalInfo(PersonalInfo.InfoType.EMAIL),
-
                 consents = Consent.ConsentType.entries.map { Consent(consentType = it) },
                 state = States.Loaded,
             )

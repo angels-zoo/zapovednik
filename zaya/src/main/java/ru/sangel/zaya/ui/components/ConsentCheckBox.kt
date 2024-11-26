@@ -32,18 +32,17 @@ fun ConsentCheckBox(
             .border(2.dp, SangelTheme.colors.minorGrey, shape)
             .clickable(onClick = onClick)
     ) {
-        if (isChecked) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(SangelTheme.colors.majorGreen)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
-                    contentDescription = "Consent"
-                )
-            }
+        if (!isChecked) return
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxSize()
+                .background(SangelTheme.colors.majorGreen)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Check,
+                contentDescription = "Consent"
+            )
         }
     }
 }
