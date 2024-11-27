@@ -54,4 +54,6 @@
     <string name="user_agreement">Принимаю пользовательское соглашение</string>
     <string name="personal_data">Согласен на обработку персональных данных</string>
     <string name="rules_of_device">Ознакомлен с правилами пользования устройством</string>
+    <string name="name_error_text">Используйте кириллицу (А-Я)</string>
+    <string name="email_error_text">"Формат электронной почты — example@sangel.com "</string>
 </resources>

@@ -1,5 +1,6 @@
 package ru.sangel.zaya.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,24 +26,33 @@ fun SangelTextField(
     placeholderText: String = "",
     isError: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    errorText: String? = null
 ) {
-    OutlinedTextField(
-        value = text,
-        onValueChange = onTextChange,
-        shape = MaterialTheme.shapes.medium,
-        singleLine = true,
-        placeholder = {
+    Column {
+        OutlinedTextField(
+            value = text,
+            onValueChange = onTextChange,
+            shape = MaterialTheme.shapes.medium,
+            singleLine = true,
+            placeholder = {
+                Text(
+                    text = placeholderText,
+                    style = SangelTheme.textStyles.minorTxt
+                )
+            },
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            isError = isError
+        )
+        AnimatedVisibility(visible = errorText != null) {
             Text(
-                text = placeholderText,
-                style = SangelTheme.textStyles.minorTxt
+                text = errorText ?: "",
+                style = SangelTheme.textStyles.forComments
             )
-        },
-        modifier = Modifier.fillMaxWidth(),
-        keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
-        isError = isError
-    )
+        }
+    }
 }
 
 @Preview
@@ -66,14 +76,14 @@ private fun SangelTextFieldPreview() {
                 SangelTextField(
                     text = "",
                     onTextChange = {},
-                    placeholderText = "Введите имя"
+                    placeholderText = "Введите имя",
                 )
                 SangelTextField(
                     text = "123 Имя",
                     onTextChange = {},
                     placeholderText = "Введите имя",
-                    isError = true
-                )
+                    isError = true,
+                    errorText = "Некорректное имя")
             }
         }
     }

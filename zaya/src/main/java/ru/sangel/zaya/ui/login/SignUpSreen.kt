@@ -44,6 +44,7 @@ import ru.sangel.zaya.ui.components.PhotoPlaceholder
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
 import ru.sangel.zaya.ui.components.sign_up.consentText
+import ru.sangel.zaya.ui.components.sign_up.errorText
 import ru.sangel.zaya.ui.components.sign_up.isFieldError
 import ru.sangel.zaya.ui.components.sign_up.keyboardOptionForPersonalField
 import ru.sangel.zaya.ui.components.sign_up.placeholder
@@ -112,7 +113,8 @@ fun SignUpScreen(
                 placeholderText = field.placeholder(),
                 isError = field.isFieldError(),
                 keyboardOptions = field.keyboardOptionForPersonalField(),
-                keyboardActions = keyboardActions
+                keyboardActions = keyboardActions,
+                errorText = field.errorText()
             )
         }
         items(

@@ -6,7 +6,6 @@ data class PersonalInfo(
     val infoType: InfoType,
     val text: String = ""
 ) {
-    // TODO("Сделать нормальную обработку плохого ввода + написать UI с подсказками)
     private val validityForNames = {
         if (text.isBlank()) Validity.EMPTY
         // this regex does not allow any digits in a name
