@@ -4,13 +4,11 @@ import ru.sangel.zaya.presentation.entities.States
 
 data class ModelSignUp(
     val isPhotoLoaded: Boolean,
-
     val lastName: PersonalInfo,
     val firstName: PersonalInfo,
     val middleName: PersonalInfo,
     val phone: PersonalInfo,
     val email: PersonalInfo,
-
     val consents: List<Consent>,
     val state: States = States.Loaded
 ) {
