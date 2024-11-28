@@ -44,7 +44,7 @@ class DefaultConfirmCodeComponent(
 
     override fun toMain() {
         coroutineScope.launchWithExceptionHandler {
-            authRepository.checkCode("phone", _model.value.code)
+            authRepository.checkCode("79999999999", _model.value.code)
             withContext(Dispatchers.Main) {
                 toMain.invoke()
             }

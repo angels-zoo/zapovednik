@@ -40,9 +40,9 @@ interface AuthApi {
         @Body authPhoneRequestEntity: AuthPhoneRequestEntity,
     )
 
-    @GET("api/$API_VERSION/client/get_access_tocken")
+    @POST("api/$API_VERSION/client/get_access_tocken")
     suspend fun getAccessToken(
-        @Query getAccessTokenRequestEntity: GetAccessTokenRequestEntity,
+        @Body getAccessTokenRequestEntity: GetAccessTokenRequestEntity,
     ): GetAccessTokenResponseEntity
 
 }

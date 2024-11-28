@@ -108,7 +108,7 @@ class DefaultSignUpComponentTest {
         signUpComponent.singUp()
         advanceUntilIdle()
 
-        verify(authRepository).signUp(email, "", "", "", "", "")
+        verify(authRepository).registration("accessToken","", "", "", "", email, null)
         verify(toCheckCode).invoke()
     }
 

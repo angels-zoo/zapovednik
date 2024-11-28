@@ -6,7 +6,7 @@ interface AuthRepository {
 
     suspend fun authPhone(phone: String)
 
-    suspend fun checkCode(phone: String, code: String): Pair<String, String>
+    suspend fun checkCode(phone: String, code: String): AuthTokens
 
     suspend fun uploadPhoto(image: String): UUID
 
@@ -22,7 +22,7 @@ interface AuthRepository {
 
     suspend fun updateCode(phone: String)
 
-    suspend fun getAccessToken(): Pair<String, String>
+    suspend fun getAccessToken(): AuthTokens
 
 
 

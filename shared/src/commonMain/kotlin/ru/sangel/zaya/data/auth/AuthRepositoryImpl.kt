@@ -15,26 +15,25 @@ class AuthRepositoryImpl(
 ) : AuthRepository {
 
     private suspend fun saveLoginData(
-        accessToken: String,
-        refreshToken: String,
+        tokens: AuthTokens,
     ) {
-        appPrefs.setValue(AppPrefs.ACCESS_TOKEN, accessToken)
-        appPrefs.setValue(AppPrefs.REFRESH_TOKEN, refreshToken)
+        appPrefs.setValue(AppPrefs.ACCESS_TOKEN, tokens.accessToken)
+        appPrefs.setValue(AppPrefs.REFRESH_TOKEN, tokens.refreshToken)
     }
 
     override suspend fun authPhone(phone: String) {
         authSource.authPhone(phone)
     }
 
-    override suspend fun checkCode(phone: String, code: String): Pair<String, String>  {
+    override suspend fun checkCode(phone: String, code: String): AuthTokens {
         val response = authSource.checkCode(phone, code)
         if (response.error != null) throw AuthException()
 
-        saveLoginData(
-            response.accessToken,
-            response.refreshToken,
-        )
-        return response.accessToken to response.refreshToken
+        val tokens = AuthTokens(response.accessToken!!, response.refreshToken!!)
+
+        saveLoginData(tokens)
+
+        return tokens
     }
 
     override suspend fun uploadPhoto(image: String): UUID {
@@ -66,7 +65,7 @@ class AuthRepositoryImpl(
         authSource.updateCode(phone)
     }
 
-    override suspend fun getAccessToken(): Pair<String, String> {
+    override suspend fun getAccessToken(): AuthTokens {
         val refreshToken = appPrefs.getValue(AppPrefs.REFRESH_TOKEN, null).first()
             ?: throw TokenNotFoundException()
         val response = authSource.getAccessToken(refreshToken)
@@ -77,9 +76,11 @@ class AuthRepositoryImpl(
                 throw AuthException()
             }
         }
-        appPrefs.setValue(AppPrefs.REFRESH_TOKEN, response.refreshToken)
-        appPrefs.setValue(AppPrefs.ACCESS_TOKEN, response.accessToken)
-        return response.refreshToken to response.accessToken
+        val tokens = AuthTokens(response.accessToken!!, response.refreshToken!!)
+
+        saveLoginData(tokens)
+
+        return tokens
 
     }
 

@@ -54,7 +54,7 @@ val ktorfitModule =
                         }
                         refreshTokens {
                             val authRepository = get() as AuthRepository
-                            val token = authRepository.getAccessToken().first
+                            val token = authRepository.getAccessToken().accessToken
                             BearerTokens(
                                 token,
                                 oldTokens?.refreshToken ?: return@refreshTokens null,

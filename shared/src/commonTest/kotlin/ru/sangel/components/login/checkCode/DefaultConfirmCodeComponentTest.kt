@@ -68,12 +68,13 @@ class DefaultConfirmCodeComponentTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
         val code = "123456"
+        val phone = "79999999999"
 
         component.onCodeChanges(code)
         component.toMain()
         advanceUntilIdle()
 
-        verify(authRepository).otp(code)
+        verify(authRepository).checkCode(phone, code)
         verify(toMain).invoke()
     }
 }
