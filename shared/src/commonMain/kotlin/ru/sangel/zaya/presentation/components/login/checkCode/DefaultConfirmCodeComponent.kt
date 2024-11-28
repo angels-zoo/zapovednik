@@ -4,50 +4,81 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
-import kotlinx.coroutines.CoroutineScope
+import com.arkivanov.essenty.lifecycle.doOnCreate
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
-import ru.sangel.zaya.presentation.entities.States
-import ru.sangel.zaya.presentation.utils.coroutineExceptionHandler
+import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent.Model
+import kotlin.concurrent.fixedRateTimer
 import kotlin.coroutines.CoroutineContext
+import kotlin.time.Duration.Companion.seconds
 
 class DefaultConfirmCodeComponent(
     private val authRepository: AuthRepository,
-    private val componentContext: ComponentContext,
-    private val toMain: () -> Unit,
-    coroutineContext: CoroutineContext = Dispatchers.IO,
-) : ConfirmCodeComponent, BaseComponent(componentContext, coroutineContext),
-    ComponentContext by componentContext {
-    private val _model =
-        MutableValue(
-            ConfirmCodeComponent.Model(
-                "",
-                30,
-                States.Loaded,
-            ),
-        )
+    override val phoneNumber: String,
+    private val backToSignIn: () -> Unit,
+    private val onCorrectCodeEnter: () -> Unit,
+    componentContext: ComponentContext,
+    coroutineContext: CoroutineContext = Dispatchers.IO
+) : ConfirmCodeComponent, BaseComponent(componentContext, coroutineContext) {
 
-    override fun onException(error: String?) {
-        TODO("Not yet implemented")
+    private val _model = MutableValue(Model())
+    override val model: Value<Model> = _model
+
+    init {
+        lifecycle.doOnCreate {
+            startTimer()
+        }
     }
-
-    override val model: Value<ConfirmCodeComponent.Model> = _model
 
     override fun onCodeChanges(code: String) {
         _model.update {
-            ConfirmCodeComponent.Model(code, it.timer, it.state)
+            it.copy(code = code)
         }
     }
 
-    override fun toMain() {
-        coroutineScope.launchWithExceptionHandler {
-            authRepository.otp(_model.value.code)
-            withContext(Dispatchers.Main) {
-                toMain.invoke()
+    override fun backToSignIn() {
+        backToSignIn.invoke()
+    }
+
+    override fun enter() {
+        if (_model.value.isCodeValid && isCodeCorrect()) {
+            coroutineScope.launchWithExceptionHandler {
+                // TODO("Тут какая-то логика работы с беком и этой функцией otp. #476115")
+                authRepository.otp(_model.value.code)
+                withContext(Dispatchers.Main) {
+                    onCorrectCodeEnter()
+                }
             }
         }
     }
+
+    override fun resendCode() {
+        startTimer()
+    }
+
+    override fun onException(error: String?) {
+        // TODO
+    }
+
+    // Тут надо проверять, правильный ли код ввел юзер. Надо ходить в бэкенд. #476115
+    private fun isCodeCorrect() : Boolean {
+        // TODO(#476115)
+        return true
+    }
+
+    private fun startTimer() {
+        fixedRateTimer(period = 1.seconds.inWholeMilliseconds) {
+            _model.update {
+                val newSeconds = (it.secondsLeft - 1)
+                    .coerceIn(0..Model.TIME_BETWEEN_CODES_SECONDS)
+                if (newSeconds == 0) this.cancel()
+                it.copy(
+                    secondsLeft = newSeconds
+                )
+            }
+        }
+    }
+
 }

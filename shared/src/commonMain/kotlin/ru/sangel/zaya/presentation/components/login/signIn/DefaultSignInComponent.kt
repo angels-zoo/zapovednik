@@ -9,6 +9,7 @@ import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.States
+import ru.sangel.zaya.presentation.utils.Validator
 import kotlin.coroutines.CoroutineContext
 
 class DefaultSignInComponent(
@@ -16,7 +17,7 @@ class DefaultSignInComponent(
     coroutineContext: CoroutineContext = Dispatchers.IO,
     private val authRepository: AuthRepository,
     private val firebaseRepository: FirebaseRepository,
-    private val toCheckCode: () -> Unit,
+    private val toCheckCode: (phoneNumber: String) -> Unit,
     private val toSignUp: (email: String) -> Unit,
 ) : SignInComponent, BaseComponent(componentContext, coroutineContext) {
 
@@ -27,28 +28,15 @@ class DefaultSignInComponent(
         _model.update {
             it.copy(
                 phoneTextField = phone,
-                canNavigateToNextScreen = phone.isValidRussianPhoneNumber()
+                canNavigateToNextScreen = Validator.isValidRussianPhoneNumber(phone)
             )
         }
     }
 
-    override fun signIn() {
-        _model.update { it.copy(state = States.Loading) }
-        val messagingToken = firebaseRepository.getMessagingToken()
-        messagingToken.addOnSuccessListener { token ->
-            coroutineScope.launchWithExceptionHandler {
-                // TODO(#476115)
-            }
-        }
-        messagingToken.addOnFailureListener { exception ->
-            _model.update { it.copy(state = States.Error(exception.localizedMessage ?: "")) }
-        }
-    }
-
-    override fun toSignUp() = toSignUp(model.value.phoneTextField)
+    override fun toSignUp() = toSignUp(_model.value.phoneTextField)
 
     override fun toCheckCode() {
-        toCheckCode.invoke()
+        toCheckCode(_model.value.phoneTextField)
     }
 
     override fun onException(error: String?) {
@@ -58,10 +46,5 @@ class DefaultSignInComponent(
                 state = States.Error(error),
             )
         }
-    }
-
-    companion object {
-        private const val PHONE_PATTERN = """^(8|\+7)[\- ]?\(?\d{3}\)?[\- ]?\d{3}[\- ]?\d{2}[\- ]?\d{2}${'$'}"""
-        private fun String.isValidRussianPhoneNumber() = Regex(PHONE_PATTERN).matches(this)
     }
 }

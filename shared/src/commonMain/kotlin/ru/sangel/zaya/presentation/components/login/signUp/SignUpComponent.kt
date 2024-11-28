@@ -1,46 +1,21 @@
 package ru.sangel.zaya.presentation.components.login.signUp
 
-import android.graphics.Bitmap
 import com.arkivanov.decompose.value.Value
-import ru.sangel.zaya.presentation.entities.States
+import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
+import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
 
 interface SignUpComponent {
-    val model: Value<Model>
 
-    fun changeName(name: String)
+    val model: Value<ModelSignUp>
 
-    fun changePhone(phone: String)
+    fun changePersonalInfoText(personalInfo: PersonalInfo)
 
-    fun changeMail(mail: String)
+    fun changePhoto(isPhotoLoaded: Boolean)
 
-    fun changePassword(password: String)
+    fun onConsentBoxClick(consent: Consent)
 
-    fun singUp()
+    fun signUp()
 
     fun onBack()
-
-    data class Model(
-        val photo: Bitmap?,
-        val firstName: String,
-        val secondName: String,
-        val middleName: String,
-        val phoneNumber: String,
-        val email: String,
-        val password: String,
-        val state: States,
-    ) {
-        companion object {
-            fun init(): Model =
-                Model(
-                    null,
-                    "",
-                    "",
-                    "",
-                    "",
-                    "",
-                    "",
-                    States.Loaded,
-                )
-        }
-    }
 }

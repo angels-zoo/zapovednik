@@ -1,153 +1,165 @@
 package ru.sangel.zaya.ui.login
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FabPosition
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
-import ru.sangel.zaya.R
-import ru.sangel.zaya.ui.components.ErrorState
-import ru.sangel.zaya.ui.components.LoginButton
 import ru.sangel.common.ui.theme.SangelTheme
+import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
+import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
+import ru.sangel.zaya.ui.components.ConsentCheckBox
+import ru.sangel.zaya.ui.components.PhotoPlaceholder
+import ru.sangel.zaya.ui.components.SangelButtonWideGreen
+import ru.sangel.zaya.ui.components.SangelTextField
+import ru.sangel.zaya.ui.components.sign_up.consentText
+import ru.sangel.zaya.ui.components.sign_up.errorText
+import ru.sangel.zaya.ui.components.sign_up.isFieldError
+import ru.sangel.zaya.ui.components.sign_up.keyboardOptionForPersonalField
+import ru.sangel.zaya.ui.components.sign_up.placeholder
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SignUpScreen(component: SignUpComponent) {
+fun SignUpScreen(
+    component: SignUpComponent,
+    paddingValues: PaddingValues = PaddingValues(0.dp)
+) {
     val model by component.model.subscribeAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
-    ErrorState(model.state, snackbarHostState)
 
-    Scaffold(
-        topBar = {
-            CenterAlignedTopAppBar(
-                colors =
-                    TopAppBarDefaults.centerAlignedTopAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                    ),
-                title = { Text(text = stringResource(R.string.sign_up)) },
-                navigationIcon = {
+    val focusManager = LocalFocusManager.current
+
+    LazyColumn(
+        verticalArrangement = Arrangement.spacedBy(26.dp),
+        contentPadding = paddingValues,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(horizontal = 46.dp)
+            .imePadding()
+    ) {
+        item {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Start
+                ) {
                     IconButton(onClick = component::onBack) {
                         Image(
-                            Icons.AutoMirrored.Default.KeyboardArrowLeft,
-                            stringResource(id = R.string.back),
+                            painter = painterResource(id = R.drawable.back_icon),
+                            contentDescription = stringResource(id = R.string.back),
                         )
                     }
-                },
-                actions = {
-                    Image(
-                        painterResource(id = R.drawable.ic_logo),
-                        null,
-                        modifier =
-                            Modifier
-                                .padding(end = 16.dp)
-                                .size(24.dp),
-                    )
-                },
+                }
+                Text(
+                    text = stringResource(R.string.sign_up),
+                    style = SangelTheme.textStyles.header
+                )
+            }
+        }
+        item {
+            PhotoPlaceholder(
+                onSaveBitmap = { component.changePhoto(isPhotoLoaded = true) }
             )
-        },
-        floatingActionButton = {
-            LoginButton(onClick = component::singUp, modifier = Modifier.navigationBarsPadding()) {
-                Text(stringResource(R.string.next))
+        }
+        items(
+            items = listOf(
+                model.lastName,
+                model.firstName,
+                model.middleName,
+                model.phone,
+                model.email
+            )
+        ) { field ->
+            val keyboardActions = when (field.infoType) {
+                PersonalInfo.InfoType.EMAIL -> KeyboardActions(onDone = { component.signUp() })
+                else -> KeyboardActions(onNext = { focusManager.moveFocus(FocusDirection.Down) })
             }
-        },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        floatingActionButtonPosition = FabPosition.Center,
-    ) {
-        LazyColumn(
-            modifier =
-                Modifier
-                    .padding(top = it.calculateTopPadding())
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(32.dp),
-            verticalArrangement = Arrangement.spacedBy(26.dp),
-        ) {
-            item {
-                SignUpTextField(
-                    title = stringResource(R.string.name),
-                    value = model.firstName,
-                    onValueChange = component::changeName,
-                    placeholder = stringResource(R.string.your_name),
+            SangelTextField(
+                text = field.text,
+                onTextChange = { component.changePersonalInfoText(field.copy(text = it)) },
+                placeholderText = field.placeholder(),
+                isError = field.isFieldError(),
+                keyboardOptions = field.keyboardOptionForPersonalField(),
+                keyboardActions = keyboardActions,
+                errorText = field.errorText()
+            )
+        }
+        items(
+            items = model.consents
+        ) { consent ->
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(
+                    space = 12.dp,
+                    alignment = Alignment.Start
+                ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                ConsentCheckBox(
+                    isChecked = consent.isChecked,
+                    onClick = {
+                        component.onConsentBoxClick(consent)
+                    }
+                )
+                Text(
+                    text = consent.consentText(),
+                    style = SangelTheme.textStyles.forComments,
+                    color = SangelTheme.colors.majorBlack
                 )
             }
-            item {
-                SignUpTextField(
-                    title = stringResource(R.string.phone_number),
-                    value = model.phoneNumber,
-                    onValueChange = component::changePhone,
-                    placeholder = stringResource(R.string._7_952_812_751_82),
-                )
+        }
+        item {
+            SangelButtonWideGreen(
+                onClick = component::signUp,
+                modifier = Modifier.navigationBarsPadding(),
+                enabled = model.canRegister
+            ) {
+                Text(stringResource(R.string.register))
             }
-            item {
-                SignUpTextField(
-                    title = stringResource(R.string.e_mail),
-                    value = model.email,
-                    onValueChange = component::changeMail,
-                    placeholder = stringResource(R.string.your_mail),
+        }
+        item {
+            Spacer(
+                Modifier.windowInsetsBottomHeight(
+                    WindowInsets.systemBars
                 )
-            }
-            item {
-                SignUpTextField(
-                    title = stringResource(R.string.password),
-                    value = model.password,
-                    onValueChange = component::changePassword,
-                    placeholder = stringResource(R.string.password),
-                )
-            }
+            )
         }
     }
 }
 
-@Composable
-private fun SignUpTextField(
-    title: String,
-    value: String,
-    onValueChange: (String) -> Unit,
-    placeholder: String,
-) {
-    Text(
-        title,
-        fontWeight = FontWeight.Bold,
-        style = MaterialTheme.typography.titleMedium,
-    )
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        placeholder = { Text(placeholder) },
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(32.dp),
-    )
-}
-
+@Preview(device = "id:pixel_8")
 @Preview(device = "id:Nexus One", showSystemUi = true)
 @Preview(device = "id:Galaxy Nexus")
 @Preview(device = "id:Nexus 4")
@@ -158,32 +170,26 @@ private fun PreviewSignUpScreen() {
     SangelTheme {
         SignUpScreen(
             object : SignUpComponent {
-                override val model: Value<SignUpComponent.Model>
-                    get() = MutableValue(SignUpComponent.Model.init())
+                override val model: Value<ModelSignUp>
+                    get() = MutableValue(ModelSignUp.init())
 
-                override fun changeName(name: String) {
+                override fun changePersonalInfoText(personalInfo: PersonalInfo) {
                     TODO("Not yet implemented")
                 }
 
-                override fun changePhone(phone: String) {
+                override fun changePhoto(isPhotoLoaded: Boolean) {
                     TODO("Not yet implemented")
                 }
 
-                override fun changeMail(mail: String) {
-                    TODO("Not yet implemented")
-                }
-
-                override fun changePassword(password: String) {
-                    TODO("Not yet implemented")
-                }
-
-                override fun singUp() {
+                override fun signUp() {
                     TODO("Not yet implemented")
                 }
 
                 override fun onBack() {
                     TODO("Not yet implemented")
                 }
+
+                override fun onConsentBoxClick(consent: Consent) {}
             },
         )
     }

@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import ru.sangel.common.ui.theme.SangelTheme
 
 @Composable
-fun LoginButton(
+fun SangelButtonWideGreen(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onClick: () -> Unit,
@@ -55,13 +55,13 @@ private fun PreviewLoginButton() {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxSize().padding(16.dp)
             ) {
-                LoginButton(
+                SangelButtonWideGreen(
                     onClick = { /*TODO*/ },
                     content = {
                         Text("123")
                     }
                 )
-                LoginButton(
+                SangelButtonWideGreen(
                     onClick = { /*TODO*/ },
                     content = {
                         Text("123")

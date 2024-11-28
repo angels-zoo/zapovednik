@@ -8,22 +8,38 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 object FigmaColors {
-    val major_green = Color(0xFFAEB884)
     val s_green = Color(0xFF7C8C39)
     val s_red = Color(0xFFBB2E2E)
-    val major_black = Color(0xFF1A1A1A)
+
+    val grey_light = Color(0xFFF3F3F3)
+    val grey_symbols = Color(0xFF818181)
+
     val minor_grey = Color(0xFF939191)
+
+    val major_beige = Color(0xFFF6DAA0)
+    val major_black = Color(0xFF1A1A1A)
+    val major_green = Color(0xFFAEB884)
     val major_white = Color(0xFFFFFFFF)
+    val major_yellow = Color(0xFFFDAA33)
+    val major_brown = Color(0xFFDF723D)
 }
 
 @Immutable
 data class ExtendedColors(
-    val majorGreen: Color,
     val sGreen: Color,
     val sRed: Color,
-    val majorBlack: Color,
+
+    val greyLight: Color,
+    val greySymbols: Color,
+
     val minorGrey: Color,
-    val majorWhite: Color
+
+    val majorBeige: Color,
+    val majorBlack: Color,
+    val majorGreen: Color,
+    val majorWhite: Color,
+    val majorYellow: Color,
+    val majorBrown: Color
 )
 
 val LocalExtendedColors = staticCompositionLocalOf<ExtendedColors> {
@@ -34,12 +50,20 @@ val LocalExtendedColors = staticCompositionLocalOf<ExtendedColors> {
 fun sangelDefaultThemeExtendedColors(
     isDarkTheme: Boolean = isSystemInDarkTheme()
 ) : ExtendedColors = ExtendedColors(
-    majorGreen = FigmaColors.major_green,
     sGreen = FigmaColors.s_green,
     sRed = FigmaColors.s_red,
-    majorBlack = FigmaColors.major_black,
+
+    greyLight = FigmaColors.grey_light,
+    greySymbols = FigmaColors.grey_symbols,
+
     minorGrey = FigmaColors.minor_grey,
-    majorWhite = FigmaColors.major_white
+
+    majorBeige = FigmaColors.major_beige,
+    majorBlack = FigmaColors.major_black,
+    majorGreen = FigmaColors.major_green,
+    majorWhite = FigmaColors.major_white,
+    majorYellow = FigmaColors.major_yellow,
+    majorBrown = FigmaColors.major_brown
 )
 
 val sangelLightColorScheme = lightColorScheme(

@@ -1,30 +1,24 @@
 package ru.sangel.zaya.ui.login
 
-import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.fade
@@ -34,69 +28,68 @@ import ru.sangel.zaya.presentation.components.login.LoginComponent
 import ru.sangel.zaya.ui.components.LoginImage
 import ru.sangel.zaya.ui.components.OnboardingFirstCard
 
-@OptIn(ExperimentalAnimationApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun LoginContainer(loginComponent: LoginComponent) {
+
     val stack by loginComponent.stack.subscribeAsState()
-    var showBottomSheet by remember { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState(
-        skipPartiallyExpanded = true,
-    )
 
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
     ) { paddingValues ->
+
         Column(
-            modifier =
-            Modifier
+            modifier = Modifier
                 .fillMaxSize()
-                .padding(bottom = paddingValues.calculateBottomPadding()),
         ) {
             Box(
-                Modifier
+                modifier = Modifier
+                    .weight(1f, true)
                     .background(
-                        Color(0xFFF1C064),
+                        color = Color(0xFFF1C064),
                         shape = RoundedCornerShape(bottomEnd = 52.dp, bottomStart = 52.dp),
                     )
-                    .animateContentSize(spring(stiffness = Spring.StiffnessVeryLow))
-                    .fillMaxHeight(
-                        if (stack.active.instance is LoginComponent.Child.Onboarding) 0.7f else 0.5f
-                    ),
             ) {
                 if (stack.active.instance is LoginComponent.Child.Onboarding) {
-                    OnboardingFirstCard()
+                    OnboardingFirstCard(paddingValues)
                 } else {
                     LoginImage()
                 }
             }
 
+            val screenHeight = LocalConfiguration.current.screenHeightDp.dp +
+                    paddingValues.calculateTopPadding() + paddingValues.calculateBottomPadding()
+
             Children(
                 stack = loginComponent.stack,
+                animation = stackAnimation { _ ->
+                    fade(tween())
+                },
                 modifier = Modifier
-                    .background(MaterialTheme.colorScheme.background),
-                animation = stackAnimation { child ->
-                    fade(animationSpec = tween(delayMillis = 100))
-                }
+                    .animateContentSize(tween(400))
+                    .height(
+                        when (stack.active.instance) {
+                            is LoginComponent.Child.Onboarding -> 200.dp
+                            is LoginComponent.Child.SignUp -> screenHeight
+                            else -> 400.dp
+                        }
+                    )
+                    .background(MaterialTheme.colorScheme.background)
             ) { stack ->
-
                 when (val config = stack.instance) {
                     is LoginComponent.Child.Onboarding -> OnboardingScreen(component = config.onboardingComponent)
                     is LoginComponent.Child.SignIn -> SignInScreen(component = config.signInComponent)
                     is LoginComponent.Child.ConfirmCode -> ConfirmCodeScreen(component = config.confirmCodeComponent)
-                    is LoginComponent.Child.SignUp -> ModalBottomSheet(
-                        onDismissRequest = {
-                            loginComponent.onBack()
-                            showBottomSheet = false
-                        },
-                        sheetState = sheetState,
-                        dragHandle = {},
-                        windowInsets = WindowInsets(top = 0.dp)
-                    ) {
-                        SignUpScreen(component = config.signUpComponent)
-                    }
+                    is LoginComponent.Child.SignUp -> SignUpScreen(
+                        component = config.signUpComponent,
+                        paddingValues = paddingValues
+                    )
                 }
             }
+            Spacer(
+                modifier = Modifier
+                    .windowInsetsBottomHeight(WindowInsets.safeDrawing)
+            )
         }
     }
 }

@@ -5,15 +5,15 @@ import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
-import com.arkivanov.decompose.router.stack.push
+import com.arkivanov.decompose.router.stack.replaceAll
 import com.arkivanov.decompose.value.Value
 import kotlinx.serialization.Serializable
 import org.koin.java.KoinJavaComponent.inject
 import ru.sangel.zaya.ROOT_STACK
-import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
+import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.data.users.UsersRepository
 import ru.sangel.zaya.presentation.components.login.DefaultLoginComponent
@@ -24,9 +24,7 @@ import ru.sangel.zaya.presentation.components.main.MainComponent
 class DefaultRootComponent(
     componentContext: ComponentContext,
     private val startScreen: TopConfig,
-) : RootComponent,
-    ComponentContext by componentContext {
-    private val navigation = StackNavigation<TopConfig>()
+) : RootComponent, ComponentContext by componentContext {
 
     private val authRepository: AuthRepository by inject(AuthRepository::class.java)
     private val appPrefs: AppPrefs by inject(AppPrefs::class.java)
@@ -35,6 +33,7 @@ class DefaultRootComponent(
     private val deviceRepository: DeviceRepository by inject(DeviceRepository::class.java)
     private val firebaseRepository: FirebaseRepository by inject(FirebaseRepository::class.java)
 
+    private val navigation = StackNavigation<TopConfig>()
     override val stack: Value<ChildStack<*, RootComponent.Child>> =
         childStack(
             source = navigation,
@@ -60,20 +59,21 @@ class DefaultRootComponent(
 
     private fun loginComponent(componentContext: ComponentContext): LoginComponent =
         DefaultLoginComponent(
-            authRepository,
+            authRepository = authRepository,
             firebaseRepository = firebaseRepository,
             appPrefs = appPrefs,
-            componentContext,
-        ) {
-            navigation.push(TopConfig.Main)
-        }
+            toMain = {
+                navigation.replaceAll(TopConfig.Main)
+            },
+            componentContext = componentContext
+        )
 
     private fun mainComponent(componentContext: ComponentContext): MainComponent =
         DefaultMainComponent(
-            componentContext,
-            usersRepository,
-            mapRepository,
-            deviceRepository,
+            componentContext = componentContext,
+            usersRepository = usersRepository,
+            mapRepository = mapRepository,
+            deviceRepository = deviceRepository,
         )
 
     @Serializable
