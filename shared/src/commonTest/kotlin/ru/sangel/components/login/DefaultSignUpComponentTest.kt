@@ -1,10 +1,11 @@
 package ru.sangel.components.login
 
 import com.arkivanov.decompose.DefaultComponentContext
-import com.arkivanov.essenty.lifecycle.Lifecycle
+import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -15,9 +16,12 @@ import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent
-import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent.Companion.isValidEmail
-import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
+import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
 import ru.sangel.zaya.presentation.entities.States
+import ru.sangel.zaya.presentation.utils.Validator
+import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -28,24 +32,17 @@ class DefaultSignUpComponentTest {
 
     private val authRepository: AuthRepository = mock()
     private val onBack: () -> Unit = mock()
-    private val toCheckCode: () -> Unit = mock()
+    private val toCheckCode: (String) -> Unit = mock()
 
-    private val signUpComponent = DefaultSignUpComponent(
-        "",
-        authRepository,
-        DefaultComponentContext(object : Lifecycle {
-            override val state: Lifecycle.State
-                get() = Lifecycle.State.INITIALIZED
-
-            override fun subscribe(callbacks: Lifecycle.Callbacks) {
-            }
-
-            override fun unsubscribe(callbacks: Lifecycle.Callbacks) {
-            }
-        }),
-        onBack,
-        testDispatcher,
-        toCheckCode,
+    private fun buildTestComponent(
+        coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler())
+    ) = DefaultSignUpComponent(
+        componentContext = DefaultComponentContext(LifecycleRegistry()),
+        coroutineContext = coroutineContext,
+        authRepository = authRepository,
+        toCheckCode = toCheckCode,
+        phoneNumber = "",
+        onBack = onBack
     )
 
     @Before
@@ -62,59 +59,85 @@ class DefaultSignUpComponentTest {
     @Test
     fun `WHEN changeName THEN check model`() {
         val name = "changeName test"
-        signUpComponent.changeName(name)
-
-        assertEquals(name, signUpComponent.model.value.firstName)
+        val infoType = PersonalInfo.InfoType.FIRST_NAME
+        val component = buildTestComponent()
+        component.changePersonalInfoText(
+            PersonalInfo(
+                infoType = infoType,
+                text = name
+            )
+        )
+        assertEquals(name, component.model.value.firstName.text)
     }
 
     @Test
     fun `WHEN changePhone THEN check model`() {
-        val name = "changePhone test"
-        signUpComponent.changePhone(name)
-
-        assertEquals(name, signUpComponent.model.value.phoneNumber)
+        val phone = "changeName test"
+        val infoType = PersonalInfo.InfoType.PHONE
+        val component = buildTestComponent()
+        component.changePersonalInfoText(
+            PersonalInfo(
+                infoType = infoType,
+                text = phone
+            )
+        )
+        assertEquals(phone, component.model.value.phone.text)
     }
 
     @Test
     fun `WHEN changeMail THEN check model`() {
         val name = "changeMail test"
-        signUpComponent.changeMail(name)
+        val infoType = PersonalInfo.InfoType.EMAIL
+        val component = buildTestComponent()
+        component.changePersonalInfoText(
+            PersonalInfo(
+                infoType = infoType,
+                text = name
+            )
+        )
 
-        assertEquals(name, signUpComponent.model.value.email)
-    }
-
-    @Test
-    fun `WHEN changePassword THEN check model`() {
-        val name = "changePassword test"
-        signUpComponent.changePassword(name)
-
-        assertEquals(name, signUpComponent.model.value.password)
+        assertEquals(name, component.model.value.email.text)
     }
 
     @Test
     fun `GIVEN wrong email WHEN singUp THEN check model`() = runTest {
         val email = "test wrong email"
-        signUpComponent.changeMail(email)
-        signUpComponent.singUp()
+        val infoType = PersonalInfo.InfoType.EMAIL
+        val component = buildTestComponent(StandardTestDispatcher(testScheduler))
+        component.changePersonalInfoText(
+            PersonalInfo(
+                infoType = infoType,
+                text = email
+            )
+        )
+        component.signUp()
 
         advanceUntilIdle()
-        assert(signUpComponent.model.value.state is States.Error)
+        assert(component.model.value.state is States.Error)
     }
 
     @Test
     fun `GIVEN correct email WHEN singUp THEN check model`() = runTest {
         val email = "mezhendosina@ya.ru"
-        signUpComponent.changeMail(email)
-        signUpComponent.singUp()
+        val infoType = PersonalInfo.InfoType.EMAIL
+        val component = buildTestComponent(StandardTestDispatcher(testScheduler))
+        component.changePersonalInfoText(
+            PersonalInfo(
+                infoType = infoType,
+                text = email
+            )
+        )
+        component.signUp()
         advanceUntilIdle()
 
-        verify(authRepository).registration("accessToken","", "", "", "", email, null)
-        verify(toCheckCode).invoke()
+        verify(authRepository).registration("", "", "", "", "", email, null)
+        verify(toCheckCode).invoke("")
     }
 
     @Test
     fun `WHEN onBack THEN invoke onBack`() {
-        signUpComponent.onBack()
+        val component = buildTestComponent()
+        component.onBack()
 
         verify(onBack).invoke()
     }
@@ -126,9 +149,30 @@ class DefaultSignUpComponentTest {
         val incorrectEmail1 = "`~&@yandex.123"
         val incorrectEmail2 = "мыло"
 
-        assert(correctEmail1.isValidEmail())
-        assert(correctEmail2.isValidEmail())
-        assert(!incorrectEmail1.isValidEmail())
-        assert(!incorrectEmail2.isValidEmail())
+        assert(Validator.isValidEmail(correctEmail1))
+        assert(Validator.isValidEmail(correctEmail2))
+        assert(!Validator.isValidEmail(incorrectEmail1))
+        assert(!Validator.isValidEmail(incorrectEmail2))
+    }
+
+    @Test
+    fun `WHEN all fields are correct THEN canRegister`() {
+        val correctLastName = PersonalInfo(infoType = PersonalInfo.InfoType.LAST_NAME, "Ivanov")
+        val correctFirstName = PersonalInfo(infoType = PersonalInfo.InfoType.FIRST_NAME, "Ivanov")
+        val correctMiddleName = PersonalInfo(infoType = PersonalInfo.InfoType.MIDDLE_NAME, "Ivanov")
+        val correctPhone = PersonalInfo(infoType = PersonalInfo.InfoType.PHONE, "+79932191534")
+        val correctEmail = PersonalInfo(infoType = PersonalInfo.InfoType.EMAIL, "email@gmail.com")
+
+        val model = ModelSignUp(
+            isPhotoLoaded = true,
+            lastName = correctLastName,
+            firstName = correctFirstName,
+            middleName = correctMiddleName,
+            phone = correctPhone,
+            email = correctEmail,
+            consents = Consent.ConsentType.entries.map { Consent(consentType = it, isChecked = true) }
+        )
+
+        assertEquals(true, model.canRegister)
     }
 }
