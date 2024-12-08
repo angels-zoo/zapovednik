@@ -4,71 +4,73 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
-import com.arkivanov.essenty.lifecycle.Lifecycle
-import com.arkivanov.essenty.lifecycle.doOnDestroy
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.checkerframework.checker.regex.qual.Regex
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
+import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
+import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
 import ru.sangel.zaya.presentation.entities.States
-import ru.sangel.zaya.presentation.utils.coroutineExceptionHandler
+import ru.sangel.zaya.presentation.utils.Validator
 import kotlin.coroutines.CoroutineContext
 
+/**
+ * @param toCheckCode navigate with phone number, on which the sms will be sent
+ */
 class DefaultSignUpComponent(
-    private val email: String,
     private val authRepository: AuthRepository,
-    componentContext: ComponentContext,
+    private val phoneNumber: String,
     private val onBack: () -> Unit,
+    private val toCheckCode: (phoneNumber: String) -> Unit,
+    componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-    private val toCheckCode: () -> Unit,
 ) : SignUpComponent, BaseComponent(componentContext, coroutineContext) {
-    private val _model =
-        MutableValue(
-            SignUpComponent.Model.init(),
-        )
 
-    override fun onException(error: String?) {
-        TODO("Not yet implemented")
+    private val _model = MutableValue(ModelSignUp.init())
+    override val model: Value<ModelSignUp> = _model
+
+    override fun changePersonalInfoText(personalInfo: PersonalInfo) {
+        _model.update { model ->
+            when (personalInfo.infoType) {
+                PersonalInfo.InfoType.LAST_NAME -> model.copy(
+                    lastName = model.lastName.copy(text = personalInfo.text)
+                )
+
+                PersonalInfo.InfoType.FIRST_NAME -> model.copy(
+                    firstName = model.firstName.copy(text = personalInfo.text)
+                )
+
+                PersonalInfo.InfoType.MIDDLE_NAME -> model.copy(
+                    middleName = model.middleName.copy(text = personalInfo.text)
+                )
+
+                PersonalInfo.InfoType.EMAIL -> model.copy(
+                    email = model.email.copy(text = personalInfo.text)
+                )
+
+                PersonalInfo.InfoType.PHONE -> model.copy(
+                    phone = model.phone.copy(text = personalInfo.text)
+                )
+            }
+        }
     }
 
-    override val model: Value<SignUpComponent.Model> = _model
-
-    override fun changeName(name: String) = _model.update { it.copy(firstName = name) }
-
-    override fun changePhone(phone: String) = _model.update { it.copy(phoneNumber = phone) }
-
-    override fun changeMail(mail: String) = _model.update { it.copy(email = mail) }
-
-    override fun changePassword(password: String) = _model.update { it.copy(password = password) }
-
-    override fun singUp() {
+    override fun signUp() {
         coroutineScope.launchWithExceptionHandler {
-            with(model.value) {
-                _model.update {
-                    it.copy(state = States.Loading)
-                }
-                if (email.isValidEmail()) {
-                    authRepository.registration(
-                        "accessToken",
-                        firstName,
-                        secondName,
-                        middleName,
-                        phoneNumber,
-                        email,
-                        null
-                    )
-                    withContext(Dispatchers.Main) {
-                        toCheckCode.invoke()
-                    }
-                } else {
-                    _model.update {
-                        it.copy(state = States.Error("Email не соответсвует формату"))
-                    }
-                }
+            _model.update { it.copy(state = States.Loading) }
+
+            if (Validator.isValidEmail(_model.value.email.text)) {
+                authRepository.signUp(
+                    email = model.value.email.text,
+                    password = "",
+                    firstName = model.value.firstName.text,
+                    secondName = model.value.firstName.text,
+                    middleName = model.value.middleName.text,
+                    phone = model.value.phone.text
+                )
+                toCheckCode(_model.value.phone.text)
+            } else {
+                _model.update { it.copy(state = States.Error("Email не соответсвует формату")) }
             }
         }
     }
@@ -77,8 +79,22 @@ class DefaultSignUpComponent(
         onBack.invoke()
     }
 
-    companion object {
-        fun String.isValidEmail(): Boolean =
-            Regex("^[\\w.А-я]+@([А-я\\w-]+\\.)+[А-я\\w-]{2,4}$").matches(this)
+    override fun onConsentBoxClick(consent: Consent) {
+        _model.update { model ->
+            val newConsents = model.consents.toMutableList().also { list ->
+                list.replaceAll {
+                    if (it == consent) consent.copy(isChecked = !consent.isChecked) else it
+                }
+            }
+            model.copy(
+                consents = newConsents
+            )
+        }
     }
+
+    override fun changePhoto(isPhotoLoaded: Boolean) {
+        _model.update { it.copy(isPhotoLoaded = isPhotoLoaded) }
+    }
+
+    override fun onException(error: String?) {}
 }
