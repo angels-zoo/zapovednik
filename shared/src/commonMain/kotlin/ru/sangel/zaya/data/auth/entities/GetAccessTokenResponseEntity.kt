@@ -11,4 +11,6 @@ data class GetAccessTokenResponseEntity (
     val refreshToken: String?,
     @SerialName("error")
     val error: String? = null,
+    @SerialName("detail")
+    val detail: String? = null
 )

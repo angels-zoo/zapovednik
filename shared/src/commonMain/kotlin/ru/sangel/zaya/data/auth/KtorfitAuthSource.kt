@@ -3,11 +3,13 @@ package ru.sangel.zaya.data.auth
 import de.jensklingenberg.ktorfit.Ktorfit
 import ru.sangel.zaya.data.BaseKtorfitSource
 import ru.sangel.zaya.data.auth.entities.AuthPhoneRequestEntity
+import ru.sangel.zaya.data.auth.entities.AuthPhoneResponseEntity
 import ru.sangel.zaya.data.auth.entities.CheckCodeRequestEntity
 import ru.sangel.zaya.data.auth.entities.CheckCodeResponseEntity
 import ru.sangel.zaya.data.auth.entities.GetAccessTokenRequestEntity
 import ru.sangel.zaya.data.auth.entities.GetAccessTokenResponseEntity
 import ru.sangel.zaya.data.auth.entities.RegistrationRequestEntity
+import ru.sangel.zaya.data.auth.entities.RegistrationResponseEntity
 import ru.sangel.zaya.data.auth.entities.UploadPhotoRequestEntity
 import ru.sangel.zaya.data.auth.entities.UploadPhotoResponseEntity
 import java.util.UUID
@@ -18,7 +20,7 @@ class KtorfitAuthSource(
     AuthSource {
     private val authApi = ktorfit.createAuthApi()
 
-    override suspend fun authPhone(phone: String): Unit =
+    override suspend fun authPhone(phone: String): AuthPhoneResponseEntity =
         wrapKtorfitExceptions {
             authApi.authPhone(AuthPhoneRequestEntity(phone))
         }
@@ -43,7 +45,7 @@ class KtorfitAuthSource(
         phone: String,
         email: String?,
         photoId: UUID?,
-    ): Boolean =
+    ): RegistrationResponseEntity =
         wrapKtorfitExceptions {
             authApi.registration(
                 RegistrationRequestEntity(
@@ -58,7 +60,7 @@ class KtorfitAuthSource(
             )
         }
 
-    override suspend fun updateCode(phone: String): Unit =
+    override suspend fun updateCode(phone: String): AuthPhoneResponseEntity =
         wrapKtorfitExceptions {
             authApi.updateCode(AuthPhoneRequestEntity(phone))
         }

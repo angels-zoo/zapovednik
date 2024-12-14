@@ -1,11 +1,10 @@
 package ru.sangel.zaya.data.auth
 
-import android.media.Image
 import kotlinx.coroutines.flow.first
 import ru.sangel.zaya.AuthException
 import ru.sangel.zaya.TokenExpiredException
 import ru.sangel.zaya.TokenNotFoundException
-import ru.sangel.zaya.UserNotFoundException
+import ru.sangel.zaya.data.auth.entities.AuthTokens
 import ru.sangel.zaya.data.settings.AppPrefs
 import java.util.UUID
 
@@ -17,23 +16,23 @@ class AuthRepositoryImpl(
     private suspend fun saveLoginData(
         tokens: AuthTokens,
     ) {
-        appPrefs.setValue(AppPrefs.ACCESS_TOKEN, tokens.accessToken)
-        appPrefs.setValue(AppPrefs.REFRESH_TOKEN, tokens.refreshToken)
+        tokens.accessToken?.let {
+            appPrefs.setValue(AppPrefs.ACCESS_TOKEN, it)
+        }
+        tokens.refreshToken?.let {
+            appPrefs.setValue(AppPrefs.REFRESH_TOKEN, it)
+        }
     }
 
     override suspend fun authPhone(phone: String) {
         authSource.authPhone(phone)
     }
 
-    override suspend fun checkCode(phone: String, code: String): AuthTokens {
+    override suspend fun checkCode(phone: String, code: String): Boolean {
         val response = authSource.checkCode(phone, code)
-        if (response.error != null) throw AuthException()
+        if (response.error == "400") throw AuthException(response.detail)
 
-        val tokens = AuthTokens(response.accessToken!!, response.refreshToken!!)
-
-        saveLoginData(tokens)
-
-        return tokens
+        return response.error == "200"
     }
 
     override suspend fun uploadPhoto(image: String): UUID {
@@ -49,8 +48,8 @@ class AuthRepositoryImpl(
         phone: String,
         email: String?,
         photoId: UUID?
-    ): Boolean {
-        return authSource.registration(
+    ): AuthTokens {
+        val response = authSource.registration(
             accessToken,
             name,
             surname,
@@ -59,6 +58,16 @@ class AuthRepositoryImpl(
             email,
             photoId,
         )
+        if (response.error == "400") throw AuthException(response.detail)
+
+        val accessToken = response.accessToken ?: throw AuthException()
+        val refreshToken = response.refreshToken ?: throw AuthException()
+
+        val tokens = AuthTokens(accessToken, refreshToken)
+
+        saveLoginData(tokens)
+
+        return tokens
     }
 
     override suspend fun updateCode(phone: String) {
@@ -69,20 +78,15 @@ class AuthRepositoryImpl(
         val refreshToken = appPrefs.getValue(AppPrefs.REFRESH_TOKEN, null).first()
             ?: throw TokenNotFoundException()
         val response = authSource.getAccessToken(refreshToken)
-        if (response.error != null) {
-            if (response.error == "Invalid refresh-token") {
-                throw TokenExpiredException()
-            } else {
-                throw AuthException()
-            }
-        }
-        val tokens = AuthTokens(response.accessToken!!, response.refreshToken!!)
+        if (response.error == "400" || response.error == "401") throw TokenExpiredException(response.detail)
+
+        val accessToken = response.accessToken ?: throw TokenExpiredException()
+        val newRefreshToken = response.refreshToken ?: throw TokenExpiredException()
+
+        val tokens = AuthTokens(accessToken, newRefreshToken)
 
         saveLoginData(tokens)
 
         return tokens
-
     }
-
-
 }

@@ -14,7 +14,9 @@ import org.junit.After
 import org.junit.Before
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
+import org.mockito.Mockito.`when`
 import ru.sangel.zaya.data.auth.AuthRepository
+import ru.sangel.zaya.data.auth.entities.AuthTokens
 import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
@@ -127,6 +129,22 @@ class DefaultSignUpComponentTest {
                 text = email
             )
         )
+
+        val mockAuthTokens = AuthTokens(
+            accessToken = "access_token",
+            refreshToken = "refresh_token"
+        )
+        `when`(authRepository.registration(
+            "",
+            email = email,
+            name = "",
+            surname = "",
+            patronymic = "",
+            phone = "",
+            photoId = null
+        )).thenReturn(mockAuthTokens)
+
+
         component.signUp()
         advanceUntilIdle()
 

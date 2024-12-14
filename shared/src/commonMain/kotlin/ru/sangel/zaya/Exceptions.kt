@@ -8,6 +8,6 @@ class EmergencyNumberNotFoundException : NullPointerException("Emergency Number 
 
 class LocationNotFoundException : NullPointerException("Location Not Found")
 
-class TokenExpiredException : Exception("Invalid refresh-token")
+class TokenExpiredException(e: String? = "") : Exception(e)
 
-class AuthException : Exception("Wrong code")
+class AuthException(e: String? = "") : Exception(e)

@@ -47,16 +47,12 @@ class DefaultConfirmCodeComponent(
     override fun enter() {
         if (_model.value.isCodeValid){
             coroutineScope.launchWithExceptionHandler {
-                try{
-                    if (isCodeCorrect()){
-                        withContext(Dispatchers.Main){
-                            onCorrectCodeEnter()
-                        }
-                    }else{
-                        onException("Wrong code")
+                if (isCodeCorrect()){
+                    withContext(Dispatchers.Main){
+                        onCorrectCodeEnter()
                     }
-                }catch (e:Exception){
-                    onException("code verification error")
+                }else{
+                    onException("Wrong code")
                 }
             }
         }
@@ -73,12 +69,10 @@ class DefaultConfirmCodeComponent(
     private suspend fun isCodeCorrect() : Boolean {
         val code = _model.value.code
         return try {
-            val tokens = authRepository.checkCode(phoneNumber, code)
-            true
-        } catch (e: AuthException) {
+            authRepository.checkCode(phoneNumber, code)
+        } catch (e: Exception) {
             false
         }
-        return true
     }
 
     private fun startTimer() {

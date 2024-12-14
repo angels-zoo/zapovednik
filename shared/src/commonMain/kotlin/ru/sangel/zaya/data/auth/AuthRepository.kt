@@ -1,12 +1,13 @@
 package ru.sangel.zaya.data.auth
 
+import ru.sangel.zaya.data.auth.entities.AuthTokens
 import java.util.UUID
 
 interface AuthRepository {
 
     suspend fun authPhone(phone: String)
 
-    suspend fun checkCode(phone: String, code: String): AuthTokens
+    suspend fun checkCode(phone: String, code: String): Boolean
 
     suspend fun uploadPhoto(image: String): UUID
 
@@ -18,13 +19,9 @@ interface AuthRepository {
         phone: String,
         email: String?,
         photoId: UUID?,
-    ): Boolean
+    ): AuthTokens
 
     suspend fun updateCode(phone: String)
 
     suspend fun getAccessToken(): AuthTokens
-
-
-
-
 }
