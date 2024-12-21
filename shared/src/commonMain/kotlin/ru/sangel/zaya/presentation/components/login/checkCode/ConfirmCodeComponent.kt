@@ -1,6 +1,5 @@
 package ru.sangel.zaya.presentation.components.login.checkCode
 
-import androidx.core.text.isDigitsOnly
 import com.arkivanov.decompose.value.Value
 import ru.sangel.zaya.presentation.entities.States
 

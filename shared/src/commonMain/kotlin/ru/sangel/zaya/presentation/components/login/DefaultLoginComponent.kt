@@ -87,9 +87,6 @@ class DefaultLoginComponent(
             componentContext = componentContext,
             toCheckCode = {
                 navigation.push(LoginConfig.ConfirmCode(phoneNumber = it))
-            },
-            toSignUp = {
-                navigation.push(LoginConfig.SignUp(it))
             }
         )
 
@@ -99,7 +96,10 @@ class DefaultLoginComponent(
             componentContext = componentContext,
             phoneNumber = phoneNumber,
             backToSignIn = ::onBack,
-            onCorrectCodeEnter = toMain
+            onCodeCorrectAndUserSignedUp = toMain,
+            onCodeCorrectAndUserNotSignedUp = { phone ->
+                navigation.replaceCurrent(LoginConfig.SignUp(phoneNumber = phone))
+            }
         )
 
     override fun onException(error: String?) {

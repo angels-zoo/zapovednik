@@ -18,7 +18,8 @@ class DefaultConfirmCodeComponent(
     private val authRepository: AuthRepository,
     override val phoneNumber: String,
     private val backToSignIn: () -> Unit,
-    private val onCorrectCodeEnter: () -> Unit,
+    private val onCodeCorrectAndUserSignedUp: () -> Unit,
+    private val onCodeCorrectAndUserNotSignedUp: (phone: String) -> Unit,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : ConfirmCodeComponent, BaseComponent(componentContext, coroutineContext) {
@@ -47,8 +48,12 @@ class DefaultConfirmCodeComponent(
             coroutineScope.launchWithExceptionHandler {
                 // TODO("Тут какая-то логика работы с беком и этой функцией otp. #476115")
                 authRepository.otp(_model.value.code)
+                // TODO("Ннадо получить ответ от бэка, зарегистрирован юзер или нет
+                //  Если зареган, то кидать его на Main, если нет - то на регу")
+                val isSignedUp = false
                 withContext(Dispatchers.Main) {
-                    onCorrectCodeEnter()
+                    if (isSignedUp) onCodeCorrectAndUserSignedUp()
+                    else onCodeCorrectAndUserNotSignedUp(phoneNumber)
                 }
             }
         }
@@ -63,7 +68,7 @@ class DefaultConfirmCodeComponent(
     }
 
     // Тут надо проверять, правильный ли код ввел юзер. Надо ходить в бэкенд. #476115
-    private fun isCodeCorrect() : Boolean {
+    private fun isCodeCorrect(): Boolean {
         // TODO(#476115)
         return true
     }
