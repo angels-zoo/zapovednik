@@ -85,7 +85,7 @@ fun SignInScreen(component: SignInComponent) {
             )
         ) {
             SangelButtonWideGreen(
-                onClick = component::toCheckCode,
+                onClick = { component.toCheckCode() },
                 enabled = model.canNavigateToNextScreen,
                 content = {
                     Text(
@@ -94,10 +94,6 @@ fun SignInScreen(component: SignInComponent) {
                         color = SangelTheme.colors.majorWhite
                     )
                 }
-            )
-            SignUpButton(
-                onClick = component::toSignUp,
-                text = stringResource(id = R.string.sign_up)
             )
         }
     }
@@ -119,10 +115,6 @@ private fun SignInPreview() {
                         get() = MutableValue(SignInComponent.Model())
 
                     override fun onPhoneFieldChange(phone: String) {
-                        TODO("Not yet implemented")
-                    }
-
-                    override fun toSignUp() {
                         TODO("Not yet implemented")
                     }
 
