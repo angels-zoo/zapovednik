@@ -19,8 +19,7 @@ class DefaultSignInComponentTest {
         coroutineContext = coroutineContext,
         authRepository = mock(),
         firebaseRepository = mock(),
-        toCheckCode = {},
-        toSignUp = {}
+        toCheckCode = {}
     )
 
     @Test

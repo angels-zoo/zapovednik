@@ -18,7 +18,6 @@ class DefaultSignInComponent(
     private val authRepository: AuthRepository,
     private val firebaseRepository: FirebaseRepository,
     private val toCheckCode: (phoneNumber: String) -> Unit,
-    private val toSignUp: (email: String) -> Unit,
 ) : SignInComponent, BaseComponent(componentContext, coroutineContext) {
 
     private val _model = MutableValue(SignInComponent.Model())
@@ -32,8 +31,6 @@ class DefaultSignInComponent(
             )
         }
     }
-
-    override fun toSignUp() = toSignUp(_model.value.phoneTextField)
 
     override fun toCheckCode() {
         coroutineScope.launchWithExceptionHandler {

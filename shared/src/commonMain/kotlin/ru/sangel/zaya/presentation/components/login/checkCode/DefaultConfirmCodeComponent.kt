@@ -20,7 +20,8 @@ class DefaultConfirmCodeComponent(
     private val authRepository: AuthRepository,
     override val phoneNumber: String,
     private val backToSignIn: () -> Unit,
-    private val onCorrectCodeEnter: () -> Unit,
+    private val onCodeCorrectAndUserSignedUp: () -> Unit,
+    private val onCodeCorrectAndUserNotSignedUp: (phone: String) -> Unit,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : ConfirmCodeComponent, BaseComponent(componentContext, coroutineContext) {
@@ -49,8 +50,8 @@ class DefaultConfirmCodeComponent(
             coroutineScope.launchWithExceptionHandler {
                     withContext(Dispatchers.Main){
                         val isSignedUp = isAuthorized()
-                        //if (isSignedUp) -> main
-                        //else registration
+                        if (isSignedUp) onCodeCorrectAndUserSignedUp()
+                        else onCodeCorrectAndUserNotSignedUp(phoneNumber)
                     }
                 }
 

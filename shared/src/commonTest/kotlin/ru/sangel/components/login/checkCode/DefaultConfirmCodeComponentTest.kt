@@ -31,7 +31,8 @@ class DefaultConfirmCodeComponentTest {
         phoneNumber = "",
         coroutineContext = coroutineContext,
         backToSignIn = {},
-        onCorrectCodeEnter = {}
+        onCodeCorrectAndUserNotSignedUp = {},
+        onCodeCorrectAndUserSignedUp = {}
     )
 
     @Before
