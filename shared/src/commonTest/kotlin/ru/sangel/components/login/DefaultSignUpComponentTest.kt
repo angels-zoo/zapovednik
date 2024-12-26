@@ -135,20 +135,18 @@ class DefaultSignUpComponentTest {
             refreshToken = "refresh_token"
         )
         `when`(authRepository.registration(
-            "",
             email = email,
             name = "",
             surname = "",
             patronymic = "",
-            phone = "",
-            photoId = null
+            phone = ""
         )).thenReturn(mockAuthTokens)
 
 
         component.signUp()
         advanceUntilIdle()
 
-        verify(authRepository).registration("", "", "", "", "", email, null)
+        verify(authRepository).registration("", "", "", "", email)
         verify(toCheckCode).invoke("")
     }
 
