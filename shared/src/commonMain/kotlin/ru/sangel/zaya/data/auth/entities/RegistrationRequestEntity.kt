@@ -6,8 +6,6 @@ import java.util.UUID
 
 @Serializable
 data class RegistrationRequestEntity(
-    @SerialName("accessToken")
-    val accessToken: String,
     @SerialName("name")
     val name: String,
     @SerialName("surname")
@@ -17,7 +15,5 @@ data class RegistrationRequestEntity(
     @SerialName("phone")
     val phone: String,
     @SerialName("email")
-    val email: String? = null,
-    @SerialName("photo_id")
-    val photoId: String? = null,
+    val email: String? = null
 )

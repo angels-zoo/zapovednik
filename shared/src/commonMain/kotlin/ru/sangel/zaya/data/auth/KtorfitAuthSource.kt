@@ -1,9 +1,8 @@
 package ru.sangel.zaya.data.auth
 
 import de.jensklingenberg.ktorfit.Ktorfit
-import ru.sangel.zaya.data.BaseKtorfitSource
+import ru.sangel.zaya.data.BaseAuthKtorfitSource
 import ru.sangel.zaya.data.auth.entities.AuthPhoneRequestEntity
-import ru.sangel.zaya.data.auth.entities.AuthPhoneResponseEntity
 import ru.sangel.zaya.data.auth.entities.CheckCodeRequestEntity
 import ru.sangel.zaya.data.auth.entities.CheckCodeResponseEntity
 import ru.sangel.zaya.data.auth.entities.GetAccessTokenRequestEntity
@@ -12,62 +11,58 @@ import ru.sangel.zaya.data.auth.entities.RegistrationRequestEntity
 import ru.sangel.zaya.data.auth.entities.RegistrationResponseEntity
 import ru.sangel.zaya.data.auth.entities.UploadPhotoRequestEntity
 import ru.sangel.zaya.data.auth.entities.UploadPhotoResponseEntity
-import java.util.UUID
+import ru.sangel.zaya.data.settings.AppPrefs
 
 class KtorfitAuthSource(
     private val ktorfit: Ktorfit,
-) : BaseKtorfitSource(),
+) : BaseAuthKtorfitSource(),
     AuthSource {
     private val authApi = ktorfit.createAuthApi()
 
-    override suspend fun authPhone(phone: String): AuthPhoneResponseEntity =
+    override suspend fun authPhone(phone: String) =
         wrapKtorfitExceptions {
             authApi.authPhone(AuthPhoneRequestEntity(phone))
-        }
+        } as Unit
 
     override suspend fun checkCode(
         phone: String,
         code: String,
-    ): CheckCodeResponseEntity = wrapKtorfitExceptions {
-        authApi.checkCode(CheckCodeRequestEntity(phone, code))
-    }
+    ) : CheckCodeResponseEntity  =
+        wrapKtorfitExceptions {
+            authApi.checkCode(CheckCodeRequestEntity(phone, code))
+        } as CheckCodeResponseEntity
 
     override suspend fun uploadPhoto(image: String): UploadPhotoResponseEntity =
         wrapKtorfitExceptions {
             authApi.uploadPhoto(UploadPhotoRequestEntity(image))
-        }
+        } as UploadPhotoResponseEntity
 
     override suspend fun registration(
-        accessToken: String,
         name: String,
         surname: String,
         patronymic: String?,
         phone: String,
         email: String?,
-        photoId: UUID?,
-    ): RegistrationResponseEntity =
-        wrapKtorfitExceptions {
-            authApi.registration(
-                RegistrationRequestEntity(
-                    accessToken,
-                    name,
-                    surname,
-                    patronymic,
-                    phone,
-                    email,
-                    photoId?.toString(),
-                ),
+    ): RegistrationResponseEntity = wrapKtorfitExceptions {
+        authApi.registration(
+            RegistrationRequestEntity(
+                name,
+                surname,
+                patronymic,
+                phone,
+                email,
             )
-        }
+        )
+    } as RegistrationResponseEntity
 
-    override suspend fun updateCode(phone: String): AuthPhoneResponseEntity =
+    override suspend fun updateCode(phone: String) =
         wrapKtorfitExceptions {
             authApi.updateCode(AuthPhoneRequestEntity(phone))
-        }
+        } as Unit
 
     override suspend fun getAccessToken(refreshToken: String): GetAccessTokenResponseEntity =
         wrapKtorfitExceptions {
             authApi.getAccessToken(GetAccessTokenRequestEntity(refreshToken))
-        }
+        } as GetAccessTokenResponseEntity
 
 }

@@ -30,9 +30,8 @@ class AuthRepositoryImpl(
 
     override suspend fun checkCode(phone: String, code: String): Boolean {
         val response = authSource.checkCode(phone, code)
-        if (response.error == "400") throw AuthException(response.detail)
 
-        return response.error == "200"
+        return response.is_authorized
     }
 
     override suspend fun uploadPhoto(image: String): UUID {
@@ -41,24 +40,19 @@ class AuthRepositoryImpl(
     }
 
     override suspend fun registration(
-        accessToken: String,
         name: String,
         surname: String,
         patronymic: String?,
         phone: String,
         email: String?,
-        photoId: UUID?
     ): AuthTokens {
         val response = authSource.registration(
-            accessToken,
             name,
             surname,
             patronymic,
             phone,
             email,
-            photoId,
         )
-        if (response.error == "400") throw AuthException(response.detail)
 
         val accessToken = response.accessToken ?: throw AuthException()
         val refreshToken = response.refreshToken ?: throw AuthException()
@@ -78,7 +72,6 @@ class AuthRepositoryImpl(
         val refreshToken = appPrefs.getValue(AppPrefs.REFRESH_TOKEN, null).first()
             ?: throw TokenNotFoundException()
         val response = authSource.getAccessToken(refreshToken)
-        if (response.error == "400" || response.error == "401") throw TokenExpiredException(response.detail)
 
         val accessToken = response.accessToken ?: throw TokenExpiredException()
         val newRefreshToken = response.refreshToken ?: throw TokenExpiredException()

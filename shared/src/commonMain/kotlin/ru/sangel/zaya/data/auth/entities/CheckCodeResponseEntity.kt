@@ -5,8 +5,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class CheckCodeResponseEntity (
-    @SerialName("error")
-    val error: String,
-    @SerialName("detail")
-    val detail: String? = null
+    @SerialName("is_authorized")
+    val is_authorized: Boolean,
+    @SerialName("access_token")
+    val accessToken: String? = null,
+    @SerialName("refresh_token")
+    val refreshToken: String? = null
 )

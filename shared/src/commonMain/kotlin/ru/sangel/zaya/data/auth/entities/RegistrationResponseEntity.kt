@@ -9,8 +9,4 @@ data class RegistrationResponseEntity (
     val accessToken: String?,
     @SerialName("refresh_token")
     val refreshToken: String?,
-    @SerialName("error")
-    val error: String? = null,
-    @SerialName("detail")
-    val detail: String? = null
 )

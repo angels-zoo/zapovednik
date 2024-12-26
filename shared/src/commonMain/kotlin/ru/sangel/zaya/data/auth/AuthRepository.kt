@@ -12,13 +12,11 @@ interface AuthRepository {
     suspend fun uploadPhoto(image: String): UUID
 
     suspend fun registration(
-        accessToken: String,
         name: String,
         surname: String,
         patronymic: String?,
         phone: String,
         email: String?,
-        photoId: UUID?,
     ): AuthTokens
 
     suspend fun updateCode(phone: String)

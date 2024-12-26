@@ -61,16 +61,14 @@ class DefaultSignUpComponent(
 
             if (Validator.isValidEmail(_model.value.email.text)) {
                 try {
-                    val authTokens = authRepository.registration(
-                        "",
+                    val registration = authRepository.registration(
                         email = model.value.email.text,
                         name = model.value.firstName.text,
                         surname = model.value.firstName.text,
                         patronymic = model.value.middleName.text,
-                        phone = model.value.phone.text,
-                        photoId = null
+                        phone = model.value.phone.text
                     )
-                    if (authTokens.accessToken != null && authTokens.refreshToken != null) {
+                    if (registration.accessToken != null && registration.refreshToken != null) {
                         toCheckCode(_model.value.phone.text)
                     }
                 }catch (e: Exception) {
