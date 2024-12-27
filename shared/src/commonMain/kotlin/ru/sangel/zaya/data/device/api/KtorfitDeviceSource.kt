@@ -13,11 +13,11 @@ class KtorfitDeviceSource(
         deviceApi.addDevice(
             DeviceRequestEntity(macAddress)
         )
-    }
+    } as Unit
 
     override suspend fun deleteDevice(macAddress: String) = wrapKtorfitExceptions {
         deviceApi.deleteDevice(
             DeviceRequestEntity(macAddress)
         )
-    }
+    } as Unit
 }

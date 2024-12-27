@@ -13,10 +13,10 @@ class KtorfitFavoritesSource(
     override suspend fun addFavorite(phone: String) =
         wrapKtorfitExceptions {
             favoritesApi.addFavorite(FavoriteRequestEntity(phone))
-        }
+        } as Unit
 
     override suspend fun delteFavorite(phone: String) =
         wrapKtorfitExceptions {
             favoritesApi.deleteContact(FavoriteRequestEntity(phone))
-        }
+        }as Unit
 }

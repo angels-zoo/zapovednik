@@ -11,12 +11,12 @@ class KtorfitNotificationsSource(
 
     override suspend fun sendInDanger() = wrapKtorfitExceptions {
         notificationsApi.sendInDanger()
-    }
+    } as Unit
 
     override suspend fun sendSaving() = wrapKtorfitExceptions {
         notificationsApi.sendSaving()
-    }
+    } as Unit
     override suspend fun sendOk() = wrapKtorfitExceptions {
         notificationsApi.sendOk()
-    }
+    } as Unit
 }

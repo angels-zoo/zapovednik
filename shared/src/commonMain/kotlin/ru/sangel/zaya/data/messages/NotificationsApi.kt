@@ -1,15 +1,15 @@
 package ru.sangel.zaya.data.messages
 
 import de.jensklingenberg.ktorfit.http.POST
-import ru.sangel.zaya.API_VERSION
+import io.ktor.client.statement.HttpResponse
 
 interface NotificationsApi {
-    @POST("/api/$API_VERSION/notifications/send-in-danger")
-    suspend fun sendInDanger()
+    @POST("/api/notifications/send-in-danger")
+    suspend fun sendInDanger() : HttpResponse
 
-    @POST("/api/$API_VERSION/notifications/send-saving")
-    suspend fun sendSaving()
+    @POST("/api/notifications/send-saving")
+    suspend fun sendSaving(): HttpResponse
 
-    @POST("/api/$API_VERSION/notifications/send-ok")
-    suspend fun sendOk()
+    @POST("/api/notifications/send-ok")
+    suspend fun sendOk(): HttpResponse
 }
