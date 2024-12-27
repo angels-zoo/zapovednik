@@ -1,7 +1,7 @@
 package ru.sangel.zaya.data.auth
 
 import de.jensklingenberg.ktorfit.Ktorfit
-import ru.sangel.zaya.data.BaseAuthKtorfitSource
+import ru.sangel.zaya.data.BaseKtorfitSource
 import ru.sangel.zaya.data.auth.entities.AuthPhoneRequestEntity
 import ru.sangel.zaya.data.auth.entities.CheckCodeRequestEntity
 import ru.sangel.zaya.data.auth.entities.CheckCodeResponseEntity
@@ -15,7 +15,7 @@ import ru.sangel.zaya.data.settings.AppPrefs
 
 class KtorfitAuthSource(
     private val ktorfit: Ktorfit,
-) : BaseAuthKtorfitSource(),
+) : BaseKtorfitSource(),
     AuthSource {
     private val authApi = ktorfit.createAuthApi()
 
