@@ -4,19 +4,18 @@ import de.jensklingenberg.ktorfit.http.Body
 import de.jensklingenberg.ktorfit.http.GET
 import de.jensklingenberg.ktorfit.http.PATCH
 import de.jensklingenberg.ktorfit.http.POST
-import ru.sangel.zaya.API_VERSION
-import ru.sangel.zaya.data.entities.UserEntity
+import io.ktor.client.statement.HttpResponse
 import ru.sangel.zaya.data.map.entities.LocationEntity
 
 interface UserApi {
-    @GET("api/$API_VERSION/about-user")
-    suspend fun getMyUser(): UserEntity
+    @GET("api/about-user")
+    suspend fun getMyUser(): HttpResponse
 
-    @PATCH("api/$API_VERSION/location/update-coodinates")
+    @PATCH("api/location/update-coodinates")
     suspend fun updateCoordinates(
         @Body locationEntity: LocationEntity,
-    )
+    ) : HttpResponse
 
-    @POST("api/$API_VERSION/location/near-users")
-    suspend fun getNearestUser(): List<UserEntity>
+    @POST("api/location/near-users")
+    suspend fun getNearestUser(): HttpResponse
 }

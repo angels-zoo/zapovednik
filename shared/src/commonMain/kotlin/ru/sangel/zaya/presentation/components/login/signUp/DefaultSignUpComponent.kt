@@ -60,15 +60,20 @@ class DefaultSignUpComponent(
             _model.update { it.copy(state = States.Loading) }
 
             if (Validator.isValidEmail(_model.value.email.text)) {
-                authRepository.signUp(
-                    email = model.value.email.text,
-                    password = "",
-                    firstName = model.value.firstName.text,
-                    secondName = model.value.firstName.text,
-                    middleName = model.value.middleName.text,
-                    phone = model.value.phone.text
-                )
-                toCheckCode(_model.value.phone.text)
+                try {
+                    val registration = authRepository.registration(
+                        email = model.value.email.text,
+                        name = model.value.firstName.text,
+                        surname = model.value.firstName.text,
+                        patronymic = model.value.middleName.text,
+                        phone = model.value.phone.text
+                    )
+                    if (registration.accessToken != null && registration.refreshToken != null) {
+                        toCheckCode(_model.value.phone.text)
+                    }
+                }catch (e: Exception) {
+                    _model.update { it.copy(state = States.Error("Registration error")) }
+                }
             } else {
                 _model.update { it.copy(state = States.Error("Email не соответсвует формату")) }
             }

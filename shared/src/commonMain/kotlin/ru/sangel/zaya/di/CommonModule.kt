@@ -5,6 +5,7 @@ import ru.sangel.zaya.di.common.componentModule
 import ru.sangel.zaya.di.common.ktorfitModule
 import ru.sangel.zaya.di.common.repoModule
 import ru.sangel.zaya.di.common.settingsModule
+import ru.sangel.zaya.di.common.sourceModule
 import ru.sangel.zaya.di.common.stubSourceModule
 
 fun commonModule() =
@@ -12,7 +13,7 @@ fun commonModule() =
         includes(
             settingsModule,
             ktorfitModule,
-            stubSourceModule,
+            sourceModule,
             repoModule,
             componentModule,
         )

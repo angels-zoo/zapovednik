@@ -5,8 +5,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class CheckCodeRequestEntity(
-    @SerialName("email")
-    val email: String,
+    @SerialName("phone")
+    val phone: String,
     @SerialName("code")
     val code: String,
 )

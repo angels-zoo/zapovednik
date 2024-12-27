@@ -2,32 +2,42 @@ package ru.sangel.zaya.data.auth
 
 import de.jensklingenberg.ktorfit.http.Body
 import de.jensklingenberg.ktorfit.http.POST
-import ru.sangel.zaya.API_VERSION
-import ru.sangel.zaya.data.auth.entities.SignInRequestEntity
-import ru.sangel.zaya.data.auth.entities.SignInResponseEntity
-import ru.sangel.zaya.data.auth.entities.SignUpRequestEntity
+import io.ktor.client.statement.HttpResponse
+import ru.sangel.zaya.data.auth.entities.AuthPhoneRequestEntity
 import ru.sangel.zaya.data.auth.entities.CheckCodeRequestEntity
-import ru.sangel.zaya.data.auth.entities.RefreshTokenRequestEntity
-import ru.sangel.zaya.data.auth.entities.RefreshTokenResponseEntity
+import ru.sangel.zaya.data.auth.entities.GetAccessTokenRequestEntity
+import ru.sangel.zaya.data.auth.entities.RegistrationRequestEntity
+import ru.sangel.zaya.data.auth.entities.UploadPhotoRequestEntity
 
-interface AuthApi {
-    @POST("api/$API_VERSION/auth/login")
-    suspend fun signIn(
-        @Body signInRequestEntity: SignInRequestEntity,
-    ): SignInResponseEntity
+interface   AuthApi {
+    @POST("auth/send_code")
+    suspend fun authPhone(
+        @Body authPhoneRequestEntity: AuthPhoneRequestEntity,
+    ): HttpResponse
 
-    @POST("api/$API_VERSION/auth/sign-up")
-    suspend fun signUp(
-        @Body signUpRequestEntity: SignUpRequestEntity,
-    )
-
-    @POST("api/$API_VERSION/auth/otp")
-    suspend fun otp(
+    @POST("auth/check_code")
+    suspend fun checkCode(
         @Body checkCodeRequestEntity: CheckCodeRequestEntity,
-    )
+    ): HttpResponse
 
-    @POST("api/$API_VERSION/auth/refresh-token")
-    suspend fun refreshToken(
-        @Body refreshTokenRequestEntity: RefreshTokenRequestEntity,
-    ): RefreshTokenResponseEntity
+    @POST("client/upload_photo")
+    suspend fun uploadPhoto(
+        @Body uploadPhotoRequestEntity: UploadPhotoRequestEntity,
+    ): HttpResponse
+
+    @POST("auth/registration")
+    suspend fun registration(
+        @Body registrationRequestEntity: RegistrationRequestEntity,
+    ): HttpResponse
+
+    @POST("auth/send_code")
+    suspend fun updateCode(
+        @Body authPhoneRequestEntity: AuthPhoneRequestEntity,
+    ): HttpResponse
+
+    @POST("auth/get_access")
+    suspend fun getAccessToken(
+        @Body getAccessTokenRequestEntity: GetAccessTokenRequestEntity,
+    ): HttpResponse
+
 }

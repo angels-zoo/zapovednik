@@ -1,22 +1,25 @@
 package ru.sangel.zaya.data.auth
 
+import ru.sangel.zaya.data.auth.entities.AuthTokens
+import java.util.UUID
+
 interface AuthRepository {
-    suspend fun signIn(
-        fcmToken: String,
-        email: String,
-        password: String,
-    )
 
-    suspend fun signUp(
-        email: String,
-        password: String,
-        firstName: String,
-        secondName: String,
-        middleName: String,
+    suspend fun authPhone(phone: String)
+
+    suspend fun checkCode(phone: String, code: String): Boolean
+
+    suspend fun uploadPhoto(image: String): UUID
+
+    suspend fun registration(
+        name: String,
+        surname: String,
+        patronymic: String?,
         phone: String,
-    )
+        email: String?,
+    ): AuthTokens
 
-    suspend fun otp(code: String)
+    suspend fun updateCode(phone: String)
 
-    suspend fun refreshToken(): String
+    suspend fun getAccessToken(): AuthTokens
 }

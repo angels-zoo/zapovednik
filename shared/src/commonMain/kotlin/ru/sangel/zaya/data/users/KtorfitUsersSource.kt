@@ -21,7 +21,7 @@ class KtorfitUsersSource(
         latitude: Double,
     ) = wrapKtorfitExceptions {
         userApi.updateCoordinates(LocationEntity(latitude, longitude))
-    }
+    } as Unit
 
     override suspend fun getMine(): UserEntity =
         wrapKtorfitExceptions {

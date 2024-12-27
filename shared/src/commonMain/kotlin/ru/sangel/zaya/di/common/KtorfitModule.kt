@@ -54,9 +54,11 @@ val ktorfitModule =
                         }
                         refreshTokens {
                             val authRepository = get() as AuthRepository
-                            val token = authRepository.refreshToken()
+                            val accessToken = authRepository.getAccessToken().accessToken
+                                ?: throw Exception("Access token is required")
+
                             BearerTokens(
-                                token,
+                                accessToken,
                                 oldTokens?.refreshToken ?: return@refreshTokens null,
                             )
                         }

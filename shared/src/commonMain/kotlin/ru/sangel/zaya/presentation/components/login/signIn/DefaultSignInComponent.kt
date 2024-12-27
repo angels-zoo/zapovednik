@@ -33,6 +33,9 @@ class DefaultSignInComponent(
     }
 
     override fun toCheckCode() {
+        coroutineScope.launchWithExceptionHandler {
+            authRepository.authPhone(_model.value.phoneTextField)
+        }
         toCheckCode(_model.value.phoneTextField)
     }
 

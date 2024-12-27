@@ -1,5 +1,6 @@
 package ru.sangel.zaya.presentation.components.login.checkCode
 
+import android.util.Log
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
@@ -7,6 +8,7 @@ import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnCreate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import ru.sangel.zaya.AuthException
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent.Model
@@ -44,18 +46,15 @@ class DefaultConfirmCodeComponent(
     }
 
     override fun enter() {
-        if (_model.value.isCodeValid && isCodeCorrect()) {
+        if (_model.value.isCodeValid){
             coroutineScope.launchWithExceptionHandler {
-                // TODO("Тут какая-то логика работы с беком и этой функцией otp. #476115")
-                authRepository.otp(_model.value.code)
-                // TODO("Ннадо получить ответ от бэка, зарегистрирован юзер или нет
-                //  Если зареган, то кидать его на Main, если нет - то на регу")
-                val isSignedUp = false
-                withContext(Dispatchers.Main) {
-                    if (isSignedUp) onCodeCorrectAndUserSignedUp()
-                    else onCodeCorrectAndUserNotSignedUp(phoneNumber)
+                    withContext(Dispatchers.Main){
+                        val isSignedUp = isAuthorized()
+                        if (isSignedUp) onCodeCorrectAndUserSignedUp()
+                        else onCodeCorrectAndUserNotSignedUp(phoneNumber)
+                    }
                 }
-            }
+
         }
     }
 
@@ -67,10 +66,9 @@ class DefaultConfirmCodeComponent(
         // TODO
     }
 
-    // Тут надо проверять, правильный ли код ввел юзер. Надо ходить в бэкенд. #476115
-    private fun isCodeCorrect(): Boolean {
-        // TODO(#476115)
-        return true
+    private suspend fun isAuthorized() : Boolean {
+        val code = _model.value.code
+        return authRepository.checkCode(phoneNumber, code)
     }
 
     private fun startTimer() {
@@ -85,5 +83,4 @@ class DefaultConfirmCodeComponent(
             }
         }
     }
-
 }
