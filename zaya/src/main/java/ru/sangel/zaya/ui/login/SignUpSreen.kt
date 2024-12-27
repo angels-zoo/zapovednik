@@ -171,7 +171,7 @@ private fun PreviewSignUpScreen() {
         SignUpScreen(
             object : SignUpComponent {
                 override val model: Value<ModelSignUp>
-                    get() = MutableValue(ModelSignUp.init())
+                    get() = MutableValue(ModelSignUp.init("+719238392312"))
 
                 override fun changePersonalInfoText(personalInfo: PersonalInfo) {
                     TODO("Not yet implemented")
