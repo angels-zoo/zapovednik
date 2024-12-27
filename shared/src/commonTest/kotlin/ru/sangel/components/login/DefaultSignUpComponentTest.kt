@@ -34,7 +34,7 @@ class DefaultSignUpComponentTest {
 
     private val authRepository: AuthRepository = mock()
     private val onBack: () -> Unit = mock()
-    private val toCheckCode: (String) -> Unit = mock()
+    private val toMain: () -> Unit = mock()
 
     private fun buildTestComponent(
         coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler())
@@ -42,8 +42,8 @@ class DefaultSignUpComponentTest {
         componentContext = DefaultComponentContext(LifecycleRegistry()),
         coroutineContext = coroutineContext,
         authRepository = authRepository,
-        toCheckCode = toCheckCode,
         phoneNumber = "",
+        toMain = toMain,
         onBack = onBack
     )
 
@@ -147,7 +147,7 @@ class DefaultSignUpComponentTest {
         advanceUntilIdle()
 
         verify(authRepository).registration("", "", "", "", email)
-        verify(toCheckCode).invoke("")
+        verify(toMain).invoke()
     }
 
     @Test

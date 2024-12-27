@@ -14,19 +14,16 @@ import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.presentation.utils.Validator
 import kotlin.coroutines.CoroutineContext
 
-/**
- * @param toCheckCode navigate with phone number, on which the sms will be sent
- */
 class DefaultSignUpComponent(
     private val authRepository: AuthRepository,
     private val phoneNumber: String,
     private val onBack: () -> Unit,
-    private val toCheckCode: (phoneNumber: String) -> Unit,
+    private val toMain: () -> Unit,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : SignUpComponent, BaseComponent(componentContext, coroutineContext) {
 
-    private val _model = MutableValue(ModelSignUp.init())
+    private val _model = MutableValue(ModelSignUp.init(phoneNumber))
     override val model: Value<ModelSignUp> = _model
 
     override fun changePersonalInfoText(personalInfo: PersonalInfo) {
@@ -69,7 +66,7 @@ class DefaultSignUpComponent(
                         phone = model.value.phone.text
                     )
                     if (registration.accessToken != null && registration.refreshToken != null) {
-                        toCheckCode(_model.value.phone.text)
+                        toMain()
                     }
                 }catch (e: Exception) {
                     _model.update { it.copy(state = States.Error("Registration error")) }
