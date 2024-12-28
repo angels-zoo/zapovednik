@@ -104,7 +104,12 @@ fun SignUpScreen(
             )
         ) { field ->
             val keyboardActions = when (field.infoType) {
-                PersonalInfo.InfoType.EMAIL -> KeyboardActions(onDone = { component.signUp() })
+                PersonalInfo.InfoType.EMAIL -> KeyboardActions(
+                    onDone = {
+                        if (model.canRegister) component.signUp()
+                        else focusManager.clearFocus()
+                    }
+                )
                 else -> KeyboardActions(onNext = { focusManager.moveFocus(FocusDirection.Down) })
             }
             SangelTextField(
