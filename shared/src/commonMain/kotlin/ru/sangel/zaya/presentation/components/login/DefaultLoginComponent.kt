@@ -72,7 +72,7 @@ class DefaultLoginComponent(
             authRepository = authRepository,
             componentContext = componentContext,
             onBack = navigation::pop,
-            toCheckCode = { navigation.push(LoginConfig.ConfirmCode(phoneNumber = it)) }
+            toMain = toMain,
         )
 
     private fun onboardingComponent(componentContext: ComponentContext) =
