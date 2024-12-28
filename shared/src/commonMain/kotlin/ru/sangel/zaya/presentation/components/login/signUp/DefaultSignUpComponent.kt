@@ -5,6 +5,7 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
@@ -14,9 +15,6 @@ import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.presentation.utils.Validator
 import kotlin.coroutines.CoroutineContext
 
-/**
- * @param toCheckCode navigate with phone number, on which the sms will be sent
- */
 class DefaultSignUpComponent(
     private val authRepository: AuthRepository,
     private val phoneNumber: String,
@@ -26,7 +24,7 @@ class DefaultSignUpComponent(
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : SignUpComponent, BaseComponent(componentContext, coroutineContext) {
 
-    private val _model = MutableValue(ModelSignUp.init())
+    private val _model = MutableValue(ModelSignUp.init(phoneNumber))
     override val model: Value<ModelSignUp> = _model
 
     override fun changePersonalInfoText(personalInfo: PersonalInfo) {
@@ -56,6 +54,7 @@ class DefaultSignUpComponent(
     }
 
     override fun signUp() {
+        if (!_model.value.canRegister) return
         coroutineScope.launchWithExceptionHandler {
             _model.update { it.copy(state = States.Loading) }
 
@@ -69,9 +68,9 @@ class DefaultSignUpComponent(
                         phone = model.value.phone.text
                     )
                     if (registration.accessToken != null && registration.refreshToken != null) {
-                        toMain()
+                        withContext(Dispatchers.Main) { toMain() }
                     }
-                }catch (e: Exception) {
+                } catch (e: Exception) {
                     _model.update { it.copy(state = States.Error("Registration error")) }
                 }
             } else {

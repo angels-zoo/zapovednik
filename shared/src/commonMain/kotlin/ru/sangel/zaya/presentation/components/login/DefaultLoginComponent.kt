@@ -72,7 +72,7 @@ class DefaultLoginComponent(
             authRepository = authRepository,
             componentContext = componentContext,
             onBack = navigation::pop,
-            toMain = toMain,
+            toMain = toMain
         )
 
     private fun onboardingComponent(componentContext: ComponentContext) =

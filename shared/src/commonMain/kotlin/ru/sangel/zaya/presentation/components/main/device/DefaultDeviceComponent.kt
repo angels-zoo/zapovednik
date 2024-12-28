@@ -1,5 +1,6 @@
 package ru.sangel.zaya.presentation.components.main.device
 
+import android.util.Log
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
@@ -26,7 +27,7 @@ class DefaultDeviceComponent(
     override val model: Value<DeviceComponent.Model> = _model
 
     override fun onException(error: String?) {
-        TODO("Not yet implemented")
+        Log.d("TAG", "DefaultDeviceComponent error: ${error.toString()}")
     }
 
     init {

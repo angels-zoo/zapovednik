@@ -104,7 +104,12 @@ fun SignUpScreen(
             )
         ) { field ->
             val keyboardActions = when (field.infoType) {
-                PersonalInfo.InfoType.EMAIL -> KeyboardActions(onDone = { component.signUp() })
+                PersonalInfo.InfoType.EMAIL -> KeyboardActions(
+                    onDone = {
+                        if (model.canRegister) component.signUp()
+                        else focusManager.clearFocus()
+                    }
+                )
                 else -> KeyboardActions(onNext = { focusManager.moveFocus(FocusDirection.Down) })
             }
             SangelTextField(
@@ -171,7 +176,7 @@ private fun PreviewSignUpScreen() {
         SignUpScreen(
             object : SignUpComponent {
                 override val model: Value<ModelSignUp>
-                    get() = MutableValue(ModelSignUp.init())
+                    get() = MutableValue(ModelSignUp.init("+719238392312"))
 
                 override fun changePersonalInfoText(personalInfo: PersonalInfo) {
                     TODO("Not yet implemented")
