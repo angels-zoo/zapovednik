@@ -12,7 +12,10 @@ interface SignInComponent {
 
     data class Model(
         val phoneTextField: String = "",
+        val phoneValidity: PhoneValidity = PhoneValidity.None,
         val state: States = States.Loaded,
         val canNavigateToNextScreen: Boolean = false
     )
+
+    enum class PhoneValidity { None, Valid, Invalid }
 }

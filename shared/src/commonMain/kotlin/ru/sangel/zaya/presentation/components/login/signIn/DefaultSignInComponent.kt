@@ -8,6 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
+import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent.PhoneValidity
 import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.presentation.utils.Validator
 import kotlin.coroutines.CoroutineContext
@@ -24,10 +25,17 @@ class DefaultSignInComponent(
     override val model: Value<SignInComponent.Model> = _model
 
     override fun onPhoneFieldChange(phone: String) {
+        val stripped = phone.strippedPhone()
+        val isValidPhoneNumber = Validator.isValidRussianPhoneNumber("+7$stripped")
+        val phoneValidity = when (stripped.length) {
+            NUMBERS_AFTER_COUNTRY_CODE -> if (isValidPhoneNumber) PhoneValidity.Valid else PhoneValidity.Invalid
+            else -> PhoneValidity.None
+        }
         _model.update {
             it.copy(
-                phoneTextField = phone,
-                canNavigateToNextScreen = Validator.isValidRussianPhoneNumber(phone)
+                phoneTextField = stripped,
+                phoneValidity = phoneValidity,
+                canNavigateToNextScreen = isValidPhoneNumber
             )
         }
     }
@@ -46,5 +54,10 @@ class DefaultSignInComponent(
                 state = States.Error(error),
             )
         }
+    }
+
+    companion object {
+        const val NUMBERS_AFTER_COUNTRY_CODE = 10
+        private fun String.strippedPhone() = Regex("[^0-9]").replace(this, "").trim().take(NUMBERS_AFTER_COUNTRY_CODE)
     }
 }

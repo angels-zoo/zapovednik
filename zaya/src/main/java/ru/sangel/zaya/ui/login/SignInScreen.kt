@@ -16,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -30,11 +29,10 @@ import com.arkivanov.decompose.value.Value
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent
-import ru.sangel.zaya.presentation.utils.Validator
+import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent.PhoneValidity
 import ru.sangel.zaya.ui.components.ErrorState
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
-import ru.sangel.zaya.ui.components.SignUpButton
 
 @Composable
 fun SignInScreen(component: SignInComponent) {
@@ -60,23 +58,21 @@ fun SignInScreen(component: SignInComponent) {
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
-        val isValid = model.phoneTextField.takeIf { it.isNotBlank() }?.let {
-            Validator.isValidRussianPhoneNumber(it)
-        }
         SangelTextField(
             text = model.phoneTextField,
             onTextChange = component::onPhoneFieldChange,
             placeholderText = stringResource(id = R.string.phone),
-            isError = isValid == false,
+            isError = model.phoneValidity == PhoneValidity.Invalid,
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Phone,
-                imeAction = if (isValid == true) ImeAction.Done else ImeAction.Default
+                imeAction = if (model.phoneValidity == PhoneValidity.Valid) ImeAction.Done else ImeAction.Default
             ),
             keyboardActions = KeyboardActions(
                 onDone = {
                     component.toCheckCode()
                 }
-            )
+            ),
+            visualTransformation = RuPhoneVisualTransformation()
         )
         Column(
             verticalArrangement = Arrangement.spacedBy(
