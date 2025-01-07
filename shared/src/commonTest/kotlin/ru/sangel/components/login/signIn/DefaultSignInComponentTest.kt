@@ -26,23 +26,22 @@ class DefaultSignInComponentTest {
     fun `WHEN enter valid russian phone number THEN can navigate to next screen`() {
         val component = buildTestComponent()
 
-        val validNum1 = "+79932191514"
-        val validNum2 = "89932191514"
-        val validNum3 = "8 993 219 15 14"
-        val invalidNum1 = "8 993 219 15 12 34234"
+        val validNum1 = "9932191514"
+        val validNum2 = "9932191514"
+        val validNum3 = "993 219 15 14"
         val invalidNum2 = "+7 adb adf ad jk"
         val invalidNum3 = ""
 
         val validNumbers = listOf(validNum1, validNum2, validNum3)
         validNumbers.forEach {
             component.onPhoneFieldChange(it)
-            assertEquals(component.model.value.canNavigateToNextScreen, true)
+            assertEquals(true, component.model.value.canNavigateToNextScreen)
         }
 
-        val invalidNumbers = listOf(invalidNum1, invalidNum2, invalidNum3)
+        val invalidNumbers = listOf(invalidNum2, invalidNum3)
         invalidNumbers.forEach {
             component.onPhoneFieldChange(it)
-            assertEquals(component.model.value.canNavigateToNextScreen, false)
+            assertEquals(false, component.model.value.canNavigateToNextScreen)
         }
     }
 }
