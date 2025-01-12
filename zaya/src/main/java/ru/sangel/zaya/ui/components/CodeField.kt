@@ -24,7 +24,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -39,9 +39,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent
+
+private const val CLOSING_KEYBOARD_TARGET_HEIGHT = 0
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -52,16 +53,22 @@ fun CodeField(
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     keyboardActions: KeyboardActions = KeyboardActions(),
-    onValueChange: (String) -> Unit
+    onValueChange: (String) -> Unit,
+    highlightColorAlpha: Float = 0.2f
 ) {
     val density = LocalDensity.current
     var componentWidth by remember { mutableStateOf(0.dp) }
     val size = (componentWidth.value.dp / length.dp).dp - 8.dp
     val fontSize = with(density) { (size - 15.dp).toSp() }
 
+    var isFocused by remember { mutableStateOf(false) }
+
     BasicTextField(
         modifier = modifier
             .fillMaxWidth()
+            .onFocusChanged { focusState ->
+                isFocused = focusState.isFocused
+            }
             .onGloballyPositioned {
                 with(density) {
                     componentWidth = it.size.width.toDp()
@@ -108,18 +115,14 @@ fun CodeField(
                                     color = SangelTheme.colors.minorGrey
                                 )
                         ) {
-                            // клава еще открыта после навигации сюда, так что нужен такой костыль
-                            var allowedToHighlight by remember { mutableStateOf(false) }
-                            LaunchedEffect(Unit) { delay(500); allowedToHighlight = true }
-
                             val isNextDigit = index == value.length
-                            val keyboardIsNotClosing =
-                                WindowInsets.imeAnimationTarget.getBottom(LocalDensity.current) != 0
+                            val keyboardOpenOrOpening =
+                                WindowInsets.imeAnimationTarget.getBottom(LocalDensity.current) != CLOSING_KEYBOARD_TARGET_HEIGHT
                             val needHighlight =
-                                isNextDigit && keyboardIsNotClosing && allowedToHighlight
+                                isNextDigit && keyboardOpenOrOpening && isFocused
                             val highlightColor by animateColorAsState(
                                 targetValue = if (needHighlight)
-                                    SangelTheme.colors.sGreen.copy(0.2f) else Color.Transparent,
+                                    SangelTheme.colors.sGreen.copy(highlightColorAlpha) else Color.Transparent,
                                 label = ""
                             )
                             Column(
@@ -160,7 +163,11 @@ private fun PreviewCodeField() {
             modifier = Modifier.fillMaxSize()
         ) {
             Column(modifier = Modifier.padding(32.dp)) {
-                CodeField("123", ConfirmCodeComponent.Model.CODE_LENGTH) {}
+                CodeField(
+                    value = "123",
+                    length = ConfirmCodeComponent.Model.CODE_LENGTH,
+                    onValueChange = {}
+                )
             }
         }
     }
