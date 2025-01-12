@@ -53,8 +53,8 @@ fun CodeField(
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     keyboardActions: KeyboardActions = KeyboardActions(),
-    onValueChange: (String) -> Unit,
-    highlightColorAlpha: Float = 0.2f
+    highlightColorAlpha: Float = 0.2f,
+    onValueChange: (String) -> Unit
 ) {
     val density = LocalDensity.current
     var componentWidth by remember { mutableStateOf(0.dp) }
