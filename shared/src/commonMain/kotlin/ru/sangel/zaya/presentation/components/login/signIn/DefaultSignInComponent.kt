@@ -56,8 +56,11 @@ class DefaultSignInComponent(
         }
     }
 
+    private fun String.strippedPhone() = Regex(NOT_NUMBERS_PATTERN)
+        .replace(this, "").trim().take(NUMBERS_AFTER_COUNTRY_CODE)
+
     companion object {
+        private const val NOT_NUMBERS_PATTERN = "[^0-9]"
         const val NUMBERS_AFTER_COUNTRY_CODE = 10
-        private fun String.strippedPhone() = Regex("[^0-9]").replace(this, "").trim().take(NUMBERS_AFTER_COUNTRY_CODE)
     }
 }
