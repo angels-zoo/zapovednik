@@ -1,16 +1,19 @@
 package ru.sangel.zaya.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -28,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -38,6 +42,9 @@ import androidx.compose.ui.unit.dp
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent
 
+private const val CLOSING_KEYBOARD_TARGET_HEIGHT = 0
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CodeField(
     value: String,
@@ -46,6 +53,7 @@ fun CodeField(
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     keyboardActions: KeyboardActions = KeyboardActions(),
+    highlightColorAlpha: Float = 0.2f,
     onValueChange: (String) -> Unit
 ) {
     val density = LocalDensity.current
@@ -53,9 +61,14 @@ fun CodeField(
     val size = (componentWidth.value.dp / length.dp).dp - 8.dp
     val fontSize = with(density) { (size - 15.dp).toSp() }
 
+    var isFocused by remember { mutableStateOf(false) }
+
     BasicTextField(
         modifier = modifier
             .fillMaxWidth()
+            .onFocusChanged { focusState ->
+                isFocused = focusState.isFocused
+            }
             .onGloballyPositioned {
                 with(density) {
                     componentWidth = it.size.width.toDp()
@@ -102,10 +115,24 @@ fun CodeField(
                                     color = SangelTheme.colors.minorGrey
                                 )
                         ) {
+                            val isNextDigit = index == value.length
+                            val keyboardOpenOrOpening =
+                                WindowInsets.imeAnimationTarget.getBottom(LocalDensity.current) != CLOSING_KEYBOARD_TARGET_HEIGHT
+                            val needHighlight =
+                                isNextDigit && keyboardOpenOrOpening && isFocused
+                            val highlightColor by animateColorAsState(
+                                targetValue = if (needHighlight)
+                                    SangelTheme.colors.sGreen.copy(highlightColorAlpha) else Color.Transparent,
+                                label = ""
+                            )
                             Column(
-                                modifier = Modifier.fillMaxSize(),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.Center,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(
+                                        color = highlightColor
+                                    )
                             ) {
                                 Text(
                                     text = currentChar?.toString() ?: "_",
@@ -136,7 +163,11 @@ private fun PreviewCodeField() {
             modifier = Modifier.fillMaxSize()
         ) {
             Column(modifier = Modifier.padding(32.dp)) {
-                CodeField("123", ConfirmCodeComponent.Model.CODE_LENGTH) {}
+                CodeField(
+                    value = "123",
+                    length = ConfirmCodeComponent.Model.CODE_LENGTH,
+                    onValueChange = {}
+                )
             }
         }
     }
