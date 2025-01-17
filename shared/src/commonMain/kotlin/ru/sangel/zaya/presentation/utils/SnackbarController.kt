@@ -13,6 +13,9 @@ data class SnackbarAction(
     val action: suspend () -> Unit
 )
 
+/**
+ * Send events from any part of the app. Observe events from any part of the app
+ */
 object SnackbarController {
 
     private val _events = Channel<SnackbarEvent>()
