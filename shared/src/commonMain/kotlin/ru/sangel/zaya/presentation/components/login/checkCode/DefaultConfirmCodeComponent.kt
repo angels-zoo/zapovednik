@@ -10,6 +10,7 @@ import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent.Model
+import ru.sangel.zaya.presentation.entities.States
 import kotlin.concurrent.fixedRateTimer
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration.Companion.seconds
@@ -44,14 +45,15 @@ class DefaultConfirmCodeComponent(
     }
 
     override fun enter() {
-        if (_model.value.isCodeValid){
+        if (_model.value.isCodeValid) {
+            _model.update { it.copy(state = States.Loading) }
             coroutineScope.launchWithExceptionHandler {
-                    withContext(Dispatchers.Main){
-                        val isSignedUp = isAuthorized()
-                        if (isSignedUp) onCodeCorrectAndUserSignedUp()
-                        else onCodeCorrectAndUserNotSignedUp(phoneNumber)
-                    }
+                withContext(Dispatchers.Main) {
+                    val isSignedUp = isAuthorized()
+                    if (isSignedUp) onCodeCorrectAndUserSignedUp()
+                    else onCodeCorrectAndUserNotSignedUp(phoneNumber)
                 }
+            }
 
         }
     }
@@ -60,7 +62,15 @@ class DefaultConfirmCodeComponent(
         startTimer()
     }
 
-    private suspend fun isAuthorized() : Boolean {
+    override fun onException(error: String?) {
+        _model.update {
+            it.copy(
+                state = States.Error(error.toString())
+            )
+        }
+    }
+
+    private suspend fun isAuthorized(): Boolean {
         val code = _model.value.code
         return authRepository.checkCode(phoneNumber, code)
     }

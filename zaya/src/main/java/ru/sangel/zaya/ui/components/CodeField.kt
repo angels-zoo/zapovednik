@@ -41,6 +41,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent
+import ru.sangel.zaya.presentation.entities.States
 
 private const val CLOSING_KEYBOARD_TARGET_HEIGHT = 0
 
@@ -50,7 +51,7 @@ fun CodeField(
     value: String,
     length: Int,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true,
+    state: States,
     keyboardOptions: KeyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     keyboardActions: KeyboardActions = KeyboardActions(),
     highlightColorAlpha: Float = 0.2f,
@@ -79,7 +80,7 @@ fun CodeField(
         onValueChange = {
             if (it.length <= length) onValueChange(it)
         },
-        enabled = enabled,
+        enabled = state !is States.Loading,
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         decorationBox = { innerTextField ->
@@ -100,6 +101,7 @@ fun CodeField(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     val digitBoxShape = MaterialTheme.shapes.small
+                    val borderColor = if (state is States.Error) SangelTheme.colors.sRed else SangelTheme.colors.minorGrey
                     repeat(length) { index ->
                         // if char is not null, show it, otherwise show empty box
                         val currentChar = value.getOrNull(index)
@@ -113,7 +115,7 @@ fun CodeField(
                                 .border(
                                     width = 1.dp,
                                     shape = digitBoxShape,
-                                    color = SangelTheme.colors.minorGrey
+                                    color = borderColor
                                 )
                         ) {
                             val isNextDigit = index == value.length
@@ -168,7 +170,8 @@ private fun PreviewCodeField() {
                 CodeField(
                     value = "123",
                     length = ConfirmCodeComponent.Model.CODE_LENGTH,
-                    onValueChange = {}
+                    onValueChange = {},
+                    state = States.Loaded
                 )
             }
         }
