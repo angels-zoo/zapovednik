@@ -7,6 +7,9 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.replaceAll
 import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import org.koin.java.KoinJavaComponent.inject
 import ru.sangel.zaya.ROOT_STACK
@@ -64,8 +67,10 @@ class DefaultRootComponent(
             firebaseRepository = firebaseRepository,
             appPrefs = appPrefs,
             toMain = {
-                coroutineScope.launchWithExceptionHandler {
-                    navigation.replaceAll(TopConfig.Main)
+                coroutineScope.launch {
+                    withContext(Dispatchers.Main) {
+                        navigation.replaceAll(TopConfig.Main)
+                    }
                 }
             },
             componentContext = componentContext

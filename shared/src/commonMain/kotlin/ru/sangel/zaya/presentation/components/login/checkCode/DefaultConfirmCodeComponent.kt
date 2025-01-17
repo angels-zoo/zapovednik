@@ -6,7 +6,6 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnCreate
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent.Model
@@ -48,11 +47,9 @@ class DefaultConfirmCodeComponent(
         if (_model.value.isCodeValid) {
             _model.update { it.copy(state = States.Loading) }
             coroutineScope.launchWithExceptionHandler {
-                withContext(Dispatchers.Main) {
-                    val isSignedUp = isAuthorized()
-                    if (isSignedUp) onCodeCorrectAndUserSignedUp()
-                    else onCodeCorrectAndUserNotSignedUp(phoneNumber)
-                }
+                val isSignedUp = isAuthorized()
+                if (isSignedUp) onCodeCorrectAndUserSignedUp()
+                else onCodeCorrectAndUserNotSignedUp(phoneNumber)
             }
 
         }
