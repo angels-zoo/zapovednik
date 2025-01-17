@@ -14,7 +14,6 @@ import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.ConnectDeviceEntity
 import kotlin.coroutines.CoroutineContext
-import kotlin.coroutines.coroutineContext
 
 class DefaultConnectDeviceComponent(
     private val deviceRepository: DeviceRepository,
@@ -25,10 +24,6 @@ class DefaultConnectDeviceComponent(
 
     private val _model = MutableValue(ConnectDeviceComponent.Model(listOf()))
     override val model: Value<ConnectDeviceComponent.Model> = _model
-
-    override fun onException(error: String?) {
-        TODO("Not yet implemented")
-    }
 
     override fun observeForDevices() {
         coroutineScope.launch {

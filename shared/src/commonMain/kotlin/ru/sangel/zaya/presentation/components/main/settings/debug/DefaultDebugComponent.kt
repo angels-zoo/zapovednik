@@ -1,26 +1,15 @@
 package ru.sangel.zaya.presentation.components.main.settings.debug
 
-import android.content.Context
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.get
-import org.koin.core.component.inject
-import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.messages.MessagesRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.presentation.components.BaseComponent
-import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
 import ru.sangel.zaya.presentation.entities.States
-import ru.sangel.zaya.presentation.utils.coroutineExceptionHandler
-import ru.sangel.zaya.presentation.utils.showLogToast
 import kotlin.coroutines.CoroutineContext
 
 class DefaultDebugComponent(
@@ -28,14 +17,10 @@ class DefaultDebugComponent(
     private val messagesRepository: MessagesRepository,
     private val appPrefs: AppPrefs,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-) : DebugComponent,BaseComponent(componentContext, coroutineContext){
+) : DebugComponent, BaseComponent(componentContext, coroutineContext) {
 
     private val _model = MutableValue(DebugComponent.Model("", "", true, States.Loaded))
     override val model: Value<DebugComponent.Model> = _model
-
-    override fun onException(error: String?) {
-        TODO("Not yet implemented")
-    }
 
     override suspend fun observeNumbers() {
         withContext(Dispatchers.IO) {
@@ -59,7 +44,7 @@ class DefaultDebugComponent(
     }
 
     override fun smsTo112() {
-        coroutineScope.launchWithExceptionHandler  {
+        coroutineScope.launchWithExceptionHandler {
             messagesRepository.sendMessageToPolice(true)
             setLoaded()
         }
@@ -75,7 +60,8 @@ class DefaultDebugComponent(
 
     override fun updateNumber(number: String) = _model.update { it.copy(phoneNubmer = number) }
 
-    override fun updateIncomingNumber(number: String) = _model.update { it.copy(incomingPhoneNumber = number) }
+    override fun updateIncomingNumber(number: String) =
+        _model.update { it.copy(incomingPhoneNumber = number) }
 
     override fun saveNumber() {
         coroutineScope.launchWithExceptionHandler {
@@ -99,7 +85,9 @@ class DefaultDebugComponent(
         }
     }
 
-    private suspend fun setLoading() = withContext(Dispatchers.Main) { _model.update { it.copy(states = States.Loading) } }
+    private suspend fun setLoading() =
+        withContext(Dispatchers.Main) { _model.update { it.copy(states = States.Loading) } }
 
-    private suspend fun setLoaded() = withContext(Dispatchers.Main) { _model.update { it.copy(states = States.Loaded) } }
+    private suspend fun setLoaded() =
+        withContext(Dispatchers.Main) { _model.update { it.copy(states = States.Loaded) } }
 }

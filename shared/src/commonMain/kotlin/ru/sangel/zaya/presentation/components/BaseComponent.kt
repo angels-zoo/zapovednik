@@ -1,13 +1,13 @@
 package ru.sangel.zaya.presentation.components
 
 import com.arkivanov.decompose.ComponentContext
-import com.arkivanov.essenty.lifecycle.doOnDestroy
-import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import ru.sangel.zaya.presentation.utils.SnackbarController
+import ru.sangel.zaya.presentation.utils.SnackbarEvent
 import ru.sangel.zaya.presentation.utils.coroutineExceptionHandler
 import kotlin.coroutines.CoroutineContext
 
@@ -18,13 +18,20 @@ abstract class BaseComponent(
 
     internal val coroutineScope = CoroutineScope(SupervisorJob() + coroutineContext)
 
-    private val exceptionHandler = coroutineExceptionHandler { errorMessage ->
-        onException(errorMessage)
+    private val exceptionHandler = coroutineExceptionHandler(::onException)
+
+    open fun onException(error: String?) {
+        coroutineScope.launch {
+            SnackbarController.sendEvent(
+                SnackbarEvent(
+                    message = error ?: "Unknown error",
+                    action = null
+                )
+            )
+        }
     }
 
-    abstract fun onException(error: String?)
-
     internal fun CoroutineScope.launchWithExceptionHandler(block: suspend CoroutineScope.() -> Unit) {
-        launch(exceptionHandler, block = block)
+        launch(context = exceptionHandler, block = block)
     }
 }

@@ -1,6 +1,5 @@
 package ru.sangel.zaya.presentation.components.login.checkCode
 
-import android.util.Log
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
@@ -8,7 +7,6 @@ import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnCreate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import ru.sangel.zaya.AuthException
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent.Model
@@ -60,10 +58,6 @@ class DefaultConfirmCodeComponent(
 
     override fun resendCode() {
         startTimer()
-    }
-
-    override fun onException(error: String?) {
-        // TODO
     }
 
     private suspend fun isAuthorized() : Boolean {

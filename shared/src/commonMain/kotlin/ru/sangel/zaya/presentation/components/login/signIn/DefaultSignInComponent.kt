@@ -48,6 +48,7 @@ class DefaultSignInComponent(
     }
 
     override fun onException(error: String?) {
+        super.onException(error)
         if (error == null) return
         _model.update {
             it.copy(

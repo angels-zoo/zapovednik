@@ -4,9 +4,7 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
@@ -16,7 +14,7 @@ class DefaultContactsComponent(
     private val componentContext: ComponentContext,
     private val contactsRepository: ContactsRepository,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-) : ContactsComponent, BaseComponent(componentContext, coroutineContext){
+) : ContactsComponent, BaseComponent(componentContext, coroutineContext) {
     private val _model =
         MutableValue(
             ContactsComponent.Model(
@@ -27,10 +25,6 @@ class DefaultContactsComponent(
         )
 
     override val model: Value<ContactsComponent.Model> = _model
-
-    override fun onException(error: String?) {
-        TODO("Not yet implemented")
-    }
 
     override fun initContacts() {
         coroutineScope.launchWithExceptionHandler {

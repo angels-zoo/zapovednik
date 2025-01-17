@@ -87,8 +87,4 @@ class DefaultRootComponent(
         @Serializable
         data object Main : TopConfig
     }
-
-    override fun onException(error: String?) {
-        TODO("Not yet implemented")
-    }
 }
