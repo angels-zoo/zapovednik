@@ -2,16 +2,11 @@ package ru.sangel.components.login
 
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
-import org.junit.After
-import org.junit.Before
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
@@ -30,8 +25,6 @@ import kotlin.test.assertEquals
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultSignUpComponentTest {
 
-    private val testDispatcher = StandardTestDispatcher()
-
     private val authRepository: AuthRepository = mock()
     private val onBack: () -> Unit = mock()
     private val toMain: () -> Unit = mock()
@@ -46,17 +39,6 @@ class DefaultSignUpComponentTest {
         toMain = toMain,
         onBack = onBack
     )
-
-    @Before
-    fun setUp() {
-        Dispatchers.setMain(testDispatcher)
-    }
-
-    @After
-    fun tearDown() {
-        Dispatchers.resetMain()
-    }
-
 
     @Test
     fun `WHEN changeName THEN check model`() {
@@ -104,11 +86,11 @@ class DefaultSignUpComponentTest {
     @Test
     fun `GIVEN wrong email WHEN singUp THEN check model`() = runTest {
         val email = "test wrong email"
-        val infoType = PersonalInfo.InfoType.EMAIL
-        val component = buildTestComponent(StandardTestDispatcher(testScheduler))
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val component = buildTestComponent(dispatcher)
         component.changePersonalInfoText(
             PersonalInfo(
-                infoType = infoType,
+                infoType = PersonalInfo.InfoType.EMAIL,
                 text = email
             )
         )
@@ -121,11 +103,10 @@ class DefaultSignUpComponentTest {
     @Test
     fun `GIVEN correct email WHEN singUp THEN check model`() = runTest {
         val email = "mezhendosina@ya.ru"
-        val infoType = PersonalInfo.InfoType.EMAIL
         val component = buildTestComponent(StandardTestDispatcher(testScheduler))
         component.changePersonalInfoText(
             PersonalInfo(
-                infoType = infoType,
+                infoType = PersonalInfo.InfoType.EMAIL,
                 text = email
             )
         )
@@ -134,13 +115,15 @@ class DefaultSignUpComponentTest {
             accessToken = "access_token",
             refreshToken = "refresh_token"
         )
-        `when`(authRepository.registration(
-            email = email,
-            name = "",
-            surname = "",
-            patronymic = "",
-            phone = ""
-        )).thenReturn(mockAuthTokens)
+        `when`(
+            authRepository.registration(
+                email = email,
+                name = "",
+                surname = "",
+                patronymic = "",
+                phone = ""
+            )
+        ).thenReturn(mockAuthTokens)
 
 
         component.signUp()
@@ -186,7 +169,12 @@ class DefaultSignUpComponentTest {
             middleName = correctMiddleName,
             phone = correctPhone,
             email = correctEmail,
-            consents = Consent.ConsentType.entries.map { Consent(consentType = it, isChecked = true) }
+            consents = Consent.ConsentType.entries.map {
+                Consent(
+                    consentType = it,
+                    isChecked = true
+                )
+            }
         )
 
         assertEquals(true, model.canRegister)

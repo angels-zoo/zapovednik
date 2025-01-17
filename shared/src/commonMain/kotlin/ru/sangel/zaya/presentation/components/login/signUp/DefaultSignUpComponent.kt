@@ -5,7 +5,6 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
@@ -54,7 +53,6 @@ class DefaultSignUpComponent(
     }
 
     override fun signUp() {
-        if (!_model.value.canRegister) return
         coroutineScope.launchWithExceptionHandler {
             _model.update { it.copy(state = States.Loading) }
 
@@ -68,7 +66,7 @@ class DefaultSignUpComponent(
                         phone = model.value.phone.text
                     )
                     if (registration.accessToken != null && registration.refreshToken != null) {
-                        withContext(Dispatchers.Main) { toMain() }
+                        toMain()
                     }
                 } catch (e: Exception) {
                     _model.update { it.copy(state = States.Error("Registration error")) }

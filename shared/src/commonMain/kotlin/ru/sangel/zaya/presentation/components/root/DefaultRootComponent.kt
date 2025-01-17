@@ -16,6 +16,7 @@ import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.DefaultLoginComponent
 import ru.sangel.zaya.presentation.components.login.LoginComponent
 import ru.sangel.zaya.presentation.components.main.DefaultMainComponent
@@ -24,7 +25,7 @@ import ru.sangel.zaya.presentation.components.main.MainComponent
 class DefaultRootComponent(
     componentContext: ComponentContext,
     private val startScreen: TopConfig,
-) : RootComponent, ComponentContext by componentContext {
+) : RootComponent, BaseComponent(componentContext) {
 
     private val authRepository: AuthRepository by inject(AuthRepository::class.java)
     private val appPrefs: AppPrefs by inject(AppPrefs::class.java)
@@ -63,7 +64,9 @@ class DefaultRootComponent(
             firebaseRepository = firebaseRepository,
             appPrefs = appPrefs,
             toMain = {
-                navigation.replaceAll(TopConfig.Main)
+                coroutineScope.launchWithExceptionHandler {
+                    navigation.replaceAll(TopConfig.Main)
+                }
             },
             componentContext = componentContext
         )
@@ -83,5 +86,9 @@ class DefaultRootComponent(
 
         @Serializable
         data object Main : TopConfig
+    }
+
+    override fun onException(error: String?) {
+        TODO("Not yet implemented")
     }
 }
