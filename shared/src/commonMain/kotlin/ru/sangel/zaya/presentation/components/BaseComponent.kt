@@ -19,6 +19,9 @@ abstract class BaseComponent(
 
     private val exceptionHandler = coroutineExceptionHandler(::onException)
 
+    /**
+     * Поведение по умолчанию при исплючении для компонентов - показ снекбара
+     */
     open fun onException(error: String?) {
         coroutineScope.launch {
             SnackbarController.sendEvent(

@@ -99,6 +99,7 @@ fun CodeField(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
+                    val digitBoxShape = MaterialTheme.shapes.small
                     repeat(length) { index ->
                         // if char is not null, show it, otherwise show empty box
                         val currentChar = value.getOrNull(index)
@@ -111,7 +112,7 @@ fun CodeField(
                                 )
                                 .border(
                                     width = 1.dp,
-                                    shape = MaterialTheme.shapes.small,
+                                    shape = digitBoxShape,
                                     color = SangelTheme.colors.minorGrey
                                 )
                         ) {
@@ -131,7 +132,8 @@ fun CodeField(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .background(
-                                        color = highlightColor
+                                        color = highlightColor,
+                                        shape = digitBoxShape
                                     )
                             ) {
                                 Text(
