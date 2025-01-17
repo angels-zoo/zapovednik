@@ -1,5 +1,6 @@
 package ru.sangel.zaya.ui.login
 
+import android.util.Log
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -12,13 +13,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -37,6 +43,7 @@ import ru.sangel.zaya.ui.components.LoginImage
 import ru.sangel.zaya.ui.components.OnboardingFirstCard
 import ru.sangel.zaya.utils.ObserveAsEvents
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginContainer(loginComponent: LoginComponent) {
 
@@ -63,10 +70,30 @@ fun LoginContainer(loginComponent: LoginComponent) {
         }
     }
 
+    val dismissSnackbarState = rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            if (value != SwipeToDismissBoxValue.Settled) {
+                snackbarHostState.currentSnackbarData?.dismiss()
+            }
+            true
+        })
+
+    LaunchedEffect(dismissSnackbarState.currentValue) {
+        if (dismissSnackbarState.currentValue != SwipeToDismissBoxValue.Settled) {
+            dismissSnackbarState.reset()
+        }
+    }
+
     Scaffold(
         snackbarHost = {
-            SnackbarHost(
-                hostState = snackbarHostState
+            SwipeToDismissBox(
+                state = dismissSnackbarState,
+                backgroundContent = {},
+                content = {
+                    SnackbarHost(
+                        hostState = snackbarHostState
+                    )
+                },
             )
         },
         modifier = Modifier
