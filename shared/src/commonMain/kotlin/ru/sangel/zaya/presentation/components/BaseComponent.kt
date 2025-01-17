@@ -20,13 +20,13 @@ abstract class BaseComponent(
     private val exceptionHandler = coroutineExceptionHandler(::onException)
 
     /**
-     * Поведение по умолчанию при исплючении для компонентов - показ снекбара
+     * Поведение по умолчанию при исключении для компонентов - показ снекбара
      */
     open fun onException(error: String?) {
         coroutineScope.launch {
             SnackbarController.sendEvent(
                 SnackbarEvent(
-                    message = error ?: "Unknown error",
+                    message = error ?: "Неизвестная ошибка",
                     action = null
                 )
             )
