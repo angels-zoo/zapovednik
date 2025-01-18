@@ -51,6 +51,7 @@ fun CodeField(
     length: Int,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    hasError: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     keyboardActions: KeyboardActions = KeyboardActions(),
     highlightColorAlpha: Float = 0.2f,
@@ -112,7 +113,7 @@ fun CodeField(
                                 .border(
                                     width = 1.dp,
                                     shape = MaterialTheme.shapes.small,
-                                    color = SangelTheme.colors.minorGrey
+                                    color = if (hasError) SangelTheme.colors.sRed else SangelTheme.colors.minorGrey
                                 )
                         ) {
                             val isNextDigit = index == value.length

@@ -48,13 +48,18 @@ class DefaultConfirmCodeComponent(
     override fun enter() {
         if (_model.value.isCodeValid){
             coroutineScope.launchWithExceptionHandler {
-                    withContext(Dispatchers.Main){
+                try {
+                    withContext(Dispatchers.Main) {
                         val isSignedUp = isAuthorized()
                         if (isSignedUp) onCodeCorrectAndUserSignedUp()
                         else onCodeCorrectAndUserNotSignedUp(phoneNumber)
                     }
+                } catch (e: AuthException) {
+                    _model.update {
+                        it.copy(hasError = true)
+                    }
                 }
-
+            }
         }
     }
 

@@ -20,7 +20,8 @@ interface ConfirmCodeComponent {
     data class Model(
         val code: String = "",
         val secondsLeft: Int = TIME_BETWEEN_CODES_SECONDS,
-        val state: States = States.Loaded
+        val state: States = States.Loaded,
+        val hasError: Boolean = false
     ) {
         val isCodeValid: Boolean get() {
             return code.length == CODE_LENGTH

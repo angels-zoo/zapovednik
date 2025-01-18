@@ -93,7 +93,8 @@ fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
             CodeField(
                 value = model.code,
                 length = ConfirmCodeComponent.Model.CODE_LENGTH,
-                onValueChange = component::onCodeChanges
+                onValueChange = component::onCodeChanges,
+                hasError = model.hasError
             )
             Text(
                 text = buildAnnotatedString {
