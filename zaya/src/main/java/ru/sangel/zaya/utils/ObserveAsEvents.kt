@@ -13,11 +13,10 @@ import kotlinx.coroutines.withContext
 fun <T> ObserveAsEvents(
     flow: Flow<T>,
     keyToRelaunchCollection1: Any?,
-    keyToRelaunchCollection2: Any? = null,
     onEvent: (T) -> Unit
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
-    LaunchedEffect(lifecycleOwner.lifecycle, keyToRelaunchCollection1, keyToRelaunchCollection2, flow) {
+    LaunchedEffect(lifecycleOwner.lifecycle, keyToRelaunchCollection1, flow) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             withContext(Dispatchers.Main.immediate) {
                 flow.collect(onEvent)
