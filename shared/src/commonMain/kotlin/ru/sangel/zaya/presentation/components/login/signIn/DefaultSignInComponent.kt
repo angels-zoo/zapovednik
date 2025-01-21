@@ -41,11 +41,10 @@ class DefaultSignInComponent(
     }
 
     override fun toCheckCode() {
-        val phoneNumberFormatted = "+7${_model.value.phoneTextField}"
         coroutineScope.launchWithExceptionHandler {
-            authRepository.authPhone(phoneNumberFormatted)
+            authRepository.authPhone(_model.value.phoneTextField)
         }
-        toCheckCode(phoneNumberFormatted)
+        toCheckCode(_model.value.phoneTextField)
     }
 
     override fun onException(error: String?) {
