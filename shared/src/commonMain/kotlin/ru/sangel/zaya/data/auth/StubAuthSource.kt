@@ -10,7 +10,7 @@ class StubAuthSource : AuthSource {
     override suspend fun authPhone(phone: String){}
 
     override suspend fun checkCode(phone: String, code: String): CheckCodeResponseEntity {
-        return CheckCodeResponseEntity(true, "access_token", "refresh_token")
+        return CheckCodeResponseEntity(false, "access_token", "refresh_token")
     }
 
     override suspend fun uploadPhoto(image: String):UploadPhotoResponseEntity {

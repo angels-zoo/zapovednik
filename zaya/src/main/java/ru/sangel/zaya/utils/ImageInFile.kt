@@ -13,13 +13,13 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.io.IOException
 
-private const val FILE_NAME = "profile_pic.jpg"
+private const val FILE_NAME = "profile_pic.png"
 private const val DIR_NAME = "images"
 
 /**
  * @return true if the operation is successful
  */
-fun saveImageFromUri(context: Context, imageUri: Uri) : Boolean {
+fun saveImageFromUri(context: Context, imageUri: Uri): Boolean {
     var inputStream: InputStream? = null
     var outputStream: OutputStream? = null
 
@@ -28,7 +28,7 @@ fun saveImageFromUri(context: Context, imageUri: Uri) : Boolean {
         inputStream = context.contentResolver.openInputStream(imageUri)
             ?: throw IOException("Failed to open InputStream from URI")
 
-        // Choose a directory to save the file
+        // Create a directory to save the file, if it doesn't already exist
         val directory = File(context.filesDir, DIR_NAME)
         if (!directory.exists()) {
             directory.mkdirs()
@@ -53,7 +53,7 @@ fun saveImageFromUri(context: Context, imageUri: Uri) : Boolean {
         e.printStackTrace()
         return false
     } finally {
-        // Close streams in finally block to avoid resource leaks
+        // Close streams to avoid resource leaks
         try {
             inputStream?.close()
             outputStream?.close()
@@ -63,8 +63,8 @@ fun saveImageFromUri(context: Context, imageUri: Uri) : Boolean {
     }
 }
 
-fun loadImageBitmapFromFile(context: Context): ImageBitmap? {
-    return try {
+fun getImageFilePath(context: Context): String? {
+    try {
         // Define the file path within the app's internal storage
         val directory = File(context.filesDir, DIR_NAME)
         val file = File(directory, FILE_NAME)
@@ -73,19 +73,10 @@ fun loadImageBitmapFromFile(context: Context): ImageBitmap? {
             throw IOException("File not found: ${file.absolutePath}")
         }
 
-        // Load the image file into an ImageBitmap
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            // For Android 9 (Pie) and above
-            val source = ImageDecoder.createSource(file)
-            val bitmap = ImageDecoder.decodeBitmap(source)
-            bitmap.asImageBitmap()
-        } else {
-            // For older versions of Android
-            val bitmap = BitmapFactory.decodeFile(file.absolutePath)
-            bitmap.asImageBitmap()
-        }
+        // Return the absolute path to the file
+        return file.absolutePath
     } catch (e: Exception) {
         e.printStackTrace()
-        null
+        return null
     }
 }

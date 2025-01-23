@@ -27,7 +27,7 @@ data class PersonalInfo(
             else if (Validator.isValidRussianPhoneNumber(text)) Validity.VALID
             else Validity.INVALID
         }
-    }.also { println("type = $infoType, valid = $it") }
+    }
 
     enum class Validity {
         EMPTY, VALID, INVALID

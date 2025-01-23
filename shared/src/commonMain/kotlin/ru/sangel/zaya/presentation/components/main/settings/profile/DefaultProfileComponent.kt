@@ -52,10 +52,6 @@ class DefaultProfileComponent(
         TODO("Not yet implemented")
     }
 
-    override fun onException(error: String?) {
-        TODO("Not yet implemented")
-    }
-
     private val settingsFields
         get() = listOf(
             ProfileComponent.ProfileSettingEntity(

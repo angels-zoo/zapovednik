@@ -8,12 +8,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -30,14 +28,12 @@ import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent
 import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent.PhoneValidity
-import ru.sangel.zaya.ui.components.ErrorState
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
 
 @Composable
 fun SignInScreen(component: SignInComponent) {
     val model by component.model.subscribeAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
 
     Column(
         verticalArrangement = Arrangement.spacedBy(
@@ -93,7 +89,6 @@ fun SignInScreen(component: SignInComponent) {
             )
         }
     }
-    ErrorState(model.state, snackbarHostState)
 }
 
 @Preview(device = "id:Nexus One")

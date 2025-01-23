@@ -1,15 +1,11 @@
 package ru.sangel.zaya.presentation.components.main.device
 
-import android.util.Log
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.koin.java.KoinJavaComponent.inject
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.data.users.UsersRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
@@ -26,10 +22,6 @@ class DefaultDeviceComponent(
 
     override val model: Value<DeviceComponent.Model> = _model
 
-    override fun onException(error: String?) {
-        Log.d("TAG", "DefaultDeviceComponent error: ${error.toString()}")
-    }
-
     init {
         coroutineScope.launchWithExceptionHandler {
             getUser()
@@ -44,7 +36,7 @@ class DefaultDeviceComponent(
     }
 
     override fun getUser() {
-        coroutineScope.launchWithExceptionHandler    {
+        coroutineScope.launchWithExceptionHandler {
             val user = usersRepository.getMine()
             withContext(Dispatchers.Main) {
                 _model.update {
