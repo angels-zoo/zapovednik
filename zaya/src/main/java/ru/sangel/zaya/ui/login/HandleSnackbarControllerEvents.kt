@@ -14,7 +14,7 @@ fun HandleSnackbarControllerEvents(snackbarHostState: SnackbarHostState) {
     val scope = rememberCoroutineScope()
     ObserveAsEvents(
         flow = SnackbarController.events,
-        keyToRelaunchCollection1 = snackbarHostState
+        keyToRelaunchCollection = snackbarHostState
     ) { event ->
         scope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()

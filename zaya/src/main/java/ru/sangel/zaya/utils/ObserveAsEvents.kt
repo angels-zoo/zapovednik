@@ -12,11 +12,11 @@ import kotlinx.coroutines.withContext
 @Composable
 fun <T> ObserveAsEvents(
     flow: Flow<T>,
-    keyToRelaunchCollection1: Any?,
+    keyToRelaunchCollection: Any?,
     onEvent: (T) -> Unit
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
-    LaunchedEffect(lifecycleOwner.lifecycle, keyToRelaunchCollection1, flow) {
+    LaunchedEffect(lifecycleOwner.lifecycle, keyToRelaunchCollection, flow) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             withContext(Dispatchers.Main.immediate) {
                 flow.collect(onEvent)
