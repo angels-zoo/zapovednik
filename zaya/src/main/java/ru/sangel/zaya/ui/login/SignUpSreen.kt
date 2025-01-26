@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -44,7 +45,6 @@ import ru.sangel.zaya.ui.components.PhotoPlaceholder
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
 import ru.sangel.zaya.ui.components.sign_up.consentAnnotatedText
-import ru.sangel.zaya.ui.components.sign_up.consentText
 import ru.sangel.zaya.ui.components.sign_up.errorText
 import ru.sangel.zaya.ui.components.sign_up.isFieldError
 import ru.sangel.zaya.ui.components.sign_up.keyboardOptionForPersonalField
@@ -156,7 +156,7 @@ fun SignUpScreen(
                         }
                     ),
                     style = SangelTheme.textStyles.forComments,
-                    color = SangelTheme.colors.majorBlack
+                    color = Color.Black
                 )
             }
         }

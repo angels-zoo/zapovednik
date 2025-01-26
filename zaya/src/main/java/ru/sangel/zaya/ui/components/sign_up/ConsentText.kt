@@ -12,13 +12,6 @@ import androidx.compose.ui.text.withLink
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
 
-@Composable
-fun Consent.consentText(): String = when (this.consentType) {
-    Consent.ConsentType.USER_AGREEMENT -> stringResource(id = R.string.user_agreement)
-    Consent.ConsentType.PERSONAL_DATA -> stringResource(id = R.string.personal_data)
-    Consent.ConsentType.RULES_OF_DEVICE_USE -> stringResource(id = R.string.rules_of_device)
-}
-
 private const val TAG = "ConsentText"
 
 @Composable
