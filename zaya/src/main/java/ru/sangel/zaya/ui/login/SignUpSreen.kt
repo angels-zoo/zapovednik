@@ -32,11 +32,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.arkivanov.decompose.router.slot.ChildSlot
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
+import ru.sangel.zaya.presentation.components.login.signUp.consents.ConsentTextComponent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
 import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
@@ -142,17 +144,7 @@ fun SignUpScreen(
                 Text(
                     text = consent.consentAnnotatedText(
                         onClick = {
-                            when (consent.consentType) {
-                                Consent.ConsentType.USER_AGREEMENT -> {
-
-                                }
-                                Consent.ConsentType.PERSONAL_DATA -> {
-
-                                }
-                                Consent.ConsentType.RULES_OF_DEVICE_USE -> {
-
-                                }
-                            }
+                            component.onConsentLinkClick(consent)
                         }
                     ),
                     style = SangelTheme.textStyles.forComments,
@@ -177,6 +169,10 @@ fun SignUpScreen(
             )
         }
     }
+    val dialogSlot by component.consentTextWindowSlot.subscribeAsState()
+    dialogSlot.child?.instance?.also {
+        ConsentScreen(it)
+    }
 }
 
 @Preview(device = "id:pixel_8")
@@ -189,28 +185,20 @@ fun SignUpScreen(
 private fun PreviewSignUpScreen() {
     SangelTheme {
         SignUpScreen(
-            object : SignUpComponent {
-                override val model: Value<ModelSignUp>
-                    get() = MutableValue(ModelSignUp.init("+719238392312"))
-
-                override fun changePersonalInfoText(personalInfo: PersonalInfo) {
-                    TODO("Not yet implemented")
-                }
-
-                override fun changePhoto(isPhotoLoaded: Boolean) {
-                    TODO("Not yet implemented")
-                }
-
-                override fun signUp() {
-                    TODO("Not yet implemented")
-                }
-
-                override fun onBack() {
-                    TODO("Not yet implemented")
-                }
-
-                override fun onConsentBoxClick(consent: Consent) {}
-            },
+            component = PreviewSignUpComponent()
         )
     }
+}
+
+private class PreviewSignUpComponent : SignUpComponent {
+    override val model = MutableValue(ModelSignUp.init("+719238392312"))
+    override val consentTextWindowSlot
+            : Value<ChildSlot<Unit, ConsentTextComponent>> = MutableValue(ChildSlot())
+
+    override fun changePersonalInfoText(personalInfo: PersonalInfo) {}
+    override fun changePhoto(isPhotoLoaded: Boolean) {}
+    override fun signUp() {}
+    override fun onBack() {}
+    override fun onConsentBoxClick(consent: Consent) {}
+    override fun onConsentLinkClick(consent: Consent) {}
 }
