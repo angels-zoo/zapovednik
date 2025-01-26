@@ -43,6 +43,7 @@ import ru.sangel.zaya.ui.components.ConsentCheckBox
 import ru.sangel.zaya.ui.components.PhotoPlaceholder
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
+import ru.sangel.zaya.ui.components.sign_up.consentAnnotatedText
 import ru.sangel.zaya.ui.components.sign_up.consentText
 import ru.sangel.zaya.ui.components.sign_up.errorText
 import ru.sangel.zaya.ui.components.sign_up.isFieldError
@@ -139,7 +140,21 @@ fun SignUpScreen(
                     }
                 )
                 Text(
-                    text = consent.consentText(),
+                    text = consent.consentAnnotatedText(
+                        onClick = {
+                            when (consent.consentType) {
+                                Consent.ConsentType.USER_AGREEMENT -> {
+
+                                }
+                                Consent.ConsentType.PERSONAL_DATA -> {
+
+                                }
+                                Consent.ConsentType.RULES_OF_DEVICE_USE -> {
+
+                                }
+                            }
+                        }
+                    ),
                     style = SangelTheme.textStyles.forComments,
                     color = SangelTheme.colors.majorBlack
                 )
