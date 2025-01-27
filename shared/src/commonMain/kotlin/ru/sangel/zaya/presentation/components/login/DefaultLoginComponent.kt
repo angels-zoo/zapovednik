@@ -102,10 +102,6 @@ class DefaultLoginComponent(
             }
         )
 
-    override fun onException(error: String?) {
-        // TODO("Not yet implemented")
-    }
-
     override fun onBack() {
         navigation.pop()
     }

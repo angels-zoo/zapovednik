@@ -66,6 +66,7 @@ android {
         implementation(libs.decompose)
         implementation(libs.decompose.extensions.compose)
         implementation(libs.lottie.compose)
+        implementation(libs.coil.compose)
 
         implementation(libs.koin.core)
         implementation(libs.koin.androidx.compose)

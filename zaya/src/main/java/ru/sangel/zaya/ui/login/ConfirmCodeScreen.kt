@@ -38,6 +38,7 @@ import com.arkivanov.decompose.value.Value
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent
+import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.ui.components.CodeField
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 
@@ -94,7 +95,7 @@ fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
                 value = model.code,
                 length = ConfirmCodeComponent.Model.CODE_LENGTH,
                 onValueChange = component::onCodeChanges,
-                hasError = model.hasError
+                state = model.state
             )
             Text(
                 text = buildAnnotatedString {
@@ -132,7 +133,7 @@ fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
             )
         }
         SangelButtonWideGreen(
-            enabled = model.isCodeValid,
+            enabled = model.isCodeValid && model.state !is States.Loading,
             onClick = component::enter,
             content = {
                 Text(

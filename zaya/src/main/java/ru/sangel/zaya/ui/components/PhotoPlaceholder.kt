@@ -2,7 +2,6 @@ package ru.sangel.zaya.ui.components
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +11,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,9 +29,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import coil3.ImageLoader
+import coil3.compose.AsyncImage
+import coil3.compose.SubcomposeAsyncImage
+import coil3.request.crossfade
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
-import ru.sangel.zaya.utils.loadImageBitmapFromFile
+import ru.sangel.zaya.utils.getImageFilePath
 import ru.sangel.zaya.utils.saveImageFromUri
 
 @Composable
@@ -39,7 +43,7 @@ fun PhotoPlaceholder(
     onSaveBitmap: () -> Unit
 ) {
     val context = LocalContext.current
-    var imageBitmap by remember { mutableStateOf<ImageBitmap?>(null) }
+    var imageFilePath by remember { mutableStateOf<String?>(null) }
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent(),
         onResult = { uri ->
@@ -51,25 +55,25 @@ fun PhotoPlaceholder(
             )
 
             if (isSaveSuccessful) {
-                imageBitmap = loadImageBitmapFromFile(context)
+                imageFilePath = getImageFilePath(context)
                 onSaveBitmap()
             }
         }
     )
-    LaunchedEffect(imageBitmap) {
-        imageBitmap = loadImageBitmapFromFile(context)
+    LaunchedEffect(imageFilePath) {
+        imageFilePath = getImageFilePath(context)
     }
 
     PhotoPlaceholderBox(
         onClick = { galleryLauncher.launch("image/*") },
-        imageBitmap = imageBitmap
+        imageFilePath = imageFilePath
     )
 }
 
 @Composable
 private fun PhotoPlaceholderBox(
     onClick: () -> Unit,
-    imageBitmap: ImageBitmap?
+    imageFilePath: String?
 ) {
     val figmaPlaceholderHeight = 268.0f
     val figmaPlaceholderWidth = 240.0f
@@ -86,11 +90,15 @@ private fun PhotoPlaceholderBox(
             )
             .clickable(onClick = onClick)
     ) {
-        if (imageBitmap != null) {
-            Image(
-                bitmap = imageBitmap,
+        if (imageFilePath != null) {
+            SubcomposeAsyncImage(
+                model = imageFilePath,
                 contentDescription = "User Profile Picture",
                 contentScale = ContentScale.Crop,
+                imageLoader = ImageLoader.Builder(context = LocalContext.current)
+                    .crossfade(true)
+                    .build(),
+                loading = { CircularProgressIndicator() },
                 modifier = Modifier.fillMaxSize()
             )
         } else {

@@ -49,6 +49,7 @@ jetbrainsKotlinJvm = "1.9.23"
 coreKtx = "1.13.1"
 junit = "4.13.2"
 appcompat = "1.7.0"
+coil = "3.0.4"
 
 
 [libraries]
@@ -89,6 +90,7 @@ ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx
 ktorfit-lib = { module = "de.jensklingenberg.ktorfit:ktorfit-lib", version.ref = "ktorfitLib" }
 logback-core = { module = "ch.qos.logback:logback-core", version.ref = "logbackCore" }
 lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieComposeVersion" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose-core", version.ref = "coil" }
 maps-mobile = { module = "com.yandex.android:maps.mobile", version.ref = "mapsMobile" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockitoCore" }
 mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockitoKotlin" }

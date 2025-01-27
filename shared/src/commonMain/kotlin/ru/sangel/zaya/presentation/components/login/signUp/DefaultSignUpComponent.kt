@@ -97,6 +97,4 @@ class DefaultSignUpComponent(
     override fun changePhoto(isPhotoLoaded: Boolean) {
         _model.update { it.copy(isPhotoLoaded = isPhotoLoaded) }
     }
-
-    override fun onException(error: String?) {}
 }
