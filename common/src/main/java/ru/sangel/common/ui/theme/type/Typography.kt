@@ -26,7 +26,7 @@ object FigmaTextStyles {
     )
     val for_comments = TextStyle(
         fontSize = 14.sp,
-        fontWeight = FontWeight.Thin,
+        fontWeight = FontWeight.Normal,
         color = FigmaColors.major_black
     )
 }

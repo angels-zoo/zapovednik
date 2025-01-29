@@ -1,12 +1,19 @@
 package ru.sangel.zaya.presentation.components.login.signUp
 
 import com.arkivanov.decompose.ComponentContext
+import com.arkivanov.decompose.router.slot.ChildSlot
+import com.arkivanov.decompose.router.slot.SlotNavigation
+import com.arkivanov.decompose.router.slot.activate
+import com.arkivanov.decompose.router.slot.childSlot
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
+import kotlinx.serialization.Serializable
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
+import ru.sangel.zaya.presentation.components.login.signUp.consents.ConsentTextComponent
+import ru.sangel.zaya.presentation.components.login.signUp.consents.DefaultConsentTextComponent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
 import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
@@ -25,6 +32,18 @@ class DefaultSignUpComponent(
 
     private val _model = MutableValue(ModelSignUp.init(phoneNumber))
     override val model: Value<ModelSignUp> = _model
+
+    private val slotNavigation = SlotNavigation<SignUpConfig>()
+    override val consentTextWindowSlot: Value<ChildSlot<*, ConsentTextComponent>> = childSlot(
+        source = slotNavigation,
+        serializer = SignUpConfig.serializer(), // Or null to disable navigation state saving
+        handleBackButton = true, // Close the dialog on back button press
+    ) { config, childComponentContext ->
+        DefaultConsentTextComponent(
+            consentType = config.consentType,
+            componentContext = childComponentContext
+        )
+    }
 
     override fun changePersonalInfoText(personalInfo: PersonalInfo) {
         _model.update { model ->
@@ -94,7 +113,16 @@ class DefaultSignUpComponent(
         }
     }
 
+    override fun onConsentLinkClick(consent: Consent) {
+        slotNavigation.activate(SignUpConfig(consent.consentType))
+    }
+
     override fun changePhoto(isPhotoLoaded: Boolean) {
         _model.update { it.copy(isPhotoLoaded = isPhotoLoaded) }
     }
+
+    @Serializable
+    data class SignUpConfig(
+        val consentType: Consent.ConsentType
+    )
 }
