@@ -28,10 +28,13 @@ class AuthRepositoryImpl(
         authSource.authPhone(phone)
     }
 
-    override suspend fun checkCode(phone: String, code: String): Boolean {
-        val response = authSource.checkCode(phone, code)
-
-        return response.is_authorized
+    override suspend fun checkCode(phone: String, code: String): Result<Boolean> {
+        return try {
+            val response = authSource.checkCode(phone, code)
+            Result.success(response.is_authorized)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
     override suspend fun uploadPhoto(image: String): UUID {

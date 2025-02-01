@@ -7,7 +7,7 @@ interface AuthRepository {
 
     suspend fun authPhone(phone: String)
 
-    suspend fun checkCode(phone: String, code: String): Boolean
+    suspend fun checkCode(phone: String, code: String): Result<Boolean>
 
     suspend fun uploadPhoto(image: String): UUID
 

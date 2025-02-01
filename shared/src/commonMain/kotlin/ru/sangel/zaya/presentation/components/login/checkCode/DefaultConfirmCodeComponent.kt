@@ -47,9 +47,18 @@ class DefaultConfirmCodeComponent(
         if (_model.value.isCodeValid) {
             _model.update { it.copy(state = States.Loading) }
             coroutineScope.launchWithExceptionHandler {
-                val isSignedUp = isAuthorized()
-                if (isSignedUp) onCodeCorrectAndUserSignedUp()
-                else onCodeCorrectAndUserNotSignedUp(phoneNumber)
+                val result = isAuthorized()
+                result.fold(
+                    onSuccess = { isSignedUp ->
+                        if (isSignedUp) onCodeCorrectAndUserSignedUp()
+                        else onCodeCorrectAndUserNotSignedUp(phoneNumber)
+                    },
+                    onFailure = { error ->
+                        _model.update {
+                            it.copy(state = States.Error(error.message ?: "Auth error"))
+                        }
+                    }
+                )
             }
         }
     }
@@ -66,7 +75,7 @@ class DefaultConfirmCodeComponent(
         }
     }
 
-    private suspend fun isAuthorized(): Boolean {
+    private suspend fun isAuthorized(): Result<Boolean> {
         val code = _model.value.code
         return authRepository.checkCode(phoneNumber, code)
     }
