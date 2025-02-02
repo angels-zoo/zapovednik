@@ -58,16 +58,25 @@ class DefaultSignUpComponent(
 
             if (Validator.isValidEmail(_model.value.email.text)) {
                 try {
-                    val registration = authRepository.registration(
+                    val result = authRepository.registration(
                         email = model.value.email.text,
                         name = model.value.firstName.text,
                         surname = model.value.firstName.text,
                         patronymic = model.value.middleName.text,
                         phone = model.value.phone.text
                     )
-                    if (registration.accessToken != null && registration.refreshToken != null) {
-                        toMain()
-                    }
+                    result.fold(
+                        onSuccess = { registration ->
+                            if (registration.accessToken != null && registration.refreshToken != null) {
+                                toMain()
+                            } else {
+                                _model.update { it.copy(state = States.Error("Tokens are missing")) }
+                            }
+                        },
+                        onFailure = { error ->
+                            _model.update { it.copy(state = States.Error("Registration error: ${error.message}")) }
+                        }
+                    )
                 } catch (e: Exception) {
                     _model.update { it.copy(state = States.Error("Registration error")) }
                 }

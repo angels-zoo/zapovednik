@@ -24,8 +24,13 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun authPhone(phone: String) {
-        authSource.authPhone(phone)
+    override suspend fun authPhone(phone: String) : Result<Unit> {
+        return try {
+            authSource.authPhone(phone)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
     override suspend fun checkCode(phone: String, code: String): Result<Boolean> {
@@ -37,9 +42,13 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun uploadPhoto(image: String): UUID {
-        val response = authSource.uploadPhoto(image)
-        return UUID.fromString(response.photoId)
+    override suspend fun uploadPhoto(image: String): Result<UUID> {
+        return try {
+            val response = authSource.uploadPhoto(image)
+            Result.success(UUID.fromString(response.photoId))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
     override suspend fun registration(
@@ -48,41 +57,54 @@ class AuthRepositoryImpl(
         patronymic: String?,
         phone: String,
         email: String?,
-    ): AuthTokens {
-        val response = authSource.registration(
-            name,
-            surname,
-            patronymic,
-            phone,
-            email,
-        )
+    ): Result<AuthTokens> {
+        return try {
+            val response = authSource.registration(
+                name,
+                surname,
+                patronymic,
+                phone,
+                email,
+            )
 
-        val accessToken = response.accessToken ?: throw AuthException()
-        val refreshToken = response.refreshToken ?: throw AuthException()
+            val accessToken = response.accessToken ?: throw AuthException()
+            val refreshToken = response.refreshToken ?: throw AuthException()
 
-        val tokens = AuthTokens(accessToken, refreshToken)
+            val tokens = AuthTokens(accessToken, refreshToken)
 
-        saveLoginData(tokens)
+            saveLoginData(tokens)
 
-        return tokens
+            Result.success(tokens)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
-    override suspend fun updateCode(phone: String) {
-        authSource.updateCode(phone)
+    override suspend fun updateCode(phone: String) : Result<Unit> {
+        return try {
+            authSource.updateCode(phone)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
-    override suspend fun getAccessToken(): AuthTokens {
-        val refreshToken = appPrefs.getValue(AppPrefs.REFRESH_TOKEN, null).first()
-            ?: throw TokenNotFoundException()
-        val response = authSource.getAccessToken(refreshToken)
+    override suspend fun getAccessToken(): Result<AuthTokens> {
+        return try {
+            val refreshToken = appPrefs.getValue(AppPrefs.REFRESH_TOKEN, null).first()
+                ?: throw TokenNotFoundException()
+            val response = authSource.getAccessToken(refreshToken)
 
-        val accessToken = response.accessToken ?: throw TokenExpiredException()
-        val newRefreshToken = response.refreshToken ?: throw TokenExpiredException()
+            val accessToken = response.accessToken ?: throw TokenExpiredException()
+            val newRefreshToken = response.refreshToken ?: throw TokenExpiredException()
 
-        val tokens = AuthTokens(accessToken, newRefreshToken)
+            val tokens = AuthTokens(accessToken, newRefreshToken)
 
-        saveLoginData(tokens)
+            saveLoginData(tokens)
 
-        return tokens
+            Result.success(tokens)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 }
