@@ -5,11 +5,11 @@ import java.util.UUID
 
 interface AuthRepository {
 
-    suspend fun authPhone(phone: String)
+    suspend fun authPhone(phone: String) : Result<Unit>
 
-    suspend fun checkCode(phone: String, code: String): Boolean
+    suspend fun checkCode(phone: String, code: String): Result<Boolean>
 
-    suspend fun uploadPhoto(image: String): UUID
+    suspend fun uploadPhoto(image: String): Result<UUID>
 
     suspend fun registration(
         name: String,
@@ -17,9 +17,9 @@ interface AuthRepository {
         patronymic: String?,
         phone: String,
         email: String?,
-    ): AuthTokens
+    ): Result<AuthTokens>
 
-    suspend fun updateCode(phone: String)
+    suspend fun updateCode(phone: String) : Result<Unit>
 
-    suspend fun getAccessToken(): AuthTokens
+    suspend fun getAccessToken(): Result<AuthTokens>
 }

@@ -29,7 +29,8 @@ fun SangelTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
-    errorText: String? = null
+    errorText: String? = null,
+    enabled: Boolean = true
 ) {
     Column {
         OutlinedTextField(
@@ -47,7 +48,9 @@ fun SangelTextField(
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
             visualTransformation = visualTransformation,
-            isError = isError
+            isError = isError,
+            enabled = enabled,
+            readOnly = !enabled
         )
         AnimatedVisibility(visible = errorText != null) {
             Text(

@@ -122,7 +122,8 @@ fun SignUpScreen(
                 isError = field.isFieldError(),
                 keyboardOptions = field.keyboardOptionForPersonalField(),
                 keyboardActions = keyboardActions,
-                errorText = field.errorText()
+                errorText = field.errorText(),
+                enabled = field.infoType != PersonalInfo.InfoType.PHONE
             )
         }
         items(
