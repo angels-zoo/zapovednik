@@ -8,7 +8,7 @@ interface ContactsRepository {
 
     suspend fun getContacts(): List<ContactUiEntity>
 
-    suspend fun addFavorite(contactUiEntity: ContactUiEntity)
+    suspend fun addFavorite(contactUiEntity: ContactUiEntity, accessToken: String) : Result<Unit>
 
-    suspend fun deleteFavorite(contactUiEntity: ContactUiEntity)
+    suspend fun deleteFavorite(contactUiEntity: ContactUiEntity, accessToken: String) : Result<Unit>
 }
