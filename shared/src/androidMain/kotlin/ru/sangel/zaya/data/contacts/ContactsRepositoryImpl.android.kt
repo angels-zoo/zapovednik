@@ -62,13 +62,29 @@ actual class ContactsRepositoryImpl(
         return out
     }
 
-    override suspend fun addFavorite(contactUiEntity: ContactUiEntity) {
-        contactsDao.addFavContact(contactUiEntity.toDbEntity())
-        favoritesSource.addFavorite(contactUiEntity.phoneNumber)
+    override suspend fun addFavorite(
+        contactUiEntity: ContactUiEntity,
+        accessToken: String
+    ) : Result<Unit>{
+        return try {
+            contactsDao.addFavContact(contactUiEntity.toDbEntity())
+            favoritesSource.addFavorite(contactUiEntity.phoneNumber, contactUiEntity.name, accessToken)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
-    override suspend fun deleteFavorite(contactUiEntity: ContactUiEntity) {
-        contactsDao.deleteFavContact(contactUiEntity.toDbEntity())
-        favoritesSource.delteFavorite(contactUiEntity.phoneNumber)
+    override suspend fun deleteFavorite(
+        contactUiEntity: ContactUiEntity,
+        accessToken: String
+    ) : Result<Unit> {
+        return try {
+            contactsDao.deleteFavContact(contactUiEntity.toDbEntity())
+            favoritesSource.delteFavorite(contactUiEntity.phoneNumber, accessToken)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 }

@@ -36,6 +36,11 @@ class AuthRepositoryImpl(
     override suspend fun checkCode(phone: String, code: String): Result<Boolean> {
         return try {
             val response = authSource.checkCode(phone, code)
+            if (response.is_authorized) {
+                val accessToken = response.accessToken ?: throw AuthException()
+                val refreshToken = response.refreshToken ?: throw AuthException()
+                saveLoginData(AuthTokens(accessToken, refreshToken))
+            }
             Result.success(response.is_authorized)
         } catch (e: Exception) {
             Result.failure(e)

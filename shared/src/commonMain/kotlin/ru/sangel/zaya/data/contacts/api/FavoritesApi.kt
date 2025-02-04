@@ -1,18 +1,20 @@
 package ru.sangel.zaya.data.contacts.api
 
 import de.jensklingenberg.ktorfit.http.Body
+import de.jensklingenberg.ktorfit.http.DELETE
 import de.jensklingenberg.ktorfit.http.POST
 import io.ktor.client.statement.HttpResponse
-import ru.sangel.zaya.data.contacts.entities.FavoriteRequestEntity
+import ru.sangel.zaya.data.contacts.entities.AddFavoriteRequestEntity
+import ru.sangel.zaya.data.contacts.entities.DeleteFavoriteRequestEntity
 
 interface FavoritesApi {
-    @POST("/api/favorites/add")
+    @POST("/settings/add_favourite_contact")
     suspend fun addFavorite(
-        @Body favoriteRequestEntity: FavoriteRequestEntity,
+        @Body addFavoriteRequestEntity: AddFavoriteRequestEntity,
     ) : HttpResponse
 
-    @POST("/api/favotites/delete")
+    @POST("/settings/del_favourite_contact")
     suspend fun deleteContact(
-        @Body favoriteRequestEntity: FavoriteRequestEntity,
+        @Body deleteFavoriteRequestEntity: DeleteFavoriteRequestEntity,
     ): HttpResponse
 }

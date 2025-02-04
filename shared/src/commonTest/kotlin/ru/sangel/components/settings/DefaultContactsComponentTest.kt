@@ -23,6 +23,7 @@ import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.device.DeviceRepository
+import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.data.users.UsersRepository
 import ru.sangel.zaya.presentation.components.main.device.DefaultDeviceComponent
 import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactUiEntity
@@ -34,6 +35,8 @@ import kotlin.test.assertEquals
 class DefaultContactsComponentTest {
     private val contactsRepository: ContactsRepository = mock()
 
+    private val appPrefs: AppPrefs = mock()
+
     private val componentContext: ComponentContext = DefaultComponentContext(LifecycleRegistry())
 
     private fun buildTestComponent(
@@ -41,7 +44,8 @@ class DefaultContactsComponentTest {
     ) = DefaultContactsComponent(
         componentContext = componentContext,
         contactsRepository = contactsRepository,
-        coroutineContext
+        coroutineContext = coroutineContext,
+        appPrefs = appPrefs
     )
 
     @Before
@@ -86,6 +90,7 @@ class DefaultContactsComponentTest {
 
     @Test
     fun `WHEN addContact THEN check model`() = runTest {
+        whenever(appPrefs.getValue(AppPrefs.ACCESS_TOKEN, null)).thenReturn(flowOf("access_token"))
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
         val contact = ContactUiEntity(
@@ -96,11 +101,12 @@ class DefaultContactsComponentTest {
         )
         component.addContact(contact)
         advanceUntilIdle()
-        verify(contactsRepository).addFavorite(contact)
+        verify(contactsRepository).addFavorite( contact, "access_token")
     }
 
     @Test
     fun `WHEN deleteContact THEN check model`() = runTest{
+        whenever(appPrefs.getValue(AppPrefs.ACCESS_TOKEN, null)).thenReturn(flowOf("access_token"))
         val dispatcher = StandardTestDispatcher(testScheduler)
         val component = buildTestComponent(dispatcher)
         val contact = ContactUiEntity(
@@ -111,7 +117,7 @@ class DefaultContactsComponentTest {
         )
         component.deleteContact(contact)
         advanceUntilIdle()
-        verify(contactsRepository).deleteFavorite(contact)
+        verify(contactsRepository).deleteFavorite(contact, "access_token")
     }
 
 }

@@ -73,6 +73,7 @@ class DefaultSettingsComponent(
         DefaultContactsComponent(
             componentContext,
             contactsRepository,
+            appPrefs
         )
 
     private fun privacyComponent(componentContext: ComponentContext) =
