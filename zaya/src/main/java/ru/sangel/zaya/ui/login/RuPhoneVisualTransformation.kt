@@ -10,41 +10,69 @@ class RuPhoneVisualTransformation : VisualTransformation {
 
     companion object {
         private const val INPUT = 993_219_15_13
-        private const val FORMATTED_NUMBER = "+7 (___) ___-__-__"
+        private const val FORMATTED_NUMBER = "___ ___ __ __"
     }
+
+    private val spacePositions = listOf(3, 6, 8)
+    private val maxDigits = 10  // Typically for a Russian number (after +7)
 
     override fun filter(text: AnnotatedString): TransformedText {
-        val digits = DefaultSignInComponent.NUMBERS_AFTER_COUNTRY_CODE
-        val trimmed = if (text.text.length >= digits) text.text.substring(0..<digits) else text.text
+        // 1) Keep digits only
+        val digits = text.text.filter { it.isDigit() }
 
-        var out = if (trimmed.isNotEmpty()) "+7 (" else ""
+        // 2) Truncate to maxDigits (10 here, but you can adjust as needed)
+        val truncatedDigits = digits.take(maxDigits)
 
-        for (i in trimmed.indices) {
-            out += trimmed[i]
-            if (i == 2) out += ") "
-            if (i == 5) out += "-"
-            if (i == 7) out += "-"
+        // 3) Pad the truncated digits with underscores to always display 10 characters
+        //    The user-typed digits occupy the start, the rest are underscores.
+        val paddedDigits = truncatedDigits.padEnd(maxDigits, '_')  // e.g., "12345_____" if only 5 digits typed
+
+        // 4) Insert spaces into the padded string at indices 3, 6, 8
+        val transformedTextBuilder = StringBuilder()
+        paddedDigits.forEachIndexed { index, c ->
+            if (index in spacePositions) {
+                transformedTextBuilder.append(' ')
+            }
+            transformedTextBuilder.append(c)
         }
-        return TransformedText(AnnotatedString(out), phoneNumberOffsetTranslator)
-    }
+        val transformedText = transformedTextBuilder.toString()  // e.g., "123 45_ ___ _"
 
-    private val phoneNumberOffsetTranslator = object : OffsetMapping {
+        // 5) Build the AnnotatedString
+        val out = AnnotatedString(transformedText)
 
-        override fun originalToTransformed(offset: Int): Int =
-            when (offset) {
-                0 -> 0
-                in 1..2 -> offset + 4
-                in 3..5 -> offset + 6
-                in 6..7 -> offset + 7
-                else -> offset + 8
+        // 6) Create OffsetMapping to handle cursor movement between
+        //    the original unmasked text (digits only) and the transformed text (with underscores + spaces).
+        val offsetMapping = object : OffsetMapping {
+
+            // originalToTransformed:
+            // Maps an offset in the original (0..length of typed digits) to
+            // the offset in the transformed text (with spaces).
+            override fun originalToTransformed(offset: Int): Int {
+                // offset is a position in the *original typed digits*, ignoring underscores.
+                // We add 1 for each space position that is strictly *before* this offset.
+                // For example, if offset=4, and we have a space after index=3, we add +1.
+                var transformedOffset = offset
+                spacePositions.forEach { spaceIndex ->
+                    if (offset > spaceIndex) transformedOffset++
+                }
+                // Clamp so we don’t go past the transformed text length
+                return transformedOffset.coerceAtMost(out.length)
             }
 
-        override fun transformedToOriginal(offset: Int): Int =
-            when (offset) {
-                in 0..4 -> 0
-                in 5..6 -> offset - 4
-                in 7..10 -> offset - 6
-                else -> offset - 8
+            // transformedToOriginal:
+            // Maps an offset in the transformed text (with spaces + underscores)
+            // back to the original typed digits offset (0..length of typed digits).
+            override fun transformedToOriginal(offset: Int): Int {
+                // For each space that is *before* the current transformed offset, subtract 1.
+                var originalOffset = offset
+                spacePositions.forEach { spaceIndex ->
+                    if (offset > spaceIndex) originalOffset--
+                }
+                // Clamp so we don’t go past the actual typed digits length
+                return originalOffset.coerceAtMost(truncatedDigits.length)
             }
+        }
+
+        return TransformedText(out, offsetMapping)
     }
 }

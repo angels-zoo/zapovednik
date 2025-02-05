@@ -1,7 +1,13 @@
 package ru.sangel.zaya.ui.login
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,6 +18,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -25,11 +32,12 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import ru.sangel.common.ui.theme.SangelTheme
+import ru.sangel.common.ui.theme.keyboardOpenOrOpening
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent
 import ru.sangel.zaya.presentation.components.login.signIn.SignInComponent.PhoneValidity
+import ru.sangel.zaya.ui.components.SangelBasicTextField
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
-import ru.sangel.zaya.ui.components.SangelTextField
 
 @Composable
 fun SignInScreen(component: SignInComponent) {
@@ -54,21 +62,15 @@ fun SignInScreen(component: SignInComponent) {
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
-        SangelTextField(
-            text = model.phoneTextField,
-            onTextChange = component::onPhoneFieldChange,
-            placeholderText = stringResource(id = R.string.phone),
-            isError = model.phoneValidity == PhoneValidity.Invalid,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Phone,
-                imeAction = if (model.phoneValidity == PhoneValidity.Valid) ImeAction.Done else ImeAction.Default
-            ),
+        SangelPhoneTextField(
+            value = model.phoneTextField,
+            onValueChange = component::onPhoneFieldChange,
+            phoneValidity = model.phoneValidity,
             keyboardActions = KeyboardActions(
                 onDone = {
                     component.toCheckCode()
                 }
-            ),
-            visualTransformation = RuPhoneVisualTransformation()
+            )
         )
         Column(
             verticalArrangement = Arrangement.spacedBy(

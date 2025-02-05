@@ -6,12 +6,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
@@ -40,12 +37,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.sangel.common.ui.theme.SangelTheme
+import ru.sangel.common.ui.theme.keyboardOpenOrOpening
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent
 import ru.sangel.zaya.presentation.entities.States
 
-private const val CLOSING_KEYBOARD_TARGET_HEIGHT = 0
-
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CodeField(
     value: String,
@@ -119,10 +114,8 @@ fun CodeField(
                                 )
                         ) {
                             val isNextDigit = index == value.length
-                            val keyboardOpenOrOpening =
-                                WindowInsets.imeAnimationTarget.getBottom(LocalDensity.current) != CLOSING_KEYBOARD_TARGET_HEIGHT
                             val needHighlight =
-                                isNextDigit && keyboardOpenOrOpening && isFocused
+                                isNextDigit && keyboardOpenOrOpening() && isFocused
                             val highlightColor by animateColorAsState(
                                 targetValue = if (needHighlight)
                                     SangelTheme.colors.sGreen.copy(highlightColorAlpha) else Color.Transparent,
