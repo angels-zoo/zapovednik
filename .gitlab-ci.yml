@@ -3,7 +3,6 @@ workflow:
     on_new_commit: conservative
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == 'dev'
     - if: $CI_COMMIT_BRANCH == 'master'
 
 
@@ -20,11 +19,9 @@ include:
       apk-path: $CI_PROJECT_DIR/zaya/build/outputs/apk/debug/zaya-debug.apk
       stage: build
     rules:
-      - if: $CI_COMMIT_BRANCH == 'dev'
       - if: $CI_COMMIT_BRANCH == 'master'
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release@0.3.5
     inputs:
       apk-path: $CI_PROJECT_DIR/zaya/build/outputs/apk/debug/zaya-debug.apk
     rules:
-      - if: $CI_COMMIT_BRANCH == 'dev'
       - if: $CI_COMMIT_BRANCH == 'master'
