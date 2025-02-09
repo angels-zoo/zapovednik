@@ -10,6 +10,7 @@ include:
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@0.3.5
     inputs: 
       gradle-script: testDebugUnitTest --stacktrace
+      apk-path: $CI_PROJECT_DIR/zaya/build/outputs/
       stage: test
     rules:
       - if: $CI_PIPELINE_SOURCE == "merge_request_event"
