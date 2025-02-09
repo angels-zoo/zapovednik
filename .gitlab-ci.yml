@@ -7,21 +7,21 @@ workflow:
 
 
 include: 
-  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@0.3.7
+  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@0.3.9
     inputs: 
       gradle-script: testDebugUnitTest --stacktrace
       apk-path: $CI_PROJECT_DIR/zaya/build/outputs/
       stage: test
     rules:
       - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@0.3.7
+  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@0.3.9
     inputs:
       gradle-script: assembleDebug --stacktrace
       apk-path: $CI_PROJECT_DIR/zaya/build/outputs/apk/debug/zaya-debug.apk
       stage: build
     rules:
       - if: $CI_COMMIT_BRANCH == 'master'
-  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release@0.3.7
+  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release@0.3.9
     inputs:
       apk-path: $CI_PROJECT_DIR/zaya/build/outputs/apk/debug/zaya-debug.apk
     rules:
