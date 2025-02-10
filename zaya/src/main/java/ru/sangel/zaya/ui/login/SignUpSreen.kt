@@ -25,17 +25,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.arkivanov.decompose.router.slot.ChildSlot
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.login.signUp.SignUpComponent
+import ru.sangel.zaya.presentation.components.login.signUp.consents.ConsentTextComponent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
 import ru.sangel.zaya.presentation.components.login.signUp.entities.PersonalInfo
@@ -43,7 +46,7 @@ import ru.sangel.zaya.ui.components.ConsentCheckBox
 import ru.sangel.zaya.ui.components.PhotoPlaceholder
 import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 import ru.sangel.zaya.ui.components.SangelTextField
-import ru.sangel.zaya.ui.components.sign_up.consentText
+import ru.sangel.zaya.ui.components.sign_up.consentAnnotatedText
 import ru.sangel.zaya.ui.components.sign_up.errorText
 import ru.sangel.zaya.ui.components.sign_up.isFieldError
 import ru.sangel.zaya.ui.components.sign_up.keyboardOptionForPersonalField
@@ -119,7 +122,8 @@ fun SignUpScreen(
                 isError = field.isFieldError(),
                 keyboardOptions = field.keyboardOptionForPersonalField(),
                 keyboardActions = keyboardActions,
-                errorText = field.errorText()
+                errorText = field.errorText(),
+                enabled = field.infoType != PersonalInfo.InfoType.PHONE
             )
         }
         items(
@@ -139,9 +143,13 @@ fun SignUpScreen(
                     }
                 )
                 Text(
-                    text = consent.consentText(),
+                    text = consent.consentAnnotatedText(
+                        onClick = {
+                            component.onConsentLinkClick(consent)
+                        }
+                    ),
                     style = SangelTheme.textStyles.forComments,
-                    color = SangelTheme.colors.majorBlack
+                    color = Color.Black
                 )
             }
         }
@@ -162,6 +170,10 @@ fun SignUpScreen(
             )
         }
     }
+    val dialogSlot by component.consentTextWindowSlot.subscribeAsState()
+    dialogSlot.child?.instance?.also {
+        ConsentScreen(it)
+    }
 }
 
 @Preview(device = "id:pixel_8")
@@ -174,28 +186,20 @@ fun SignUpScreen(
 private fun PreviewSignUpScreen() {
     SangelTheme {
         SignUpScreen(
-            object : SignUpComponent {
-                override val model: Value<ModelSignUp>
-                    get() = MutableValue(ModelSignUp.init("+719238392312"))
-
-                override fun changePersonalInfoText(personalInfo: PersonalInfo) {
-                    TODO("Not yet implemented")
-                }
-
-                override fun changePhoto(isPhotoLoaded: Boolean) {
-                    TODO("Not yet implemented")
-                }
-
-                override fun signUp() {
-                    TODO("Not yet implemented")
-                }
-
-                override fun onBack() {
-                    TODO("Not yet implemented")
-                }
-
-                override fun onConsentBoxClick(consent: Consent) {}
-            },
+            component = PreviewSignUpComponent()
         )
     }
+}
+
+private class PreviewSignUpComponent : SignUpComponent {
+    override val model = MutableValue(ModelSignUp.init("+719238392312"))
+    override val consentTextWindowSlot
+            : Value<ChildSlot<Unit, ConsentTextComponent>> = MutableValue(ChildSlot())
+
+    override fun changePersonalInfoText(personalInfo: PersonalInfo) {}
+    override fun changePhoto(isPhotoLoaded: Boolean) {}
+    override fun signUp() {}
+    override fun onBack() {}
+    override fun onConsentBoxClick(consent: Consent) {}
+    override fun onConsentLinkClick(consent: Consent) {}
 }

@@ -51,9 +51,14 @@
     <string name="get_new_code">Получить новый код.</string>
     <string name="load_photo">Загрузить фото</string>
     <string name="explain_photo_request">Это необходимо, чтобы в случае угрозы Вас могли идентифицировать для оказания помощи.</string>
-    <string name="user_agreement">Принимаю пользовательское соглашение</string>
     <string name="personal_data">Согласен на обработку персональных данных</string>
-    <string name="rules_of_device">Ознакомлен с правилами пользования устройством</string>
     <string name="name_error_text">Используйте кириллицу (А-Я)</string>
     <string name="email_error_text">"Формат электронной почты — example@sangel.com "</string>
+
+    <string name="user_agreement_title">Пользовательское соглашение</string>
+    <string name="user_agreement">Полный текст пользовательского соглашения: TODO()</string>
+
+    <string name="rules_of_device_title">Правила пользования устройством</string>
+    <string name="rules_of_device">Полный текст правил пользования устройством: TODO()</string>
+
 </resources>

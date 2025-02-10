@@ -123,7 +123,7 @@ class DefaultSignUpComponentTest {
                 patronymic = "",
                 phone = ""
             )
-        ).thenReturn(mockAuthTokens)
+        ).thenReturn(Result.success(mockAuthTokens))
 
 
         component.signUp()
