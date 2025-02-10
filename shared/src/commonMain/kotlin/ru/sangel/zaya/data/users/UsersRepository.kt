@@ -1,8 +1,6 @@
 package ru.sangel.zaya.data.users
 
 import kotlinx.coroutines.flow.Flow
-import ru.sangel.zaya.data.entities.VisibilityType
-import ru.sangel.zaya.data.users.entities.UserEntity
 
 interface UsersRepository {
     val nearUsers: Flow<List<ru.sangel.zaya.data.entities.UserEntity>>
@@ -21,17 +19,14 @@ interface UsersRepository {
     suspend fun editAccount(
         name: String?,
         surname: String?,
-        patronymic: String?,
-        accessToken: String
+        patronymic: String?
     ) : Result<Unit>
 
     suspend fun editPhoto(
-        photo: String,
-        accessToken: String
+        photo: String
     ): Result<Unit>
 
     suspend fun setVisibilityType(
-        visibilityType: VisibilityType,
-        accessToken: String
+        visibilityType: String
     ): Result<Unit>
 }

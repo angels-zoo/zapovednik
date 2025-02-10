@@ -1,7 +1,6 @@
 package ru.sangel.zaya.data.users
 
 import ru.sangel.zaya.data.entities.UserEntity
-import ru.sangel.zaya.data.entities.VisibilityType
 
 
 interface UsersSource {
@@ -18,17 +17,14 @@ interface UsersSource {
     suspend fun editAccount(
         name: String?,
         surname: String?,
-        patronymic: String?,
-        accessToken: String
+        patronymic: String?
     )
 
     suspend fun editPhoto(
-        photo: String,
-        accessToken: String
+        photo: String
     )
 
     suspend fun setVisibilityType(
-        visibilityType: VisibilityType,
-        accessToken: String
+        visibilityType: String
     )
 }

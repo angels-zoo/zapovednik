@@ -1,8 +1,6 @@
 package ru.sangel.zaya.data.users
 
 import ru.sangel.zaya.data.entities.UserEntity
-import ru.sangel.zaya.data.entities.VisibilityType
-import ru.sangel.zaya.data.users.entities.NearUserEntity
 
 class StubUsersSource : UsersSource {
     override suspend fun getNearUsers(): List<UserEntity> = emptyList()
@@ -14,12 +12,11 @@ class StubUsersSource : UsersSource {
     override suspend fun editAccount(
         name: String?,
         surname: String?,
-        patronymic: String?,
-        accessToken: String
+        patronymic: String?
     ) {}
 
-    override suspend fun editPhoto(photo: String, accessToken: String) {}
+    override suspend fun editPhoto(photo: String) {}
 
-    override suspend fun setVisibilityType(visibilityType: VisibilityType, accessToken: String) {}
+    override suspend fun setVisibilityType(visibilityType: String) {}
 
 }

@@ -7,6 +7,4 @@ import kotlinx.serialization.Serializable
 data class DeleteFavoriteRequestEntity(
     @SerialName("phone")
     val phone: String,
-    @SerialName("access_token")
-    val accessToken: String,
 )

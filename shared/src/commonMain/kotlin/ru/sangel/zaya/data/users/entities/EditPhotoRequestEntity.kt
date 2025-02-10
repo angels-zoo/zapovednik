@@ -7,6 +7,4 @@ import kotlinx.serialization.Serializable
 data class EditPhotoRequestEntity(
     @SerialName("photo")
     val photo: String,
-    @SerialName("access_token")
-    val accessToken: String,
 )

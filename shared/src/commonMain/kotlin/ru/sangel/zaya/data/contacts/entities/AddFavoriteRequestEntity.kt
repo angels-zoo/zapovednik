@@ -9,6 +9,4 @@ data class AddFavoriteRequestEntity(
     val phone: String,
     @SerialName("name")
     val name: String,
-    @SerialName("access_token")
-    val accessToken: String,
 )

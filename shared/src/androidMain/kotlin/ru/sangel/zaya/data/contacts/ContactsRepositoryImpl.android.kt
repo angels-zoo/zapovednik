@@ -68,7 +68,7 @@ actual class ContactsRepositoryImpl(
     ) : Result<Unit>{
         return try {
             contactsDao.addFavContact(contactUiEntity.toDbEntity())
-            favoritesSource.addFavorite(contactUiEntity.phoneNumber, contactUiEntity.name, accessToken)
+            favoritesSource.addFavorite(contactUiEntity.phoneNumber, contactUiEntity.name)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
@@ -81,7 +81,7 @@ actual class ContactsRepositoryImpl(
     ) : Result<Unit> {
         return try {
             contactsDao.deleteFavContact(contactUiEntity.toDbEntity())
-            favoritesSource.delteFavorite(contactUiEntity.phoneNumber, accessToken)
+            favoritesSource.delteFavorite(contactUiEntity.phoneNumber)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
