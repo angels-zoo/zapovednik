@@ -11,6 +11,4 @@ data class EditAccountRequestEntity(
     val surname: String?,
     @SerialName("patronymic")
     val patronymic: String?,
-    @SerialName("access_token")
-    val accessToken: String,
 )

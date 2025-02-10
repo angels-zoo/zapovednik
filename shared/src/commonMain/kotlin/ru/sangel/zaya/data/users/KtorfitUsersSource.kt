@@ -3,7 +3,6 @@ package ru.sangel.zaya.data.users
 import de.jensklingenberg.ktorfit.Ktorfit
 import ru.sangel.zaya.data.BaseKtorfitSource
 import ru.sangel.zaya.data.entities.UserEntity
-import ru.sangel.zaya.data.entities.VisibilityType
 import ru.sangel.zaya.data.map.entities.LocationEntity
 import ru.sangel.zaya.data.users.entities.EditAccountRequestEntity
 import ru.sangel.zaya.data.users.entities.EditPhotoRequestEntity
@@ -35,21 +34,19 @@ class KtorfitUsersSource(
     override suspend fun editAccount(
         name: String?,
         surname: String?,
-        patronymic: String?,
-        accessToken: String
+        patronymic: String?
     ) = wrapKtorfitExceptions {
-        userApi.editAccount(EditAccountRequestEntity(name, surname, patronymic, accessToken))
+        userApi.editAccount(EditAccountRequestEntity(name, surname, patronymic))
     } as Unit
 
     override suspend fun editPhoto(
-        photo: String,
-        accessToken: String
+        photo: String
     ) = wrapKtorfitExceptions {
-        userApi.editPhoto(EditPhotoRequestEntity(photo, accessToken))
+        userApi.editPhoto(EditPhotoRequestEntity(photo))
     } as Unit
 
-    override suspend fun setVisibilityType(visibilityType: VisibilityType, accessToken: String) =
+    override suspend fun setVisibilityType(visibilityType: String) =
         wrapKtorfitExceptions {
-            userApi.setVisibilityType(SetVisibilityTypeRequestEntity(visibilityType, accessToken))
+            userApi.setVisibilityType(SetVisibilityTypeRequestEntity(visibilityType))
         } as Unit
 }
