@@ -33,4 +33,36 @@ class UsersRepositoryImpl(
     override suspend fun getMine(): UserEntity {
         return usersSource.getMine()
     }
+
+    override suspend fun editAccount(
+        name: String?,
+        surname: String?,
+        patronymic: String?
+    ) : Result<Unit> {
+        return try {
+            usersSource.editAccount(name, surname, patronymic)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun editPhoto(photo: String): Result<Unit> {
+        return try {
+            usersSource.editPhoto(photo)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun setVisibilityType(
+        visibilityType: String) : Result<Unit> {
+        return try {
+            usersSource.setVisibilityType(visibilityType)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }

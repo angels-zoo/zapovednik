@@ -5,14 +5,18 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import ru.sangel.zaya.TokenNotFoundException
 import ru.sangel.zaya.data.contacts.ContactsRepository
+import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.presentation.components.BaseComponent
 import kotlin.coroutines.CoroutineContext
 
 class DefaultContactsComponent(
     private val componentContext: ComponentContext,
     private val contactsRepository: ContactsRepository,
+    private val appPrefs: AppPrefs,
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : ContactsComponent, BaseComponent(componentContext, coroutineContext) {
     private val _model =
@@ -68,13 +72,18 @@ class DefaultContactsComponent(
 
     override fun addContact(contact: ContactUiEntity) {
         coroutineScope.launchWithExceptionHandler {
-            contactsRepository.addFavorite(contact)
+            val accessToken = appPrefs.getValue(AppPrefs.ACCESS_TOKEN, null).first()
+                ?: throw TokenNotFoundException()
+
+            contactsRepository.addFavorite(contact, accessToken)
         }
     }
 
     override fun deleteContact(contact: ContactUiEntity) {
         coroutineScope.launchWithExceptionHandler {
-            contactsRepository.deleteFavorite(contact)
+            val accessToken = appPrefs.getValue(AppPrefs.ACCESS_TOKEN, null).first()
+                ?: throw TokenNotFoundException()
+            contactsRepository.deleteFavorite(contact, accessToken)
         }
     }
 

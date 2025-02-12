@@ -13,4 +13,18 @@ interface UsersSource {
 
 
     suspend fun getMine(): UserEntity
+
+    suspend fun editAccount(
+        name: String?,
+        surname: String?,
+        patronymic: String?
+    )
+
+    suspend fun editPhoto(
+        photo: String
+    )
+
+    suspend fun setVisibilityType(
+        visibilityType: String
+    )
 }

@@ -17,6 +17,7 @@ import ru.sangel.zaya.SETTINGS_STACK
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.messages.MessagesRepository
 import ru.sangel.zaya.data.settings.AppPrefs
+import ru.sangel.zaya.data.users.UsersRepository
 import ru.sangel.zaya.presentation.components.main.settings.about.DefaultAboutAppComponent
 import ru.sangel.zaya.presentation.components.main.settings.contacts.DefaultContactsComponent
 import ru.sangel.zaya.presentation.components.main.settings.debug.DefaultDebugComponent
@@ -30,6 +31,7 @@ class DefaultSettingsComponent(
     ComponentContext by componentContext,
     KoinComponent {
     private val contactsRepository: ContactsRepository by inject()
+    private val usersRepository: UsersRepository by inject()
     private val appPrefs: AppPrefs by inject()
     private val messagesRepository by inject<MessagesRepository>()
 
@@ -73,10 +75,11 @@ class DefaultSettingsComponent(
         DefaultContactsComponent(
             componentContext,
             contactsRepository,
+            appPrefs
         )
 
     private fun privacyComponent(componentContext: ComponentContext) =
-        DefaultPrivacyComponent(contactsRepository, appPrefs, componentContext)
+        DefaultPrivacyComponent(usersRepository, contactsRepository, appPrefs, componentContext)
 
     private fun settingsRootComponent(componentContext: ComponentContext) =
         DefaultSettingsRootComponent(
@@ -92,7 +95,7 @@ class DefaultSettingsComponent(
 
     private fun aboutAppComponent() = DefaultAboutAppComponent()
 
-    private fun profileComponent() = DefaultProfileComponent(componentContext)
+    private fun profileComponent() = DefaultProfileComponent(usersRepository, componentContext)
 
     @Serializable
     private sealed interface Config {

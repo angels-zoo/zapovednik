@@ -2,7 +2,8 @@ package ru.sangel.zaya.data.contacts.api
 
 import de.jensklingenberg.ktorfit.Ktorfit
 import ru.sangel.zaya.data.BaseKtorfitSource
-import ru.sangel.zaya.data.contacts.entities.FavoriteRequestEntity
+import ru.sangel.zaya.data.contacts.entities.AddFavoriteRequestEntity
+import ru.sangel.zaya.data.contacts.entities.DeleteFavoriteRequestEntity
 
 class KtorfitFavoritesSource(
     private val ktorfit: Ktorfit,
@@ -10,13 +11,16 @@ class KtorfitFavoritesSource(
     FavoritesSource {
     private val favoritesApi by lazy { ktorfit.createFavoritesApi() }
 
-    override suspend fun addFavorite(phone: String) =
+    override suspend fun addFavorite(
+        phone: String,
+        name: String
+    ) =
         wrapKtorfitExceptions {
-            favoritesApi.addFavorite(FavoriteRequestEntity(phone))
+            favoritesApi.addFavorite(AddFavoriteRequestEntity(phone, name))
         } as Unit
 
     override suspend fun delteFavorite(phone: String) =
         wrapKtorfitExceptions {
-            favoritesApi.deleteContact(FavoriteRequestEntity(phone))
-        }as Unit
+            favoritesApi.deleteContact(DeleteFavoriteRequestEntity(phone))
+        } as Unit
 }

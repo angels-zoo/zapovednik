@@ -1,7 +1,12 @@
 package ru.sangel.zaya.data.contacts.api
 
 interface FavoritesSource {
-    suspend fun addFavorite(phone: String)
+    suspend fun addFavorite(
+        phone: String,
+        name: String
+    )
 
-    suspend fun delteFavorite(phone: String)
+    suspend fun delteFavorite(
+        phone: String
+    )
 }
