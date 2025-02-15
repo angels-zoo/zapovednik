@@ -1,6 +1,5 @@
 package ru.sangel.zaya.presentation.components.main.settings
 
-import android.content.Context
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
@@ -8,39 +7,37 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.value.Value
+import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
-import org.koin.android.ext.android.inject
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import org.koin.java.KoinJavaComponent.inject
 import ru.sangel.zaya.SETTINGS_STACK
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.messages.MessagesRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.main.settings.about.DefaultAboutAppComponent
 import ru.sangel.zaya.presentation.components.main.settings.contacts.DefaultContactsComponent
 import ru.sangel.zaya.presentation.components.main.settings.debug.DefaultDebugComponent
 import ru.sangel.zaya.presentation.components.main.settings.privacy.DefaultPrivacyComponent
 import ru.sangel.zaya.presentation.components.main.settings.profile.DefaultProfileComponent
 import ru.sangel.zaya.presentation.components.main.settings.root.DefaultSettingsRootComponent
+import kotlin.coroutines.CoroutineContext
 
 class DefaultSettingsComponent(
     private val componentContext: ComponentContext,
-) : SettingsComponent,
-    ComponentContext by componentContext,
-    KoinComponent {
+    coroutineContext: CoroutineContext = Dispatchers.IO
+) : SettingsComponent, BaseComponent(componentContext, coroutineContext), KoinComponent {
     private val contactsRepository: ContactsRepository by inject()
     private val usersRepository: UsersRepository by inject()
     private val appPrefs: AppPrefs by inject()
     private val messagesRepository by inject<MessagesRepository>()
 
-    private val context: Context by inject(Context::class.java)
-
     private val navigation = StackNavigation<Config>()
     override val stack: Value<ChildStack<*, SettingsComponent.Child>> =
         childStack(
-            navigation,
+            source = navigation,
             serializer = Config.serializer(),
             key = SETTINGS_STACK,
             initialConfiguration = Config.Root,
@@ -55,43 +52,36 @@ class DefaultSettingsComponent(
     private fun child(
         config: Config,
         componentContext: ComponentContext,
-    ): SettingsComponent.Child =
-        when (config) {
-            is Config.Root ->
-                SettingsComponent.Child.Root(settingsRootComponent(componentContext))
+    ): SettingsComponent.Child = when (config) {
+        is Config.Root -> SettingsComponent.Child.Root(settingsRootComponent(componentContext))
+        is Config.Account -> SettingsComponent.Child.Profile(profileComponent())
+        is Config.About -> SettingsComponent.Child.About(aboutAppComponent())
+        is Config.Privacy -> SettingsComponent.Child.Privacy(privacyComponent(componentContext))
+        is Config.Contacts -> SettingsComponent.Child.Contacts(contactsComponent(componentContext))
+        is Config.Debug -> SettingsComponent.Child.Debug(debugComponent(componentContext))
+    }
 
-            is Config.Account -> SettingsComponent.Child.Account(profileComponent())
-            is Config.About -> SettingsComponent.Child.About(aboutAppComponent())
-            is Config.Privacy -> SettingsComponent.Child.Privacy(privacyComponent(componentContext))
-            is Config.Contacts ->
-                SettingsComponent.Child.Contacts(
-                    contactsComponent(componentContext),
-                )
-
-            is Config.Debug -> SettingsComponent.Child.Debug(debugComponent(componentContext))
-        }
-
-    private fun contactsComponent(componentContext: ComponentContext) =
-        DefaultContactsComponent(
-            componentContext,
-            contactsRepository,
-            appPrefs
-        )
+    private fun contactsComponent(componentContext: ComponentContext) = DefaultContactsComponent(
+        componentContext = componentContext,
+        contactsRepository = contactsRepository,
+        appPrefs = appPrefs
+    )
 
     private fun privacyComponent(componentContext: ComponentContext) =
         DefaultPrivacyComponent(usersRepository, contactsRepository, appPrefs, componentContext)
 
     private fun settingsRootComponent(componentContext: ComponentContext) =
         DefaultSettingsRootComponent(
-            componentContext,
-            { navigation.push(Config.Account) },
-            { navigation.push(Config.Privacy) },
-            { navigation.push(Config.About) },
-            { navigation.push(Config.Contacts) },
-            { navigation.push(Config.Debug) },
+            componentContext = componentContext,
+            toAccount = { navigation.push(Config.Account) },
+            toPrivacy = { navigation.push(Config.Privacy) },
+            toAbout = { navigation.push(Config.About) },
+            toContact = { navigation.push(Config.Contacts) },
+            toDebug = { navigation.push(Config.Debug) },
         )
 
-    private fun debugComponent(componentContext: ComponentContext) = DefaultDebugComponent(componentContext, messagesRepository, appPrefs)
+    private fun debugComponent(componentContext: ComponentContext) =
+        DefaultDebugComponent(componentContext, messagesRepository, appPrefs)
 
     private fun aboutAppComponent() = DefaultAboutAppComponent()
 

@@ -23,7 +23,7 @@ interface MainComponent {
 
         class AddDevice(val compmonent: ConnectDeviceComponent) : Child()
 
-        class Settings(val component: ru.sangel.zaya.presentation.components.main.settings.SettingsComponent) : Child()
+        class Settings(val component: SettingsComponent) : Child()
 
         class Map(val component: MapComponent) : Child()
     }

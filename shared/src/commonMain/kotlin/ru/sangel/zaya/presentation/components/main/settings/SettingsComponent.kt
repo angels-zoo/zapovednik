@@ -10,33 +10,33 @@ import ru.sangel.zaya.presentation.components.main.settings.profile.ProfileCompo
 import ru.sangel.zaya.presentation.components.main.settings.root.SettingsRootComponent
 
 interface SettingsComponent {
-    val stack: Value<ChildStack<*, ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child>>
+    val stack: Value<ChildStack<*, Child>>
 
     fun onBack()
 
     sealed class Child {
         class Root(
             val component: SettingsRootComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+        ) : Child()
 
-        class Account(
+        class Profile(
             val component: ProfileComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
-
-        class About(
-            val component: AboutAppComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+        ) : Child()
 
         class Privacy(
             val component: PrivacyComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+        ) : Child()
 
         class Contacts(
             val component: ContactsComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+        ) : Child()
 
         class Debug(
             val component: DebugComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+        ) : Child()
+
+        class About(
+            val component: AboutAppComponent,
+        ) : Child()
     }
 }
