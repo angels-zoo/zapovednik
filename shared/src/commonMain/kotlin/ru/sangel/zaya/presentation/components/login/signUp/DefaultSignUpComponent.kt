@@ -1,5 +1,6 @@
 package ru.sangel.zaya.presentation.components.login.signUp
 
+import android.net.Uri
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.slot.ChildSlot
 import com.arkivanov.decompose.router.slot.SlotNavigation
@@ -10,7 +11,10 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 import ru.sangel.zaya.data.auth.AuthRepository
+import ru.sangel.zaya.data.users.user_local.UserLocalRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.signUp.consents.ConsentTextComponent
 import ru.sangel.zaya.presentation.components.login.signUp.consents.DefaultConsentTextComponent
@@ -28,7 +32,9 @@ class DefaultSignUpComponent(
     private val toMain: () -> Unit,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-) : SignUpComponent, BaseComponent(componentContext, coroutineContext) {
+) : SignUpComponent, BaseComponent(componentContext, coroutineContext), KoinComponent {
+
+    private val userRepo: UserLocalRepository by inject()
 
     private val _model = MutableValue(ModelSignUp.init(phoneNumber))
     override val model: Value<ModelSignUp> = _model
@@ -109,6 +115,14 @@ class DefaultSignUpComponent(
         onBack.invoke()
     }
 
+    override fun setUserImage(uri: Uri): Boolean {
+        return userRepo.setUserImage(uri)
+    }
+
+    override suspend fun getUserImageFilePath(): String? {
+        return userRepo.getMyUser().imageFilePath
+    }
+
     override fun onConsentBoxClick(consent: Consent) {
         _model.update { model ->
             val newConsents = model.consents.toMutableList().also { list ->
@@ -126,8 +140,8 @@ class DefaultSignUpComponent(
         slotNavigation.activate(SignUpConfig(consent.consentType))
     }
 
-    override fun changePhoto(isPhotoLoaded: Boolean) {
-        _model.update { it.copy(isPhotoLoaded = isPhotoLoaded) }
+    override fun onPhotoLoaded() {
+        _model.update { it.copy(isPhotoLoaded = true) }
     }
 
     @Serializable

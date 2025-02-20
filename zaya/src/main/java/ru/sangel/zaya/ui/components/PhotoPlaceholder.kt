@@ -1,5 +1,6 @@
 package ru.sangel.zaya.ui.components
 
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.border
@@ -19,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,35 +33,34 @@ import androidx.compose.ui.unit.dp
 import coil3.ImageLoader
 import coil3.compose.SubcomposeAsyncImage
 import coil3.request.crossfade
+import kotlinx.coroutines.launch
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
-import ru.sangel.zaya.utils.getImageFilePath
-import ru.sangel.zaya.utils.saveImageFromUri
 
 @Composable
 fun PhotoPlaceholder(
-    onSaveBitmap: () -> Unit
+    onPhotoSaved: () -> Unit,
+    setUserImage: (Uri) -> Boolean,
+    getUserImageFilePath: suspend () -> String?
 ) {
-    val context = LocalContext.current
     var imageFilePath by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent(),
         onResult = { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
 
-            val isSaveSuccessful = saveImageFromUri(
-                context = context,
-                imageUri = uri
-            )
+            val isSaveSuccessful = setUserImage(uri)
 
             if (isSaveSuccessful) {
-                imageFilePath = getImageFilePath(context)
-                onSaveBitmap()
+                scope.launch {
+                    imageFilePath = getUserImageFilePath()?.also { onPhotoSaved() }
+                }
             }
         }
     )
     LaunchedEffect(imageFilePath) {
-        imageFilePath = getImageFilePath(context)
+        imageFilePath = getUserImageFilePath()
     }
 
     PhotoPlaceholderBox(

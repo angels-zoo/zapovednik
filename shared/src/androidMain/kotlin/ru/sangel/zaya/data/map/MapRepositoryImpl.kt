@@ -14,12 +14,12 @@ import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import ru.sangel.zaya.data.map.entities.LocationEntity
-import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepository
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
 class MapRepositoryImpl(
-    private val usersRepository: UsersRepository,
+    private val usersRepository: UsersRemoteRepository,
 ) : MapRepository,
     KoinComponent {
     private val _zoom = MutableStateFlow(0f)

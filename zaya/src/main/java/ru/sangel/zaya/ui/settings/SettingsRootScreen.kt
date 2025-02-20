@@ -11,6 +11,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -21,13 +22,15 @@ import androidx.compose.ui.unit.dp
 import coil3.ImageLoader
 import coil3.compose.SubcomposeAsyncImage
 import coil3.request.crossfade
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import ru.sangel.common.ui.theme.SangelTheme
-import ru.sangel.zaya.presentation.components.main.settings.root.SettingsRootComponent
-import ru.sangel.zaya.ui.components.SettingsButton
 import ru.sangel.zaya.R
+import ru.sangel.zaya.presentation.components.main.settings.root.SettingsRootComponent
 
 @Composable
 fun SettingsRootScreen(component: SettingsRootComponent) {
+    val state = component.screenState.collectAsState().value
     Column(
         verticalArrangement = Arrangement.spacedBy(
             space = 16.dp,
@@ -36,14 +39,17 @@ fun SettingsRootScreen(component: SettingsRootComponent) {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxSize().padding(24.dp)
     ) {
-        ProfileButton(
-            imageFilePath = null,
-            name = "Имя",
-            surname = "Фамилия"
-        )
-        component.items.forEach { item ->
-            SettingsButton(text = item.first, onClick = item.second)
+        when (state) {
+            SettingsRootComponent.Model.Loading -> {}
+            is SettingsRootComponent.Model.Success -> {
+                ProfileButton(
+                    imageFilePath = state.userLocal.imageFilePath,
+                    name = state.userLocal.name ?: "Имя",
+                    surname = state.userLocal.surname ?: "Фамилия"
+                )
+            }
         }
+
     }
 }
 
@@ -87,14 +93,8 @@ private fun PrevSettingsScreen() {
         Surface {
             SettingsRootScreen(
                 object : SettingsRootComponent {
-                    override val items: List<Pair<String, () -> Unit>>
-                        get() =
-                            listOf(
-                                "Аккаунт" to {},
-                                "Аккаунт" to {},
-                                "Аккаунт" to {},
-                                "Аккаунт" to {},
-                            )
+                    override val screenState: StateFlow<SettingsRootComponent.Model>
+                        get() = MutableStateFlow(SettingsRootComponent.Model.Loading)
                 },
             )
         }

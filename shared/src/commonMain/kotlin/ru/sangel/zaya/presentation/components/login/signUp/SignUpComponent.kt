@@ -1,5 +1,6 @@
 package ru.sangel.zaya.presentation.components.login.signUp
 
+import android.net.Uri
 import com.arkivanov.decompose.router.slot.ChildSlot
 import com.arkivanov.decompose.value.Value
 import ru.sangel.zaya.presentation.components.login.signUp.consents.ConsentTextComponent
@@ -15,7 +16,7 @@ interface SignUpComponent {
 
     fun changePersonalInfoText(personalInfo: PersonalInfo)
 
-    fun changePhoto(isPhotoLoaded: Boolean)
+    fun onPhotoLoaded()
 
     fun onConsentBoxClick(consent: Consent)
 
@@ -24,4 +25,8 @@ interface SignUpComponent {
     fun signUp()
 
     fun onBack()
+
+    fun setUserImage(uri: Uri): Boolean
+
+    suspend fun getUserImageFilePath(): String?
 }

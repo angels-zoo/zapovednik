@@ -5,13 +5,13 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
-import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.States
 import kotlin.coroutines.CoroutineContext
 
 class DefaultProfileComponent(
-    private val usersRepository: UsersRepository,
+    private val usersRepository: UsersRemoteRepository,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : ProfileComponent, BaseComponent(componentContext, coroutineContext) {

@@ -15,7 +15,7 @@ import org.mockito.kotlin.whenever
 import ru.sangel.zaya.ShowLocationTo
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.settings.AppPrefs
-import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactUiEntity
 import ru.sangel.zaya.presentation.components.main.settings.privacy.DefaultPrivacyComponent
 import ru.sangel.zaya.presentation.components.main.settings.privacy.DefaultPrivacyComponent.Companion.MAX_DISPLAYED_CONTACTS
@@ -26,7 +26,7 @@ import kotlin.test.assertEquals
 class DefaultPrivacyComponentTest {
 
     private val contactsRepository: ContactsRepository = mock()
-    private val usersRepository: UsersRepository = mock()
+    private val usersRepository: UsersRemoteRepository = mock()
     private val appPrefs: AppPrefs = mock()
     private fun buildTestComponent(
         coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler())

@@ -15,7 +15,7 @@ import ru.sangel.zaya.SETTINGS_STACK
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.messages.MessagesRepository
 import ru.sangel.zaya.data.settings.AppPrefs
-import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.main.settings.about.DefaultAboutAppComponent
 import ru.sangel.zaya.presentation.components.main.settings.contacts.DefaultContactsComponent
@@ -30,7 +30,7 @@ class DefaultSettingsComponent(
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : SettingsComponent, BaseComponent(componentContext, coroutineContext), KoinComponent {
     private val contactsRepository: ContactsRepository by inject()
-    private val usersRepository: UsersRepository by inject()
+    private val usersRepository: UsersRemoteRepository by inject()
     private val appPrefs: AppPrefs by inject()
     private val messagesRepository by inject<MessagesRepository>()
 

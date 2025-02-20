@@ -9,13 +9,13 @@ import kotlinx.coroutines.flow.first
 import ru.sangel.zaya.ShowLocationTo
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.settings.AppPrefs
-import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactUiEntity
 import kotlin.coroutines.CoroutineContext
 
 class DefaultPrivacyComponent(
-    private val usersRepository: UsersRepository,
+    private val usersRepository: UsersRemoteRepository,
     private val contactsRepository: ContactsRepository,
     private val appPrefs: AppPrefs,
     componentContext: ComponentContext,
