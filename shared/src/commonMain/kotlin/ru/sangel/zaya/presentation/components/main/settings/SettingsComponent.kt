@@ -6,7 +6,7 @@ import ru.sangel.zaya.presentation.components.main.settings.about.AboutAppCompon
 import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactsComponent
 import ru.sangel.zaya.presentation.components.main.settings.debug.DebugComponent
 import ru.sangel.zaya.presentation.components.main.settings.privacy.PrivacyComponent
-import ru.sangel.zaya.presentation.components.main.settings.profile.ProfileComponent
+import ru.sangel.zaya.presentation.components.main.settings.account.AccountComponent
 import ru.sangel.zaya.presentation.components.main.settings.root.SettingsRootComponent
 
 interface SettingsComponent {
@@ -20,7 +20,7 @@ interface SettingsComponent {
         ) : Child()
 
         class Account(
-            val component: ProfileComponent,
+            val component: AccountComponent,
         ) : Child()
 
         class Privacy(

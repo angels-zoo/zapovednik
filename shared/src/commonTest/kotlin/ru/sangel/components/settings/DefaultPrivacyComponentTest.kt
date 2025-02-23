@@ -16,9 +16,9 @@ import ru.sangel.zaya.ShowLocationTo
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.data.users.UsersRemoteRepository
-import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactUiEntity
 import ru.sangel.zaya.presentation.components.main.settings.privacy.DefaultPrivacyComponent
 import ru.sangel.zaya.presentation.components.main.settings.privacy.DefaultPrivacyComponent.Companion.MAX_DISPLAYED_CONTACTS
+import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactUiEntity
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals

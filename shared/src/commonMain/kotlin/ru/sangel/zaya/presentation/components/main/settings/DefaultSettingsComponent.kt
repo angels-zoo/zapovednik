@@ -18,10 +18,10 @@ import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.main.settings.about.DefaultAboutAppComponent
-import ru.sangel.zaya.presentation.components.main.settings.contacts.DefaultContactsComponent
 import ru.sangel.zaya.presentation.components.main.settings.debug.DefaultDebugComponent
 import ru.sangel.zaya.presentation.components.main.settings.privacy.DefaultPrivacyComponent
-import ru.sangel.zaya.presentation.components.main.settings.profile.DefaultProfileComponent
+import ru.sangel.zaya.presentation.components.main.settings.account.DefaultAccountComponent
+import ru.sangel.zaya.presentation.components.main.settings.contacts.DefaultContactsComponent
 import ru.sangel.zaya.presentation.components.main.settings.root.DefaultSettingsRootComponent
 import kotlin.coroutines.CoroutineContext
 
@@ -29,32 +29,30 @@ class DefaultSettingsComponent(
     private val componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : SettingsComponent, BaseComponent(componentContext, coroutineContext), KoinComponent {
+
     private val contactsRepository: ContactsRepository by inject()
     private val usersRepository: UsersRemoteRepository by inject()
     private val appPrefs: AppPrefs by inject()
     private val messagesRepository by inject<MessagesRepository>()
 
     private val navigation = StackNavigation<Config>()
-    override val stack: Value<ChildStack<*, SettingsComponent.Child>> =
-        childStack(
-            source = navigation,
-            serializer = Config.serializer(),
-            key = SETTINGS_STACK,
-            initialConfiguration = Config.Root,
-            handleBackButton = true,
-            childFactory = ::child,
-        )
+    override val stack: Value<ChildStack<*, SettingsComponent.Child>> = childStack(
+        source = navigation,
+        serializer = Config.serializer(),
+        key = SETTINGS_STACK,
+        initialConfiguration = Config.Root,
+        handleBackButton = true,
+        childFactory = ::child,
+    )
 
-    override fun onBack() {
-        navigation.pop()
-    }
+    override fun onBack() = navigation.pop()
 
     private fun child(
         config: Config,
         componentContext: ComponentContext,
     ): SettingsComponent.Child = when (config) {
         is Config.Root -> SettingsComponent.Child.Root(settingsRootComponent(componentContext))
-        is Config.Account -> SettingsComponent.Child.Account(profileComponent())
+        is Config.Account -> SettingsComponent.Child.Account(accountComponent())
         is Config.About -> SettingsComponent.Child.About(aboutAppComponent())
         is Config.Privacy -> SettingsComponent.Child.Privacy(privacyComponent(componentContext))
         is Config.Contacts -> SettingsComponent.Child.Contacts(contactsComponent(componentContext))
@@ -90,7 +88,7 @@ class DefaultSettingsComponent(
         appPrefs = appPrefs
     )
 
-    private fun profileComponent() = DefaultProfileComponent(
+    private fun accountComponent() = DefaultAccountComponent(
         usersRepository = usersRepository,
         componentContext = componentContext
     )

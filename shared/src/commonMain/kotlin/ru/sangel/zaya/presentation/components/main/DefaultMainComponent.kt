@@ -52,24 +52,12 @@ class DefaultMainComponent(
     private fun child(
         mainConfig: MainConfig,
         componentContext: ComponentContext,
-    ): MainComponent.Child =
-        when (mainConfig) {
-            is MainConfig.Device ->
-                MainComponent.Child.Device(deviceComponent(componentContext))
-
-            is MainConfig.Settings ->
-                MainComponent.Child.Settings(
-                    defaultSettingsComponent(
-                        componentContext,
-                    ),
-                )
-
-            is MainConfig.Map -> MainComponent.Child.Map(mapComponent())
-            is MainConfig.AddDevice ->
-                MainComponent.Child.AddDevice(
-                    connectDeviceComponent(),
-                )
-        }
+    ): MainComponent.Child = when (mainConfig) {
+        is MainConfig.Device -> MainComponent.Child.Device(deviceComponent(componentContext))
+        is MainConfig.Settings -> MainComponent.Child.Settings(settingsComponent(componentContext))
+        is MainConfig.Map -> MainComponent.Child.Map(mapComponent())
+        is MainConfig.AddDevice -> MainComponent.Child.AddDevice(connectDeviceComponent())
+    }
 
     private fun connectDeviceComponent() = DefaultConnectDeviceComponent(
         deviceRepository = deviceRepository,
@@ -78,15 +66,13 @@ class DefaultMainComponent(
     )
 
     private fun mapComponent() = DefaultMapComponent(mapRepository = mapRepository)
-
-    private fun deviceComponent(componentContext: ComponentContext) =
-        DefaultDeviceComponent(
-            componentContext,
-            deviceRepository,
-            usersRepository,
-            toAddDevice = { navigation.pushToFront(MainConfig.AddDevice) }
-        )
-    private fun defaultSettingsComponent(componentContext: ComponentContext) = DefaultSettingsComponent(componentContext)
+    private fun settingsComponent(context: ComponentContext) = DefaultSettingsComponent(context)
+    private fun deviceComponent(componentContext: ComponentContext) = DefaultDeviceComponent(
+        componentContext = componentContext,
+        deviceRepository = deviceRepository,
+        usersRepository = usersRepository,
+        toAddDevice = { navigation.pushToFront(MainConfig.AddDevice) }
+    )
 
     @Serializable
     private sealed interface MainConfig {

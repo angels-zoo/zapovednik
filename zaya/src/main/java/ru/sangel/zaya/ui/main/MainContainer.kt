@@ -69,13 +69,7 @@ fun MainContainer(component: MainComponent) {
                 is MainComponent.Child.Device -> DeviceScreen(config.component)
                 is MainComponent.Child.Settings -> SettingsContainer(config.component)
                 is MainComponent.Child.Map -> MapScreen(paddingValues, config.component)
-                is MainComponent.Child.AddDevice ->
-                    ConnectDeviceScreen(
-                        paddingValues,
-                        component = config.compmonent,
-                    )
-
-                else -> {}
+                is MainComponent.Child.AddDevice -> ConnectDeviceScreen(paddingValues, config.compmonent)
             }
         }
     }
@@ -93,7 +87,9 @@ private fun MainNavigationBar(
 //            .wrapContentHeight()
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().navigationBarsPadding()
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
         ) {
             NavigationActiveSlider(
                 activeChild = activeComponent,
@@ -150,7 +146,13 @@ private fun NavigationActiveSlider(
         )
         Box(
             modifier = Modifier
-                .offset { IntOffset(animatedOffset.toPx().toInt(), 0) }
+                .offset {
+                    IntOffset(
+                        animatedOffset
+                            .toPx()
+                            .toInt(), 0
+                    )
+                }
                 .width(sliderWidth)
                 .height(4.dp)
                 .padding(horizontal = sliderWidth / 4)

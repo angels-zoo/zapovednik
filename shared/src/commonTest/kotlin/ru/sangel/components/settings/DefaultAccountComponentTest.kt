@@ -6,8 +6,8 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import org.mockito.Mockito.mock
 import ru.sangel.zaya.data.users.UsersRemoteRepository
-import ru.sangel.zaya.presentation.components.main.settings.profile.DefaultProfileComponent
-import ru.sangel.zaya.presentation.components.main.settings.profile.ProfileComponent
+import ru.sangel.zaya.presentation.components.main.settings.account.DefaultAccountComponent
+import ru.sangel.zaya.presentation.components.main.settings.account.AccountComponent
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -17,7 +17,7 @@ class DefaultAccountComponentTest {
 
     private fun buildTestComponent(
         coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler())
-    ) = DefaultProfileComponent(
+    ) = DefaultAccountComponent(
         componentContext = DefaultComponentContext(LifecycleRegistry()),
         coroutineContext = coroutineContext,
         usersRepository = usersRepository,
@@ -28,7 +28,7 @@ class DefaultAccountComponentTest {
         val component = buildTestComponent()
 
         val newValue = "Name"
-        ProfileComponent.SettingType.entries.forEach { settingType ->
+        AccountComponent.SettingType.entries.forEach { settingType ->
             component.editField(
                 field = settingType,
                 value = newValue

@@ -11,11 +11,11 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import org.mockito.kotlin.whenever
 import org.junit.After
 import org.junit.Before
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
+import org.mockito.kotlin.whenever
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactUiEntity
@@ -24,7 +24,7 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class DefaultContactsComponentTest {
+class DefaultContactsInfoComponentTest {
     private val contactsRepository: ContactsRepository = mock()
 
     private val appPrefs: AppPrefs = mock()
