@@ -19,7 +19,7 @@ interface SettingsComponent {
             val component: SettingsRootComponent,
         ) : Child()
 
-        class Profile(
+        class Account(
             val component: ProfileComponent,
         ) : Child()
 

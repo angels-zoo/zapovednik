@@ -14,9 +14,9 @@ import kotlin.coroutines.CoroutineContext
 
 class DefaultSettingsRootComponent(
     private val toAccount: () -> Unit,
+    private val toContact: () -> Unit,
     private val toPrivacy: () -> Unit,
     private val toAbout: () -> Unit,
-    private val toContact: () -> Unit,
     private val toDebug: () -> Unit,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO
@@ -26,6 +26,12 @@ class DefaultSettingsRootComponent(
 
     private val _screenState: MutableStateFlow<Model> = MutableStateFlow(Model.Loading)
     override val screenState: StateFlow<Model> = _screenState.asStateFlow()
+
+    override fun navigateToAccount() = toAccount()
+    override fun navigateToContacts() = toContact()
+    override fun navigateToPrivacy() = toPrivacy()
+    override fun navigateToAbout() = toAbout()
+    override fun navigateToDebug() = toDebug()
 
     init {
         getUser()

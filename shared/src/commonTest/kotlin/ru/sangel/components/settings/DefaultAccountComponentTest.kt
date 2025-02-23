@@ -12,7 +12,7 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class DefaultProfileComponentTest {
+class DefaultAccountComponentTest {
     private val usersRepository: UsersRemoteRepository = mock()
 
     private fun buildTestComponent(

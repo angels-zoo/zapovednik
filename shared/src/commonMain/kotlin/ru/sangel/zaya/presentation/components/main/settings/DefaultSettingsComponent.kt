@@ -54,7 +54,7 @@ class DefaultSettingsComponent(
         componentContext: ComponentContext,
     ): SettingsComponent.Child = when (config) {
         is Config.Root -> SettingsComponent.Child.Root(settingsRootComponent(componentContext))
-        is Config.Account -> SettingsComponent.Child.Profile(profileComponent())
+        is Config.Account -> SettingsComponent.Child.Account(profileComponent())
         is Config.About -> SettingsComponent.Child.About(aboutAppComponent())
         is Config.Privacy -> SettingsComponent.Child.Privacy(privacyComponent(componentContext))
         is Config.Contacts -> SettingsComponent.Child.Contacts(contactsComponent(componentContext))
@@ -67,8 +67,12 @@ class DefaultSettingsComponent(
         appPrefs = appPrefs
     )
 
-    private fun privacyComponent(componentContext: ComponentContext) =
-        DefaultPrivacyComponent(usersRepository, contactsRepository, appPrefs, componentContext)
+    private fun privacyComponent(componentContext: ComponentContext) = DefaultPrivacyComponent(
+        usersRepository = usersRepository,
+        contactsRepository = contactsRepository,
+        appPrefs = appPrefs,
+        componentContext = componentContext
+    )
 
     private fun settingsRootComponent(componentContext: ComponentContext) =
         DefaultSettingsRootComponent(
@@ -80,12 +84,18 @@ class DefaultSettingsComponent(
             toDebug = { navigation.push(Config.Debug) },
         )
 
-    private fun debugComponent(componentContext: ComponentContext) =
-        DefaultDebugComponent(componentContext, messagesRepository, appPrefs)
+    private fun debugComponent(componentContext: ComponentContext) = DefaultDebugComponent(
+        componentContext = componentContext,
+        messagesRepository = messagesRepository,
+        appPrefs = appPrefs
+    )
+
+    private fun profileComponent() = DefaultProfileComponent(
+        usersRepository = usersRepository,
+        componentContext = componentContext
+    )
 
     private fun aboutAppComponent() = DefaultAboutAppComponent()
-
-    private fun profileComponent() = DefaultProfileComponent(usersRepository, componentContext)
 
     @Serializable
     private sealed interface Config {

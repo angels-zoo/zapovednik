@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -26,7 +27,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
+import ru.sangel.zaya.data.users.user_local.UserLocal
 import ru.sangel.zaya.presentation.components.main.settings.root.SettingsRootComponent
+import ru.sangel.zaya.ui.components.settings.ProfileButton
+import ru.sangel.zaya.ui.components.settings.SettingsButton
 
 @Composable
 fun SettingsRootScreen(component: SettingsRootComponent) {
@@ -37,47 +41,40 @@ fun SettingsRootScreen(component: SettingsRootComponent) {
             alignment = Alignment.Top
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxSize().padding(24.dp)
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp)
     ) {
         when (state) {
             SettingsRootComponent.Model.Loading -> {}
             is SettingsRootComponent.Model.Success -> {
-                ProfileButton(
-                    imageFilePath = state.userLocal.imageFilePath,
-                    name = state.userLocal.name ?: "Имя",
-                    surname = state.userLocal.surname ?: "Фамилия"
-                )
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(space = 16.dp),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    ProfileButton(
+                        imageFilePath = state.userLocal.imageFilePath,
+                        name = state.userLocal.name ?: "Имя",
+                        surname = state.userLocal.surname ?: "Фамилия",
+                        onClick = component::navigateToAccount
+                    )
+                    SettingsButton(
+                        text = stringResource(id = R.string.contacts),
+                        iconPainter = painterResource(id = R.drawable.ic_contacts),
+                        onClick = component::navigateToContacts
+                    )
+                    SettingsButton(
+                        text = stringResource(id = R.string.privacy),
+                        iconPainter = painterResource(id = R.drawable.ic_privacy),
+                        onClick = component::navigateToPrivacy
+                    )
+                    SettingsButton(
+                        text = stringResource(id = R.string.about_app),
+                        iconPainter = painterResource(id = R.drawable.ic_about_app),
+                        onClick = component::navigateToAbout
+                    )
+                }
             }
-        }
-
-    }
-}
-
-@Composable
-private fun ProfileButton(
-    imageFilePath: String? = null,
-    name: String,
-    surname: String
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        SubcomposeAsyncImage(
-            model = imageFilePath,
-            contentDescription = "User Profile Picture",
-            contentScale = ContentScale.Crop,
-            imageLoader = ImageLoader.Builder(context = LocalContext.current)
-                .crossfade(true)
-                .build(),
-            loading = { CircularProgressIndicator() },
-            modifier = Modifier.size(70.dp)
-        )
-        Column {
-            Text(text = "$name $surname", style = SangelTheme.textStyles.header)
-            Text(
-                text = stringResource(id = R.string.account),
-                style = SangelTheme.textStyles.minorTxt
-            )
         }
     }
 }
@@ -93,9 +90,32 @@ private fun PrevSettingsScreen() {
         Surface {
             SettingsRootScreen(
                 object : SettingsRootComponent {
-                    override val screenState: StateFlow<SettingsRootComponent.Model>
-                        get() = MutableStateFlow(SettingsRootComponent.Model.Loading)
-                },
+                    override val screenState = MutableStateFlow(
+                        SettingsRootComponent.Model.Success(
+                            UserLocal(name = "Имя", surname = "Фамилия")
+                        )
+                    )
+
+                    override fun navigateToAccount() {
+                        TODO("Not yet implemented")
+                    }
+
+                    override fun navigateToContacts() {
+                        TODO("Not yet implemented")
+                    }
+
+                    override fun navigateToPrivacy() {
+                        TODO("Not yet implemented")
+                    }
+
+                    override fun navigateToAbout() {
+                        TODO("Not yet implemented")
+                    }
+
+                    override fun navigateToDebug() {
+                        TODO("Not yet implemented")
+                    }
+                }
             )
         }
     }

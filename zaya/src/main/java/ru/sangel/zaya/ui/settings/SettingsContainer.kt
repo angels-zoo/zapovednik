@@ -56,7 +56,7 @@ fun SettingsContainer(component: SettingsComponent) {
                 is SettingsComponent.Child.Contacts -> ContactsScreen(config.component)
                 is SettingsComponent.Child.Debug -> DebugScreen(config.component)
                 is SettingsComponent.Child.About -> AboutAppScreen(config.component)
-                is SettingsComponent.Child.Profile -> AccountScreen(component = config.component)
+                is SettingsComponent.Child.Account -> AccountScreen(component = config.component)
             }
         }
     }
@@ -64,7 +64,10 @@ fun SettingsContainer(component: SettingsComponent) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SettingsTopAppBar(stack: ChildStack<*, SettingsComponent.Child>, component: SettingsComponent) {
+private fun SettingsTopAppBar(
+    stack: ChildStack<*, SettingsComponent.Child>,
+    component: SettingsComponent
+) {
     CenterAlignedTopAppBar(
         title = {
             AnimatedContent(targetState = stack) {
@@ -88,16 +91,6 @@ private fun SettingsTopAppBar(stack: ChildStack<*, SettingsComponent.Child>, com
                 }
             }
         },
-        actions = {
-            Image(
-                painterResource(id = R.drawable.ic_logo),
-                null,
-                modifier =
-                Modifier
-                    .padding(end = 46.dp)
-                    .size(24.dp),
-            )
-        },
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
         )
@@ -109,7 +102,7 @@ private fun ChildStack<*, SettingsComponent.Child>.getTopBarTitle() =
     when (active.instance) {
         is SettingsComponent.Child.Root -> stringResource(R.string.settings)
         is SettingsComponent.Child.About -> stringResource(R.string.about_app)
-        is SettingsComponent.Child.Profile -> stringResource(R.string.account)
+        is SettingsComponent.Child.Account -> stringResource(R.string.account)
         is SettingsComponent.Child.Privacy -> stringResource(R.string.privacy)
         is SettingsComponent.Child.Contacts -> stringResource(R.string.contacts)
         is SettingsComponent.Child.Debug -> "Debug"
