@@ -19,15 +19,8 @@ class DefaultContactsComponent(
     private val appPrefs: AppPrefs,
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : ContactsComponent, BaseComponent(componentContext, coroutineContext) {
-    private val _model =
-        MutableValue(
-            ContactsComponent.Model(
-                "",
-                emptyList(),
-                emptyList(),
-            ),
-        )
 
+    private val _model = MutableValue(ContactsComponent.Model())
     override val model: Value<ContactsComponent.Model> = _model
 
     override fun initContacts() {
@@ -63,9 +56,9 @@ class DefaultContactsComponent(
     override fun editQuery(query: String) {
         _model.update {
             ContactsComponent.Model(
-                query,
-                it.favContacts,
-                it.contacts,
+                query = query,
+                favContacts = it.favContacts,
+                contacts = it.contacts,
             )
         }
     }

@@ -16,8 +16,8 @@ interface ContactsComponent {
     fun sendContactsList()
 
     data class Model(
-        val query: String,
-        val favContacts: List<ContactUiEntity>,
-        val contacts: List<ContactUiEntity>,
+        val query: String = "",
+        val favContacts: List<ContactUiEntity> = emptyList(),
+        val contacts: List<ContactUiEntity> = emptyList(),
     )
 }

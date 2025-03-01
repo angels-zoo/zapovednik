@@ -24,8 +24,7 @@
     <string name="e_mail">Электронная почта</string>
     <string name="next">Продолжить</string>
     <string name="fav_contacts">Избранные контакты</string>
-    <string name="all_contacts">Все контакты</string>
-    <string name="find_contact">Найти нужный контакт</string>
+    <string name="search">Поиск</string>
     <string name="register">Зарегистрироваться</string>
     <string name="profile">Профиль</string>
     <string name="sangel">Sangel</string>
@@ -65,5 +64,7 @@
     <string name="find_savers">Ищем экипаж</string>
     <string name="call_savers">Вызвать охрану</string>
     <string name="savers_founded">Экипаж выехал</string>
+    <string name="choose_fav_contacts">Выберете контакты, которым будет отправлено сообщение с просьбой о помощи и вашей геолокацией по вашему запросу.</string>
+    <string name="no_fav_contacts">Пока нет избранных контактов.</string>
 
 </resources>

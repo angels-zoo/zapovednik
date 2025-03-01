@@ -4,13 +4,20 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -23,6 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -39,6 +48,7 @@ fun SangelTextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     errorText: String? = null,
     enabled: Boolean = true,
+    placeholderIcon: ImageVector? = null
 ) {
     Column {
         OutlinedTextField(
@@ -47,10 +57,21 @@ fun SangelTextField(
             shape = MaterialTheme.shapes.medium,
             singleLine = true,
             placeholder = {
-                Text(
-                    text = placeholderText,
-                    style = SangelTheme.textStyles.minorTxt
-                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    placeholderIcon?.let {
+                        Icon(
+                            imageVector = it,
+                            contentDescription = null,
+                        )
+                    }
+                    Text(
+                        text = placeholderText,
+                        style = SangelTheme.textStyles.minorTxt
+                    )
+                }
             },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = keyboardOptions,
@@ -143,6 +164,7 @@ private fun SangelTextFieldPreview() {
                     text = "",
                     onTextChange = {},
                     placeholderText = "Введите имя",
+                    placeholderIcon = Icons.Outlined.Search
                 )
                 SangelTextField(
                     text = "123 Имя",
