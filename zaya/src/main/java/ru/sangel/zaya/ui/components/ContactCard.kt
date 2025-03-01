@@ -7,13 +7,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -30,19 +36,16 @@ fun ContactCard(
     onClick: () -> Unit,
 ) {
     OutlinedCard(
-        shape = RoundedCornerShape(64.dp),
-        colors =
-            CardDefaults.outlinedCardColors(
-                containerColor = MaterialTheme.colorScheme.background,
-            ),
+        colors = CardDefaults.outlinedCardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+        ),
         onClick = onClick,
         modifier = Modifier.padding(vertical = 8.dp),
     ) {
         Row(
-            modifier =
-                Modifier
-                    .padding(16.dp)
-                    .fillMaxWidth(),
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -50,19 +53,25 @@ fun ContactCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Image(
-                    if (profileIcon == null) painterResource(id = R.drawable.ic_avatar) else profileIcon,
-                    null,
-                    modifier = Modifier.size(32.dp),
-                )
+                val iconModifier = Modifier.size(32.dp)
+                profileIcon?.let {
+                    Image(
+                        painter = it, contentDescription = null, modifier = iconModifier
+                    )
+                } ?: run {
+                    Image(
+                        imageVector = Icons.Outlined.AccountCircle,
+                        contentDescription = null,
+                        modifier = iconModifier
+                    )
+                }
                 Text(name)
             }
-            Image(
-                painterResource(
-                    id = if (checked) R.drawable.ic_star_filled else R.drawable.ic_star_outlined,
-                ),
-                if (checked) stringResource(id = R.string.fav_contacts) else null,
-                modifier = Modifier.size(32.dp),
+            Icon(
+                imageVector = if (checked) Icons.Filled.Star else Icons.Outlined.Star,
+                contentDescription = null,
+                tint = if (checked) SangelTheme.colors.majorGreen else SangelTheme.colors.majorWhite,
+                modifier = Modifier.size(32.dp)
             )
         }
     }
