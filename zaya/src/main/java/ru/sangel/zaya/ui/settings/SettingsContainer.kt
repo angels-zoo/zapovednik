@@ -6,7 +6,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -20,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.stack.Children
@@ -44,11 +42,8 @@ fun SettingsContainer(component: SettingsComponent) {
     ) { paddingValues ->
         Children(
             stack = component.stack,
-            modifier =
-            Modifier
-                .padding(paddingValues)
-                .padding(top = 16.dp),
             animation = stackAnimation(slide() + fade()),
+            modifier = Modifier.padding(top = paddingValues.calculateTopPadding()),
         ) {
             when (val config = it.instance) {
                 is SettingsComponent.Child.Root -> SettingsRootScreen(config.component)
