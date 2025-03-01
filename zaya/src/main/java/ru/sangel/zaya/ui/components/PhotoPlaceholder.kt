@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import coil3.ImageLoader
+import coil3.compose.AsyncImage
 import coil3.compose.SubcomposeAsyncImage
 import coil3.request.crossfade
 import kotlinx.coroutines.launch
@@ -90,14 +91,13 @@ private fun PhotoPlaceholderBox(
             .clickable(onClick = onClick)
     ) {
         if (imageFilePath != null) {
-            SubcomposeAsyncImage(
+            val context = LocalContext.current
+            val imageLoader = remember(context) { ImageLoader.Builder(context).build() }
+            AsyncImage(
                 model = imageFilePath,
                 contentDescription = "User Profile Picture",
                 contentScale = ContentScale.Crop,
-                imageLoader = ImageLoader.Builder(context = LocalContext.current)
-                    .crossfade(true)
-                    .build(),
-                loading = { CircularProgressIndicator() },
+                imageLoader = imageLoader,
                 modifier = Modifier.fillMaxSize()
             )
         } else {

@@ -12,11 +12,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,8 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.ImageLoader
-import coil3.compose.SubcomposeAsyncImage
-import coil3.request.crossfade
+import coil3.compose.AsyncImage
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 
@@ -38,6 +37,8 @@ fun ProfileButton(
     name: String,
     surname: String
 ) {
+    val context = LocalContext.current
+    val imageLoader = remember(context) { ImageLoader.Builder(context).build() }
     val shape = MaterialTheme.shapes.medium
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -53,14 +54,11 @@ fun ProfileButton(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            SubcomposeAsyncImage(
+            AsyncImage(
                 model = imageFilePath,
                 contentDescription = "User Profile Picture",
                 contentScale = ContentScale.Crop,
-                imageLoader = ImageLoader.Builder(context = LocalContext.current)
-                    .crossfade(true)
-                    .build(),
-                loading = { CircularProgressIndicator() },
+                imageLoader = imageLoader,
                 modifier = Modifier
                     .size(70.dp)
                     .clip(CircleShape)
