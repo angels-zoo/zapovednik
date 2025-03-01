@@ -12,6 +12,7 @@ import kotlinx.serialization.Serializable
 import ru.sangel.zaya.ACCOUNT_STACK
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
+import ru.sangel.zaya.presentation.components.main.settings.account.AccountComponent.Child
 import ru.sangel.zaya.presentation.components.main.settings.account.contacts_info.DefaultContactsInfoComponent
 import ru.sangel.zaya.presentation.components.main.settings.account.passport_data.DefaultPassportDataComponent
 import ru.sangel.zaya.presentation.components.main.settings.account.payment_data.DefaultPaymentDataComponent
@@ -25,7 +26,7 @@ class DefaultAccountComponent(
 ) : AccountComponent, BaseComponent(componentContext, coroutineContext) {
 
     private val navigation = StackNavigation<Config>()
-    override val stack: Value<ChildStack<*, AccountComponent.Child>> = childStack(
+    override val stack: Value<ChildStack<*, Child>> = childStack(
         source = navigation,
         serializer = Config.serializer(),
         key = ACCOUNT_STACK,
@@ -45,28 +46,12 @@ class DefaultAccountComponent(
     private fun child(
         config: Config,
         context: ComponentContext
-    ): AccountComponent.Child = when (config) {
-        Config.Contacts -> AccountComponent.Child.ContactsInfo(contactsComponent(context))
-        Config.PassportData -> AccountComponent.Child.PassportData(passportDataComponent(context))
-        Config.PaymentData -> AccountComponent.Child.PaymentData(paymentDataComponent(context))
-        Config.Root -> AccountComponent.Child.Root(rootComponent(context))
+    ): Child = when (config) {
+        Config.Contacts -> Child.ContactsInfo(DefaultContactsInfoComponent(componentContext = context))
+        Config.PassportData -> Child.PassportData(DefaultPassportDataComponent(componentContext = context))
+        Config.PaymentData -> Child.PaymentData(DefaultPaymentDataComponent(componentContext = context))
+        Config.Root -> Child.Root(DefaultAccountRootComponent(componentContext = context))
     }
-
-    private fun contactsComponent(context: ComponentContext) = DefaultContactsInfoComponent(
-        componentContext = context
-    )
-
-    private fun passportDataComponent(context: ComponentContext) = DefaultPassportDataComponent(
-        componentContext = context
-    )
-
-    private fun paymentDataComponent(context: ComponentContext) = DefaultPaymentDataComponent(
-        componentContext = context
-    )
-
-    private fun rootComponent(context: ComponentContext) = DefaultAccountRootComponent(
-        componentContext = context
-    )
 
     @Serializable
     private sealed interface Config {

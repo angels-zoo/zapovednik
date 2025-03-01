@@ -14,7 +14,7 @@
     <string name="privacy">Приватность</string>
     <string name="contacts">Контакты</string>
     <string name="all_around">Все поблизости</string>
-    <string name="all_around_caption">Все пользователи смогу увидеть вашу геолокацию</string>
+    <string name="all_around_caption">Пользователи в районе 3000 метров.</string>
     <string name="sign_up">Регистрация</string>
     <string name="name">Имя</string>
     <string name="first_name">Имя</string>
@@ -45,6 +45,7 @@
     <string name="last_name_example">Иванова</string>
     <string name="phone">Телефон</string>
     <string name="enter">Войти</string>
+    <string name="who_can_see_your_geo">Кто может видеть ваше местоположение на карте?</string>
     <string name="code_has_been_sent_to_number">На номер %1$s был отправлен код-подтвержение.</string>
     <string name="get_new_code_in">Получить новый код через</string>
     <string name="get_new_code">Получить новый код.</string>

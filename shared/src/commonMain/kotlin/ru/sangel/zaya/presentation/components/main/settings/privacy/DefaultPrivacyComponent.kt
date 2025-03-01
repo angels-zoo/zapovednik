@@ -6,7 +6,6 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import ru.sangel.zaya.ShowLocationTo
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.data.users.UsersRemoteRepository
@@ -21,47 +20,57 @@ class DefaultPrivacyComponent(
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : PrivacyComponent, BaseComponent(componentContext, coroutineContext) {
-    private val _model =
-        MutableValue(
-            PrivacyComponent.Model(ShowLocationTo.FAVORITES, ""),
-        )
 
+    private val _model = MutableValue(PrivacyComponent.Model())
     override val model: Value<PrivacyComponent.Model> = _model
 
     init {
-        getContactsPreview()
+        setupSwitch()
+        setupFavContactsPreview()
     }
 
-    override fun changeShowLocationTo(value: ShowLocationTo) {
-        _model.update {
-            PrivacyComponent.Model(
-                value,
-                it.contactsPreview,
-            )
-        }
+    override fun switchFavContactsSeeGeo() {
+        val newValue = !_model.value.isFavContactsSeeGeo
+        _model.update { it.copy(isFavContactsSeeGeo = newValue) }
         coroutineScope.launchWithExceptionHandler {
-            usersRepository.setVisibilityType(value.value)
-            appPrefs.setValue(AppPrefs.SHOW_LOCATION_TO, value.name)
+            appPrefs.setValue(AppPrefs.IS_SHOW_LOCATION_TO_SELECTED_CONTACTS, newValue)
         }
     }
 
-    private fun getContactsPreview() {
+    override fun switchNearbyUsersSeeGeo() {
+        val newValue = !_model.value.isNearbyUsersSeeGeo
+        _model.update { it.copy(isNearbyUsersSeeGeo = newValue) }
+        coroutineScope.launchWithExceptionHandler {
+            appPrefs.setValue(AppPrefs.IS_SHOW_LOCATION_TO_NEARBY_USERS, newValue)
+        }
+    }
+
+    private fun setupSwitch() {
+        coroutineScope.launchWithExceptionHandler {
+            val isFavContactsSeeGeo =
+                appPrefs.getValue(AppPrefs.IS_SHOW_LOCATION_TO_SELECTED_CONTACTS).first() == true
+            val isNearbyUsersSeeGeo =
+                appPrefs.getValue(AppPrefs.IS_SHOW_LOCATION_TO_NEARBY_USERS).first() == true
+            _model.update {
+                it.copy(
+                    isFavContactsSeeGeo = isFavContactsSeeGeo,
+                    isNearbyUsersSeeGeo = isNearbyUsersSeeGeo
+                )
+            }
+        }
+    }
+
+    private fun setupFavContactsPreview() {
         coroutineScope.launchWithExceptionHandler {
             val favs = contactsRepository.favorites.first()
             val contactsPreviewText = createContactsPreviewText(favs)
-            val showLocationTo =
-                appPrefs.getValue(AppPrefs.SHOW_LOCATION_TO, ShowLocationTo.FAVORITES.name).first()
-                    ?: ShowLocationTo.FAVORITES.name
-
-            _model.update {
-                PrivacyComponent.Model(ShowLocationTo.valueOf(showLocationTo), contactsPreviewText)
-            }
+            _model.update { it.copy(contactsPreviewText = contactsPreviewText) }
         }
     }
 
     companion object {
         const val MAX_DISPLAYED_CONTACTS = 3
-        fun createContactsPreviewText(favContacts: List<ContactUiEntity>): String {
+        private fun createContactsPreviewText(favContacts: List<ContactUiEntity>): String {
             var outStr = ""
 
             favContacts.forEachIndexed { i, item ->

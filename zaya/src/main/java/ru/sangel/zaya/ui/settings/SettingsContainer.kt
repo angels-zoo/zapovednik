@@ -47,11 +47,11 @@ fun SettingsContainer(component: SettingsComponent) {
         ) {
             when (val config = it.instance) {
                 is SettingsComponent.Child.Root -> SettingsRootScreen(config.component)
-                is SettingsComponent.Child.Privacy -> PrivacyScreen(config.component)
+                is SettingsComponent.Child.Account -> AccountScreen(config.component)
                 is SettingsComponent.Child.Contacts -> ContactsScreen(config.component)
+                is SettingsComponent.Child.Privacy -> PrivacyScreen(config.component)
                 is SettingsComponent.Child.Debug -> DebugScreen(config.component)
                 is SettingsComponent.Child.About -> AboutAppScreen(config.component)
-                is SettingsComponent.Child.Account -> AccountScreen(component = config.component)
             }
         }
     }
