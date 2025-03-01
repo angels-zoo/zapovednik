@@ -41,7 +41,7 @@ fun SettingsContainer(component: SettingsComponent) {
         containerColor = Color.Transparent,
     ) { paddingValues ->
         Children(
-            stack = component.stack,
+            stack = stack,
             animation = stackAnimation(slide() + fade()),
             modifier = Modifier.padding(top = paddingValues.calculateTopPadding()),
         ) {

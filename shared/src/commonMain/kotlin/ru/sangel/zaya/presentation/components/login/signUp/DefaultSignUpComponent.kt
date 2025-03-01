@@ -93,6 +93,8 @@ class DefaultSignUpComponent(
                     result.fold(
                         onSuccess = { registration ->
                             if (registration.accessToken != null && registration.refreshToken != null) {
+                                userRepo.setUserName(model.value.firstName.text)
+                                userRepo.setUserSurname(model.value.lastName.text)
                                 toMain()
                             } else {
                                 _model.update { it.copy(state = States.Error("Tokens are missing")) }
