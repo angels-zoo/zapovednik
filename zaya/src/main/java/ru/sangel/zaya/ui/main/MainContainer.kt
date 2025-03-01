@@ -69,7 +69,10 @@ fun MainContainer(component: MainComponent) {
                 is MainComponent.Child.Device -> DeviceScreen(config.component)
                 is MainComponent.Child.Settings -> SettingsContainer(config.component)
                 is MainComponent.Child.Map -> MapScreen(paddingValues, config.component)
-                is MainComponent.Child.AddDevice -> ConnectDeviceScreen(paddingValues, config.compmonent)
+                is MainComponent.Child.AddDevice -> ConnectDeviceScreen(
+                    paddingValues,
+                    config.compmonent
+                )
             }
         }
     }
@@ -82,9 +85,7 @@ private fun MainNavigationBar(
 ) {
     NavigationBar(
         containerColor = MaterialTheme.colorScheme.background,
-        modifier = Modifier
-            .fillMaxWidth()
-//            .wrapContentHeight()
+        modifier = Modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier
@@ -187,9 +188,9 @@ private fun <T : MainComponent.Child> RowScope.NavigationItem(
                 modifier = Modifier.size(32.dp),
                 colorFilter = ColorFilter.tint(
                     if (activeChild::class == targetChild) {
-                        MaterialTheme.colorScheme.primary
+                        SangelTheme.colors.sGreen
                     } else {
-                        MaterialTheme.colorScheme.onBackground
+                        SangelTheme.colors.greySymbols
                     },
                 ),
             )
