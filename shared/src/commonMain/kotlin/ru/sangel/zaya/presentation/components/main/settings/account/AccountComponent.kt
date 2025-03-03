@@ -10,17 +10,6 @@ import ru.sangel.zaya.presentation.components.main.settings.account.root.Account
 interface AccountComponent {
 
     val stack: Value<ChildStack<*, Child>>
-    val model: Value<Model>
-
-    fun changeAvatar()
-    fun navigateToPassportData()
-    fun navigateToPaymentData()
-    fun navigateToContacts()
-
-
-    data class Model(
-        val imageFilePath: String? = null
-    )
 
     sealed interface Child {
         data class Root(val component: AccountRootComponent) : Child

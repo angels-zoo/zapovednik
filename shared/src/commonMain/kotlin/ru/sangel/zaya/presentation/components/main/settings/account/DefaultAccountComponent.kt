@@ -5,7 +5,6 @@ import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.push
-import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
@@ -35,14 +34,6 @@ class DefaultAccountComponent(
         childFactory = ::child,
     )
 
-    private val _model = MutableValue(AccountComponent.Model())
-    override val model: Value<AccountComponent.Model> = _model
-
-    override fun changeAvatar() {}
-    override fun navigateToPassportData() = navigation.push(Config.PassportData)
-    override fun navigateToPaymentData() = navigation.push(Config.PaymentData)
-    override fun navigateToContacts() = navigation.push(Config.Contacts)
-
     private fun child(
         config: Config,
         context: ComponentContext
@@ -50,7 +41,14 @@ class DefaultAccountComponent(
         Config.Contacts -> Child.ContactsInfo(DefaultContactsInfoComponent(componentContext = context))
         Config.PassportData -> Child.PassportData(DefaultPassportDataComponent(componentContext = context))
         Config.PaymentData -> Child.PaymentData(DefaultPaymentDataComponent(componentContext = context))
-        Config.Root -> Child.Root(DefaultAccountRootComponent(componentContext = context))
+        Config.Root -> Child.Root(
+            DefaultAccountRootComponent(
+                componentContext = context,
+                navigateToPaymentData = { navigation.push(Config.PaymentData) },
+                navigateToContacts = { navigation.push(Config.Contacts) },
+                navigateToPassportData = { navigation.push(Config.PassportData) },
+            )
+        )
     }
 
     @Serializable

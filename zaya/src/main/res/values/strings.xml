@@ -67,5 +67,8 @@
     <string name="savers_founded">Экипаж выехал</string>
     <string name="choose_fav_contacts">Выберете контакты, которым будет отправлено сообщение с просьбой о помощи и вашей геолокацией по вашему запросу.</string>
     <string name="no_fav_contacts">Пока нет избранных контактов.</string>
+    <string name="passport_data">Паспортные данные</string>
+    <string name="contact_data">Контактные данные</string>
+    <string name="payment_data">Платежные данные</string>
 
 </resources>
