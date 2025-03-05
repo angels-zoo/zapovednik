@@ -7,4 +7,18 @@ class StubDeviceSource: DeviceSource {
 
     override suspend fun deleteDevice(macAddress: String) {
     }
+
+    override suspend fun createNewEvent(
+        startLatitude: Float,
+        startLongitude: Float,
+        calledSecurityGroup: Boolean,
+        calledUsers: Boolean
+    ) {
+    }
+
+    override suspend fun stopEvent() {
+    }
+
+    override suspend fun getEvent() {
+    }
 }

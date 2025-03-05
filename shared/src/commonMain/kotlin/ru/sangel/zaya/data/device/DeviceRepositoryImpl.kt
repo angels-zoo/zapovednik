@@ -107,4 +107,36 @@ class DeviceRepositoryImpl(
                 }
             }.connect()
     }
+
+    override suspend fun createNewEvent(
+        startLatitude: Float,
+        startLongitude: Float,
+        calledSecurityGroup: Boolean,
+        calledUsers: Boolean
+    ): Result<Unit> {
+        return try {
+            deviceSource.createNewEvent(startLatitude, startLongitude, calledSecurityGroup, calledUsers)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun stopEvent(): Result<Unit> {
+        return try {
+            deviceSource.stopEvent()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun getEvent(): Result<Unit> {
+        return try {
+            deviceSource.getEvent()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }
