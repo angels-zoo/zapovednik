@@ -12,6 +12,5 @@ data class CreateNewEventRequestEntity(
     @SerialName("called_security_group")
     val calledSecurityGroup: Boolean,
     @SerialName("called_users")
-    val calledUsers: Boolean
-
+    val calledUsers: Boolean,
 )
