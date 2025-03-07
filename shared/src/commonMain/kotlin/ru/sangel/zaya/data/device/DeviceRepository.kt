@@ -20,4 +20,15 @@ interface DeviceRepository {
         address: String,
         onConnected: () -> Unit,
     )
+
+    suspend fun createNewEvent(
+        startLatitude: Float,
+        startLongitude: Float,
+        calledSecurityGroup: Boolean,
+        calledUsers: Boolean
+    ) : Result<Unit>
+
+    suspend fun stopEvent() : Result<Unit>
+
+    suspend fun getEvent() : Result<Unit>
 }
