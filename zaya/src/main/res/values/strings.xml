@@ -60,5 +60,10 @@
 
     <string name="rules_of_device_title">Правила пользования устройством</string>
     <string name="rules_of_device">Полный текст правил пользования устройством: TODO()</string>
+    <string name="sos">SOS</string>
+    <string name="cancel_call">Отменить вызов</string>
+    <string name="find_savers">Ищем экипаж</string>
+    <string name="call_savers">Вызвать охрану</string>
+    <string name="savers_founded">Экипаж выехал</string>
 
 </resources>
