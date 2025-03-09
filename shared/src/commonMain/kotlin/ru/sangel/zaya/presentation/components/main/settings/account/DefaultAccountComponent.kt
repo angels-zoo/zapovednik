@@ -4,6 +4,7 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
+import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.value.Value
 import kotlinx.coroutines.Dispatchers
@@ -30,8 +31,7 @@ class DefaultAccountComponent(
         serializer = Config.serializer(),
         key = ACCOUNT_STACK,
         initialConfiguration = Config.Root,
-        handleBackButton = true,
-        childFactory = ::child,
+        childFactory = ::child
     )
 
     private fun child(
@@ -39,8 +39,15 @@ class DefaultAccountComponent(
         context: ComponentContext
     ): Child = when (config) {
         Config.Contacts -> Child.ContactsInfo(DefaultContactsInfoComponent(componentContext = context))
-        Config.PassportData -> Child.PassportData(DefaultPassportDataComponent(componentContext = context))
         Config.PaymentData -> Child.PaymentData(DefaultPaymentDataComponent(componentContext = context))
+        Config.PassportData -> Child.PassportData(
+            DefaultPassportDataComponent(
+                componentContext = context,
+                onExit = { navigation.pop() },
+                usersRepository = usersRepository
+            ),
+        )
+
         Config.Root -> Child.Root(
             DefaultAccountRootComponent(
                 componentContext = context,
@@ -55,10 +62,13 @@ class DefaultAccountComponent(
     private sealed interface Config {
         @Serializable
         data object Root : Config
+
         @Serializable
         data object PassportData : Config
+
         @Serializable
         data object PaymentData : Config
+
         @Serializable
         data object Contacts : Config
     }
