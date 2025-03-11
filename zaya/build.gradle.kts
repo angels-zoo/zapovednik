@@ -89,6 +89,12 @@ android {
         androidTestImplementation(libs.androidx.junit)
         androidTestImplementation(libs.androidx.espresso.core)
         androidTestImplementation(libs.androidx.ui.test.junit4)
+
+        implementation(libs.androidx.glance.appwidget)
+        implementation(libs.androidx.glance)
+        implementation(libs.androidx.glance.material3)
+        implementation(libs.androidx.glance.preview)
+
     }
 }
 dependencies {

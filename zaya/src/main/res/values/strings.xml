@@ -65,5 +65,8 @@
     <string name="find_savers">Ищем экипаж</string>
     <string name="call_savers">Вызвать охрану</string>
     <string name="savers_founded">Экипаж выехал</string>
+    <string name="send_sos_message">Отправить SOS-сообщение</string>
+    <string name="time_to_cancel_sos">Вызов можно отменить\nв течение 1 минуты.</string>
+    <string name="share_location">Поделится\nгеопозицией</string>
 
 </resources>
