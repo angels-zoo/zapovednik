@@ -13,8 +13,8 @@ fun commonModule() =
         includes(
             settingsModule,
             ktorfitModule,
-//            sourceModule,
-            stubSourceModule,
+            sourceModule,
+//            stubSourceModule,
             repoModule,
             componentModule,
         )
