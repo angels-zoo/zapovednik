@@ -14,7 +14,7 @@
     <string name="privacy">Приватность</string>
     <string name="contacts">Контакты</string>
     <string name="all_around">Все поблизости</string>
-    <string name="all_around_caption">Все пользователи смогу увидеть вашу геолокацию</string>
+    <string name="all_around_caption">Пользователи в районе 3000 метров.</string>
     <string name="sign_up">Регистрация</string>
     <string name="name">Имя</string>
     <string name="first_name">Имя</string>
@@ -24,8 +24,7 @@
     <string name="e_mail">Электронная почта</string>
     <string name="next">Продолжить</string>
     <string name="fav_contacts">Избранные контакты</string>
-    <string name="all_contacts">Все контакты</string>
-    <string name="find_contact">Найти нужный контакт</string>
+    <string name="search">Поиск</string>
     <string name="register">Зарегистрироваться</string>
     <string name="profile">Профиль</string>
     <string name="sangel">Sangel</string>
@@ -46,6 +45,7 @@
     <string name="last_name_example">Иванова</string>
     <string name="phone">Телефон</string>
     <string name="enter">Войти</string>
+    <string name="who_can_see_your_geo">Кто может видеть ваше местоположение на карте?</string>
     <string name="code_has_been_sent_to_number">На номер %1$s был отправлен код-подтвержение.</string>
     <string name="get_new_code_in">Получить новый код через</string>
     <string name="get_new_code">Получить новый код.</string>
@@ -68,5 +68,21 @@
     <string name="send_sos_message">Отправить SOS-сообщение</string>
     <string name="time_to_cancel_sos">Вызов можно отменить\nв течение 1 минуты.</string>
     <string name="share_location">Поделится\nгеопозицией</string>
+    <string name="choose_fav_contacts">Выберете контакты, которым будет отправлено сообщение с просьбой о помощи и вашей геолокацией по вашему запросу.</string>
+    <string name="no_fav_contacts">Пока нет избранных контактов.</string>
+    <string name="passport_data">Паспортные данные</string>
+    <string name="contact_data">Контактные данные</string>
+    <string name="payment_data">Платежные данные</string>
+
+    <string name="passport_field_surname_placeholder_text">Фамилия</string>
+    <string name="passport_field_name_placeholder_text">Имя</string>
+    <string name="passport_field_second_name_placeholder_text">Отчество</string>
+    <string name="passport_field_passport_series_placeholder_text">Серия паспорта</string>
+    <string name="passport_field_passport_number_placeholder_text">Номер паспорта</string>
+    <string name="passport_field_registration_address_placeholder_text">Адрес регистрации</string>
+    <string name="passport_field_house_num_placeholder_text">Дом</string>
+    <string name="passport_field_block_num_placeholder_text">Корпус</string>
+    <string name="passport_field_room_num_placeholder_text">Квартира</string>
+>>>>>>> zaya/src/main/res/values/strings.xml
 
 </resources>

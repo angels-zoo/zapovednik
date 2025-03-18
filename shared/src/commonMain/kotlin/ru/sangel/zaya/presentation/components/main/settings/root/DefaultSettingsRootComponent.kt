@@ -1,22 +1,45 @@
 package ru.sangel.zaya.presentation.components.main.settings.root
 
 import com.arkivanov.decompose.ComponentContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
+import ru.sangel.zaya.data.users.user_local.UserLocalRepository
+import ru.sangel.zaya.presentation.components.BaseComponent
+import ru.sangel.zaya.presentation.components.main.settings.root.SettingsRootComponent.Model
+import kotlin.coroutines.CoroutineContext
 
 class DefaultSettingsRootComponent(
-    private val componentContext: ComponentContext,
     private val toAccount: () -> Unit,
+    private val toContact: () -> Unit,
     private val toPrivacy: () -> Unit,
     private val toAbout: () -> Unit,
-    private val toContact: () -> Unit,
     private val toDebug: () -> Unit,
-) : SettingsRootComponent,
-    ComponentContext by componentContext {
-    override val items: List<Pair<String, () -> Unit>> =
-        mutableListOf(
-            "Аккаунт" to toAccount,
-            "Контакты" to toContact,
-            "Приватность" to toPrivacy,
-            "О приложении" to toAbout,
-            "Debug" to toDebug,
-        )
+    componentContext: ComponentContext,
+    coroutineContext: CoroutineContext = Dispatchers.IO
+) : SettingsRootComponent, BaseComponent(componentContext, coroutineContext), KoinComponent {
+
+    private val userRepo: UserLocalRepository by inject()
+
+    private val _screenState: MutableStateFlow<Model> = MutableStateFlow(Model.Loading)
+    override val screenState: StateFlow<Model> = _screenState.asStateFlow()
+
+    override fun navigateToAccount() = toAccount()
+    override fun navigateToContacts() = toContact()
+    override fun navigateToPrivacy() = toPrivacy()
+    override fun navigateToAbout() = toAbout()
+    override fun navigateToDebug() = toDebug()
+
+    init {
+        getUser()
+    }
+
+    private fun getUser() {
+        coroutineScope.launchWithExceptionHandler {
+            _screenState.value = Model.Success(userLocal = userRepo.getMyUser())
+        }
+    }
 }

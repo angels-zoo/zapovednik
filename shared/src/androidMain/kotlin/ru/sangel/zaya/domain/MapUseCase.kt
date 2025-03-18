@@ -7,12 +7,12 @@ import com.yandex.mapkit.geometry.Point
 import io.ktor.util.decodeBase64Bytes
 import kotlinx.coroutines.flow.map
 import ru.sangel.zaya.app.ui.uiEntities.MapPointUiEntity
-import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepository
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
 class MapUseCase(
-    private val usersRepository: UsersRepository,
+    usersRepository: UsersRemoteRepository,
 ) {
     @OptIn(ExperimentalEncodingApi::class)
     val mapPoints =

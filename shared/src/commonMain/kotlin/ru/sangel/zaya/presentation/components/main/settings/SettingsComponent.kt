@@ -6,37 +6,37 @@ import ru.sangel.zaya.presentation.components.main.settings.about.AboutAppCompon
 import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactsComponent
 import ru.sangel.zaya.presentation.components.main.settings.debug.DebugComponent
 import ru.sangel.zaya.presentation.components.main.settings.privacy.PrivacyComponent
-import ru.sangel.zaya.presentation.components.main.settings.profile.ProfileComponent
+import ru.sangel.zaya.presentation.components.main.settings.account.AccountComponent
 import ru.sangel.zaya.presentation.components.main.settings.root.SettingsRootComponent
 
 interface SettingsComponent {
-    val stack: Value<ChildStack<*, ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child>>
+    val stack: Value<ChildStack<*, Child>>
 
     fun onBack()
 
     sealed class Child {
         class Root(
             val component: SettingsRootComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+        ) : Child()
 
         class Account(
-            val component: ProfileComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
-
-        class About(
-            val component: AboutAppComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+            val component: AccountComponent,
+        ) : Child()
 
         class Privacy(
             val component: PrivacyComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+        ) : Child()
 
         class Contacts(
             val component: ContactsComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+        ) : Child()
 
         class Debug(
             val component: DebugComponent,
-        ) : ru.sangel.zaya.presentation.components.main.settings.SettingsComponent.Child()
+        ) : Child()
+
+        class About(
+            val component: AboutAppComponent,
+        ) : Child()
     }
 }

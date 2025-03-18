@@ -19,7 +19,7 @@ import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.data.messages.source.NotificationsSource
 import ru.sangel.zaya.data.settings.AppPrefs
-import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.utils.showLogToast
 
 actual class MessagesRepositoryImpl :
@@ -33,7 +33,7 @@ actual class MessagesRepositoryImpl :
 
     private val mapRepository by inject<MapRepository>()
     private val contactsRepository by inject<ContactsRepository>()
-    private val userRepository by inject<UsersRepository>()
+    private val userRepository by inject<UsersRemoteRepository>()
     private val firebaseRepository by inject<FirebaseRepository>()
     private val notificationsSource by inject<NotificationsSource>()
 

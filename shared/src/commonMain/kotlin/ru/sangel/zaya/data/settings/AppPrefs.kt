@@ -21,7 +21,8 @@ interface AppPrefs {
     companion object {
         val ACCESS_TOKEN = stringPreferencesKey("access_token")
         val REFRESH_TOKEN = stringPreferencesKey("refresh_token")
-        val SHOW_LOCATION_TO = stringPreferencesKey("show_location_to")
+        val IS_SHOW_LOCATION_TO_SELECTED_CONTACTS = booleanPreferencesKey("selected_contacts")
+        val IS_SHOW_LOCATION_TO_NEARBY_USERS = booleanPreferencesKey("nearby_users")
 
         val EMERGENCY_PHONE_NUMBER = stringPreferencesKey("emergency_phone_number")
         val EMERGENCY_INCOMING_PHONE_NUMBER =

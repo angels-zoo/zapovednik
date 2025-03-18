@@ -14,6 +14,7 @@ fun commonModule() =
             settingsModule,
             ktorfitModule,
             sourceModule,
+//            stubSourceModule,
             repoModule,
             componentModule,
         )

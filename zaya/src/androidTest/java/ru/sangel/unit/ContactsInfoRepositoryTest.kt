@@ -8,7 +8,7 @@ import org.junit.Test
 import org.koin.java.KoinJavaComponent
 import ru.sangel.zaya.data.contacts.ContactsRepository
 
-class ContactsRepositoryTest {
+class ContactsInfoRepositoryTest {
     @get:Rule
     val runtimePermissionRule: GrantPermissionRule =
         GrantPermissionRule.grant(Manifest.permission.READ_CONTACTS)

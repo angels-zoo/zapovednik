@@ -1,5 +1,6 @@
 package ru.sangel.zaya.presentation.components.login.signUp
 
+import android.net.Uri
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.slot.ChildSlot
 import com.arkivanov.decompose.router.slot.SlotNavigation
@@ -11,6 +12,7 @@ import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
 import ru.sangel.zaya.data.auth.AuthRepository
+import ru.sangel.zaya.data.users.user_local.UserLocalRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.signUp.consents.ConsentTextComponent
 import ru.sangel.zaya.presentation.components.login.signUp.consents.DefaultConsentTextComponent
@@ -23,9 +25,10 @@ import kotlin.coroutines.CoroutineContext
 
 class DefaultSignUpComponent(
     private val authRepository: AuthRepository,
-    private val phoneNumber: String,
     private val onBack: () -> Unit,
     private val toMain: () -> Unit,
+    private val userRepo: UserLocalRepository,
+    phoneNumber: String,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : SignUpComponent, BaseComponent(componentContext, coroutineContext) {
@@ -87,6 +90,8 @@ class DefaultSignUpComponent(
                     result.fold(
                         onSuccess = { registration ->
                             if (registration.accessToken != null && registration.refreshToken != null) {
+                                userRepo.setUserName(model.value.firstName.text)
+                                userRepo.setUserSurname(model.value.lastName.text)
                                 toMain()
                             } else {
                                 _model.update { it.copy(state = States.Error("Tokens are missing")) }
@@ -109,6 +114,14 @@ class DefaultSignUpComponent(
         onBack.invoke()
     }
 
+    override fun setUserImage(uri: Uri): Boolean {
+        return userRepo.setUserImage(uri)
+    }
+
+    override suspend fun getUserImageFilePath(): String? {
+        return userRepo.getMyUser().imageFilePath
+    }
+
     override fun onConsentBoxClick(consent: Consent) {
         _model.update { model ->
             val newConsents = model.consents.toMutableList().also { list ->
@@ -126,8 +139,8 @@ class DefaultSignUpComponent(
         slotNavigation.activate(SignUpConfig(consent.consentType))
     }
 
-    override fun changePhoto(isPhotoLoaded: Boolean) {
-        _model.update { it.copy(isPhotoLoaded = isPhotoLoaded) }
+    override fun onPhotoLoaded() {
+        _model.update { it.copy(isPhotoLoaded = true) }
     }
 
     @Serializable

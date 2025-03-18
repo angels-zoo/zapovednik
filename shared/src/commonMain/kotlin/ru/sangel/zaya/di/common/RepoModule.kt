@@ -29,14 +29,14 @@ import ru.sangel.zaya.data.messages.source.NotificationsSource
 import ru.sangel.zaya.data.messages.source.StubNotificationsSource
 import ru.sangel.zaya.data.users.KtorfitUsersSource
 import ru.sangel.zaya.data.users.StubUsersSource
-import ru.sangel.zaya.data.users.UsersRepository
-import ru.sangel.zaya.data.users.UsersRepositoryImpl
+import ru.sangel.zaya.data.users.UsersRemoteRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepositoryImpl
 import ru.sangel.zaya.data.users.UsersSource
 
 val repoModule =
     module {
         singleOf(::AuthRepositoryImpl) bind AuthRepository::class
-        singleOf(::UsersRepositoryImpl) bind UsersRepository::class
+        singleOf(::UsersRemoteRepositoryImpl) bind UsersRemoteRepository::class
         singleOf(::ContactsRepositoryImpl) bind ContactsRepository::class
         singleOf(::DeviceRepositoryImpl) bind DeviceRepository::class
         singleOf(::FirebaseRepositoryImpl) bind FirebaseRepository::class

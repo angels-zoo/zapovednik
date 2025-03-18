@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.map
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import ru.sangel.zaya.data.AppDatabase
-import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.contacts.api.FavoritesSource
 import ru.sangel.zaya.data.contacts.db.ContactsDao
 import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactUiEntity
