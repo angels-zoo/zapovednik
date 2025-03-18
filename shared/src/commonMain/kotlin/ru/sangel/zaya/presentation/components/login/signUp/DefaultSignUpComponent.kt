@@ -11,8 +11,6 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.users.user_local.UserLocalRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
@@ -27,14 +25,13 @@ import kotlin.coroutines.CoroutineContext
 
 class DefaultSignUpComponent(
     private val authRepository: AuthRepository,
-    private val phoneNumber: String,
     private val onBack: () -> Unit,
     private val toMain: () -> Unit,
+    private val userRepo: UserLocalRepository,
+    phoneNumber: String,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO,
-) : SignUpComponent, BaseComponent(componentContext, coroutineContext), KoinComponent {
-
-    private val userRepo: UserLocalRepository by inject()
+) : SignUpComponent, BaseComponent(componentContext, coroutineContext) {
 
     private val _model = MutableValue(ModelSignUp.init(phoneNumber))
     override val model: Value<ModelSignUp> = _model

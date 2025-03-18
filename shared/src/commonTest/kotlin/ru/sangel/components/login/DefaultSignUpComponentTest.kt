@@ -12,6 +12,7 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.auth.entities.AuthTokens
+import ru.sangel.zaya.data.users.user_local.UserLocalRepository
 import ru.sangel.zaya.presentation.components.login.signUp.DefaultSignUpComponent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.Consent
 import ru.sangel.zaya.presentation.components.login.signUp.entities.ModelSignUp
@@ -26,6 +27,7 @@ import kotlin.test.assertEquals
 class DefaultSignUpComponentTest {
 
     private val authRepository: AuthRepository = mock()
+    private val userRepo: UserLocalRepository = mock()
     private val onBack: () -> Unit = mock()
     private val toMain: () -> Unit = mock()
 
@@ -37,7 +39,8 @@ class DefaultSignUpComponentTest {
         authRepository = authRepository,
         phoneNumber = "",
         toMain = toMain,
-        onBack = onBack
+        onBack = onBack,
+        userRepo = userRepo
     )
 
     @Test
@@ -124,6 +127,8 @@ class DefaultSignUpComponentTest {
                 phone = ""
             )
         ).thenReturn(Result.success(mockAuthTokens))
+        `when`(userRepo.setUserName("")).thenReturn(true)
+        `when`(userRepo.setUserSurname("")).thenReturn(true)
 
 
         component.signUp()
