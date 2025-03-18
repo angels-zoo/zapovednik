@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+  <path
+      android:pathData="M13.998,11.998L13.998,18.997"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#5C811C"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M13.998,11.998L13.998,18.997"
+      android:strokeAlpha="0.2"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#000000"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M13.998,8.999m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0"
+      android:fillColor="#5C811C"/>
+  <path
+      android:pathData="M13.998,8.999m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0"
+      android:fillColor="#000000"
+      android:fillAlpha="0.2"/>
+  <path
+      android:pathData="M16.888,26.675L16.888,26.675L16.882,26.676C16.436,26.781 15.196,27 14,27H3.599C2.719,27 2.268,25.946 2.876,25.31L4.2,23.924L4.832,23.262L4.228,22.574C2.077,20.122 0.926,16.951 1.004,13.689C1.082,10.428 2.383,7.316 4.649,4.969C6.915,2.623 9.98,1.214 13.237,1.022C16.493,0.831 19.703,1.871 22.228,3.935C24.754,6 26.411,8.939 26.87,12.168C27.33,15.398 26.559,18.682 24.709,21.369C22.86,24.056 20.068,25.95 16.888,26.675Z"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#5C811C"/>
+  <path
+      android:pathData="M16.888,26.675L16.888,26.675L16.882,26.676C16.436,26.781 15.196,27 14,27H3.599C2.719,27 2.268,25.946 2.876,25.31L4.2,23.924L4.832,23.262L4.228,22.574C2.077,20.122 0.926,16.951 1.004,13.689C1.082,10.428 2.383,7.316 4.649,4.969C6.915,2.623 9.98,1.214 13.237,1.022C16.493,0.831 19.703,1.871 22.228,3.935C24.754,6 26.411,8.939 26.87,12.168C27.33,15.398 26.559,18.682 24.709,21.369C22.86,24.056 20.068,25.95 16.888,26.675Z"
+      android:strokeAlpha="0.2"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#000000"/>
+</vector>

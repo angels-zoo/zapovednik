@@ -1,5 +1,6 @@
 package ru.sangel.zaya.ui.login
 
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -10,9 +11,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -94,7 +95,9 @@ fun SignUpScreen(
         }
         item {
             PhotoPlaceholder(
-                onSaveBitmap = { component.changePhoto(isPhotoLoaded = true) }
+                onPhotoSaved = component::onPhotoLoaded,
+                setUserImage = component::setUserImage,
+                getUserImageFilePath = component::getUserImageFilePath
             )
         }
         items(
@@ -113,6 +116,7 @@ fun SignUpScreen(
                         else focusManager.clearFocus()
                     }
                 )
+
                 else -> KeyboardActions(onNext = { focusManager.moveFocus(FocusDirection.Down) })
             }
             SangelTextField(
@@ -164,9 +168,7 @@ fun SignUpScreen(
         }
         item {
             Spacer(
-                Modifier.windowInsetsBottomHeight(
-                    WindowInsets.systemBars
-                )
+                Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars)
             )
         }
     }
@@ -197,9 +199,18 @@ private class PreviewSignUpComponent : SignUpComponent {
             : Value<ChildSlot<Unit, ConsentTextComponent>> = MutableValue(ChildSlot())
 
     override fun changePersonalInfoText(personalInfo: PersonalInfo) {}
-    override fun changePhoto(isPhotoLoaded: Boolean) {}
+    override fun onPhotoLoaded() {}
+
     override fun signUp() {}
     override fun onBack() {}
+    override fun setUserImage(uri: Uri): Boolean {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun getUserImageFilePath(): String? {
+        TODO("Not yet implemented")
+    }
+
     override fun onConsentBoxClick(consent: Consent) {}
     override fun onConsentLinkClick(consent: Consent) {}
 }

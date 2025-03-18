@@ -9,7 +9,7 @@ import org.koin.core.component.get
 import org.koin.core.context.startKoin
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.di.commonModule
-import ru.sangel.zaya.di.platfromModule
+import ru.sangel.zaya.di.platformModule
 
 class App :
     Application(),
@@ -21,7 +21,7 @@ class App :
             androidLogger()
             modules(
                 commonModule(),
-                platfromModule,
+                platformModule,
             )
         }
 

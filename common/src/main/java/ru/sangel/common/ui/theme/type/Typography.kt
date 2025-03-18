@@ -29,6 +29,11 @@ object FigmaTextStyles {
         fontWeight = FontWeight.Normal,
         color = FigmaColors.major_black
     )
+    val subtitle = TextStyle(
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Medium,
+        color = FigmaColors.grey_symbols
+    )
 }
 
 @Immutable
@@ -36,7 +41,8 @@ data class ExtendedTextStyles(
     val minorTxt: TextStyle,
     val bodyTxt: TextStyle,
     val header: TextStyle,
-    val forComments: TextStyle
+    val forComments: TextStyle,
+    val subtitle: TextStyle
 )
 
 val LocalExtendedTextStyles = staticCompositionLocalOf<ExtendedTextStyles> {
@@ -48,5 +54,6 @@ fun sangelDefaultThemeExtendedTextStyles() : ExtendedTextStyles = ExtendedTextSt
     minorTxt = FigmaTextStyles.minor_txt,
     bodyTxt = FigmaTextStyles.body_txt,
     header = FigmaTextStyles.header,
-    forComments = FigmaTextStyles.for_comments
+    forComments = FigmaTextStyles.for_comments,
+    subtitle = FigmaTextStyles.subtitle
 )

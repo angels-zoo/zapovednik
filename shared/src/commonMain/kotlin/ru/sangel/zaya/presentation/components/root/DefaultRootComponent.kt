@@ -17,8 +17,8 @@ import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.data.map.MapRepository
-import ru.sangel.zaya.data.settings.AppPrefs
-import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepository
+import ru.sangel.zaya.data.users.user_local.UserLocalRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.DefaultLoginComponent
 import ru.sangel.zaya.presentation.components.login.LoginComponent
@@ -27,12 +27,12 @@ import ru.sangel.zaya.presentation.components.main.MainComponent
 
 class DefaultRootComponent(
     componentContext: ComponentContext,
-    private val startScreen: TopConfig,
+    startScreen: TopConfig,
 ) : RootComponent, BaseComponent(componentContext) {
 
     private val authRepository: AuthRepository by inject(AuthRepository::class.java)
-    private val appPrefs: AppPrefs by inject(AppPrefs::class.java)
-    private val usersRepository: UsersRepository by inject(UsersRepository::class.java)
+    private val userLocalRepository: UserLocalRepository by inject(UserLocalRepository::class.java)
+    private val usersRepository: UsersRemoteRepository by inject(UsersRemoteRepository::class.java)
     private val mapRepository: MapRepository by inject(MapRepository::class.java)
     private val deviceRepository: DeviceRepository by inject(DeviceRepository::class.java)
     private val firebaseRepository: FirebaseRepository by inject(FirebaseRepository::class.java)
@@ -65,7 +65,6 @@ class DefaultRootComponent(
         DefaultLoginComponent(
             authRepository = authRepository,
             firebaseRepository = firebaseRepository,
-            appPrefs = appPrefs,
             toMain = {
                 coroutineScope.launch {
                     withContext(Dispatchers.Main) {
@@ -73,7 +72,8 @@ class DefaultRootComponent(
                     }
                 }
             },
-            componentContext = componentContext
+            componentContext = componentContext,
+            userLocalRepository = userLocalRepository
         )
 
     private fun mainComponent(componentContext: ComponentContext): MainComponent =

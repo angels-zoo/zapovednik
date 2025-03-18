@@ -1,17 +1,12 @@
-package ru.sangel.zaya.utils
+package ru.sangel.zaya.data.users.user_local
 
 import android.content.Context
-import android.graphics.BitmapFactory
-import android.graphics.ImageDecoder
 import android.net.Uri
-import android.os.Build
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import java.io.File
 import java.io.FileOutputStream
+import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
-import java.io.IOException
 
 private const val FILE_NAME = "profile_pic.png"
 private const val DIR_NAME = "images"

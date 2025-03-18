@@ -14,6 +14,7 @@ import ru.sangel.zaya.LOGIN_STACK
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.data.settings.AppPrefs
+import ru.sangel.zaya.data.users.user_local.UserLocalRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.checkCode.DefaultConfirmCodeComponent
 import ru.sangel.zaya.presentation.components.login.onboarding.DefaultOnboardingComponent
@@ -24,7 +25,7 @@ import kotlin.coroutines.CoroutineContext
 class DefaultLoginComponent(
     private val authRepository: AuthRepository,
     private val firebaseRepository: FirebaseRepository,
-    private val appPrefs: AppPrefs,
+    private val userLocalRepository: UserLocalRepository,
     private val componentContext: ComponentContext,
     private val toMain: () -> Unit,
     coroutineContext: CoroutineContext = Dispatchers.IO
@@ -72,7 +73,8 @@ class DefaultLoginComponent(
             authRepository = authRepository,
             componentContext = componentContext,
             onBack = navigation::pop,
-            toMain = toMain
+            toMain = toMain,
+            userRepo = userLocalRepository
         )
 
     private fun onboardingComponent(componentContext: ComponentContext) =

@@ -1,5 +1,6 @@
 package ru.sangel.zaya.ui.components
 
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.border
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,11 +19,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -31,37 +31,34 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
-import coil3.compose.SubcomposeAsyncImage
-import coil3.request.crossfade
+import kotlinx.coroutines.launch
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
-import ru.sangel.zaya.utils.getImageFilePath
-import ru.sangel.zaya.utils.saveImageFromUri
 
 @Composable
 fun PhotoPlaceholder(
-    onSaveBitmap: () -> Unit
+    onPhotoSaved: () -> Unit,
+    setUserImage: (Uri) -> Boolean,
+    getUserImageFilePath: suspend () -> String?
 ) {
-    val context = LocalContext.current
     var imageFilePath by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent(),
         onResult = { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
 
-            val isSaveSuccessful = saveImageFromUri(
-                context = context,
-                imageUri = uri
-            )
+            val isSaveSuccessful = setUserImage(uri)
 
             if (isSaveSuccessful) {
-                imageFilePath = getImageFilePath(context)
-                onSaveBitmap()
+                scope.launch {
+                    imageFilePath = getUserImageFilePath()?.also { onPhotoSaved() }
+                }
             }
         }
     )
     LaunchedEffect(imageFilePath) {
-        imageFilePath = getImageFilePath(context)
+        imageFilePath = getUserImageFilePath()
     }
 
     PhotoPlaceholderBox(
@@ -91,14 +88,13 @@ private fun PhotoPlaceholderBox(
             .clickable(onClick = onClick)
     ) {
         if (imageFilePath != null) {
-            SubcomposeAsyncImage(
+            val context = LocalContext.current
+            val imageLoader = remember(context) { ImageLoader.Builder(context).build() }
+            AsyncImage(
                 model = imageFilePath,
                 contentDescription = "User Profile Picture",
                 contentScale = ContentScale.Crop,
-                imageLoader = ImageLoader.Builder(context = LocalContext.current)
-                    .crossfade(true)
-                    .build(),
-                loading = { CircularProgressIndicator() },
+                imageLoader = imageLoader,
                 modifier = Modifier.fillMaxSize()
             )
         } else {

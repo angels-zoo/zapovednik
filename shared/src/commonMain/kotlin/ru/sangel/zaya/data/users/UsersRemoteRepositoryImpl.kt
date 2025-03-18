@@ -9,9 +9,9 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
 import ru.sangel.zaya.data.entities.UserEntity
 
-class UsersRepositoryImpl(
+class UsersRemoteRepositoryImpl(
     private val usersSource: UsersSource,
-) : UsersRepository {
+) : UsersRemoteRepository {
 
     override val nearUsers: Flow<List<UserEntity>> =
         flow {
@@ -24,9 +24,9 @@ class UsersRepositoryImpl(
 
     override suspend fun setMineLocation(
         latitude: Double,
-        longtitude: Double,
+        longitude: Double,
     ) {
-        usersSource.setLocation(latitude, longtitude)
+        usersSource.setLocation(latitude, longitude)
     }
 
 

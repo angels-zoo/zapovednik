@@ -7,14 +7,14 @@ import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.device.DeviceRepository
-import ru.sangel.zaya.data.users.UsersRepository
+import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import kotlin.coroutines.CoroutineContext
 
 class DefaultDeviceComponent(
     private val componentContext: ComponentContext,
     private val deviceRepository: DeviceRepository,
-    private val usersRepository: UsersRepository,
+    private val usersRepository: UsersRemoteRepository,
     private val toAddDevice: () -> Unit,
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : DeviceComponent, BaseComponent(componentContext, coroutineContext) {
