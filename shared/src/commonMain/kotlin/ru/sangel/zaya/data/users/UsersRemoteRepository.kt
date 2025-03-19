@@ -2,6 +2,7 @@ package ru.sangel.zaya.data.users
 
 import kotlinx.coroutines.flow.Flow
 import ru.sangel.zaya.data.entities.UserEntity
+import ru.sangel.zaya.data.users.entities.PassportRequestEntity
 
 interface UsersRemoteRepository {
     val nearUsers: Flow<List<UserEntity>>
@@ -29,4 +30,17 @@ interface UsersRemoteRepository {
     suspend fun setVisibilityType(
         visibilityType: String
     ): Result<Unit>
+
+    suspend fun editPassport(
+        name: String?,
+        surname: String?,
+        patronymic: String?,
+        passportSeries: String?,
+        passportNumber: String?,
+        passportAgency: String?,
+        passportCode: String?,
+        passportAddress: String?
+    ): Result<Unit>
+
+    suspend fun getPassport() : Result<PassportRequestEntity>
 }

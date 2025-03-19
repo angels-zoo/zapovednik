@@ -6,6 +6,7 @@ import ru.sangel.zaya.data.entities.UserEntity
 import ru.sangel.zaya.data.map.entities.LocationEntity
 import ru.sangel.zaya.data.users.entities.EditAccountRequestEntity
 import ru.sangel.zaya.data.users.entities.EditPhotoRequestEntity
+import ru.sangel.zaya.data.users.entities.PassportRequestEntity
 import ru.sangel.zaya.data.users.entities.SetVisibilityTypeRequestEntity
 
 class KtorfitUsersSource(
@@ -49,4 +50,30 @@ class KtorfitUsersSource(
         wrapKtorfitExceptions {
             userApi.setVisibilityType(SetVisibilityTypeRequestEntity(visibilityType))
         } as Unit
+
+    override suspend fun editPassport(
+        name: String?,
+        surname: String?,
+        patronymic: String?,
+        passportSeries: String?,
+        passportNumber: String?,
+        passportAgency: String?,
+        passportCode: String?,
+        passportAddress: String?
+    ) = wrapKtorfitExceptions {
+        userApi.editPassport(
+            PassportRequestEntity(
+                name,
+                surname,
+                patronymic,
+                passportSeries,
+                passportNumber,
+                passportAgency,
+                passportCode,
+                passportAddress))
+    } as Unit
+
+    override suspend fun getPassport() : PassportRequestEntity = wrapKtorfitExceptions {
+        userApi.getPassport()
+    } as PassportRequestEntity
 }

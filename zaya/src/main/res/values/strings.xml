@@ -79,6 +79,8 @@
     <string name="passport_field_second_name_placeholder_text">Отчество</string>
     <string name="passport_field_passport_series_placeholder_text">Серия паспорта</string>
     <string name="passport_field_passport_number_placeholder_text">Номер паспорта</string>
+    <string name="passport_field_passport_agency_placeholder_text">Название органа, выдавшего паспорт</string>
+    <string name="passport_field_passport_code_placeholder_text">Код подразделения</string>
     <string name="passport_field_registration_address_placeholder_text">Адрес регистрации</string>
     <string name="passport_field_house_num_placeholder_text">Дом</string>
     <string name="passport_field_block_num_placeholder_text">Корпус</string>
