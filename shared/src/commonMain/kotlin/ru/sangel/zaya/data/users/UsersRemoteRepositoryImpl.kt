@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
 import ru.sangel.zaya.data.entities.UserEntity
+import ru.sangel.zaya.data.users.entities.PassportRequestEntity
 
 class UsersRemoteRepositoryImpl(
     private val usersSource: UsersSource,
@@ -61,6 +62,42 @@ class UsersRemoteRepositoryImpl(
         return try {
             usersSource.setVisibilityType(visibilityType)
             Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun editPassport(
+        name: String?,
+        surname: String?,
+        patronymic: String?,
+        passportSeries: String?,
+        passportNumber: String?,
+        passportAgency: String?,
+        passportCode: String?,
+        passportAddress: String?
+    ): Result<Unit> {
+        return try {
+            usersSource.editPassport(
+                name,
+                surname,
+                patronymic,
+                passportSeries,
+                passportNumber,
+                passportAgency,
+                passportCode,
+                passportAddress
+            )
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun getPassport(): Result<PassportRequestEntity> {
+        return try {
+            val response = usersSource.getPassport()
+            Result.success(response)
         } catch (e: Exception) {
             Result.failure(e)
         }

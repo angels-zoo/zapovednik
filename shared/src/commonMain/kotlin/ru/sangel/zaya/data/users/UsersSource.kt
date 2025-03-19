@@ -1,6 +1,7 @@
 package ru.sangel.zaya.data.users
 
 import ru.sangel.zaya.data.entities.UserEntity
+import ru.sangel.zaya.data.users.entities.PassportRequestEntity
 
 
 interface UsersSource {
@@ -27,4 +28,17 @@ interface UsersSource {
     suspend fun setVisibilityType(
         visibilityType: String
     )
+
+    suspend fun editPassport(
+        name: String?,
+        surname: String?,
+        patronymic: String?,
+        passportSeries: String?,
+        passportNumber: String?,
+        passportAgency: String?,
+        passportCode: String?,
+        passportAddress: String?,
+    )
+
+    suspend fun getPassport() : PassportRequestEntity
 }

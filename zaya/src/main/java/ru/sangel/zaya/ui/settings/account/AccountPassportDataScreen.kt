@@ -52,6 +52,8 @@ private val PassportDataField.placeholderText: String
         PassportFieldType.SECOND_NAME -> stringResource(R.string.passport_field_second_name_placeholder_text)
         PassportFieldType.PASSPORT_SERIES -> stringResource(R.string.passport_field_passport_series_placeholder_text)
         PassportFieldType.PASSPORT_NUMBER -> stringResource(R.string.passport_field_passport_number_placeholder_text)
+        PassportFieldType.PASSPORT_AGENCY -> stringResource(R.string.passport_field_passport_agency_placeholder_text)
+        PassportFieldType.PASSPORT_CODE -> stringResource(R.string.passport_field_passport_code_placeholder_text)
         PassportFieldType.REGISTRATION_ADDRESS -> stringResource(R.string.passport_field_registration_address_placeholder_text)
         PassportFieldType.HOUSE_NUM -> stringResource(R.string.passport_field_house_num_placeholder_text)
         PassportFieldType.BLOCK_NUM -> stringResource(R.string.passport_field_block_num_placeholder_text)
@@ -82,6 +84,16 @@ private val PassportDataField.keyboardOptions: KeyboardOptions
 
         PassportFieldType.PASSPORT_NUMBER -> KeyboardOptions(
             keyboardType = KeyboardType.Number,
+            imeAction = ImeAction.Next
+        )
+
+        PassportFieldType.PASSPORT_AGENCY -> KeyboardOptions(
+            keyboardType = KeyboardType.Text,
+            imeAction = ImeAction.Next
+        )
+
+        PassportFieldType.PASSPORT_CODE -> KeyboardOptions(
+            keyboardType = KeyboardType.Text,
             imeAction = ImeAction.Next
         )
 

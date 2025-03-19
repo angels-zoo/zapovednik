@@ -26,7 +26,28 @@ class DefaultPassportDataComponent(
 
     init {
         coroutineScope.launch {
-            // todo() - get from usersRepo
+            val result = usersRepository.getPassport()
+            result.fold(
+                onSuccess = { passportEntity ->
+                    _model.update {
+                        val updatedFields = it.passportDataFields.map { field ->
+                            when (field.fieldType) {
+                                PassportFieldType.SURNAME -> field.copy(text = passportEntity.surname ?: "")
+                                PassportFieldType.NAME -> field.copy(text = passportEntity.name ?: "")
+                                PassportFieldType.SECOND_NAME -> field.copy(text = passportEntity.patronymic ?: "")
+                                PassportFieldType.PASSPORT_SERIES -> field.copy(text = passportEntity.passportSeries ?: "")
+                                PassportFieldType.PASSPORT_NUMBER -> field.copy(text = passportEntity.passportNumber ?: "")
+                                PassportFieldType.PASSPORT_AGENCY -> field.copy(text = passportEntity.passportAgency ?: "")
+                                PassportFieldType.PASSPORT_CODE -> field.copy(text = passportEntity.passportCode ?: "")
+                                PassportFieldType.REGISTRATION_ADDRESS -> field.copy(text = passportEntity.passportAddress ?: "")
+                                else -> field
+                            }
+                        }
+                        it.copy(passportDataFields = updatedFields)
+                    }
+                },
+                onFailure = {}
+            )
         }
     }
 
@@ -36,11 +57,29 @@ class DefaultPassportDataComponent(
 
     override fun onSaveAndExit() {
         coroutineScope.launch {
-            usersRepository.editAccount(
-                name = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.NAME }?.text,
-                surname = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.SURNAME }?.text,
-                patronymic = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.SECOND_NAME }?.text
-            )
+            with (_model.value.passportDataFields) {
+                val name = find { it.fieldType == PassportFieldType.NAME }?.text
+                val surname = find { it.fieldType == PassportFieldType.SURNAME }?.text
+                val patronymic = find { it.fieldType == PassportFieldType.SECOND_NAME }?.text
+                val passportSeries = find { it.fieldType == PassportFieldType.PASSPORT_SERIES }?.text
+                val passportNumber = find { it.fieldType == PassportFieldType.PASSPORT_NUMBER }?.text
+                val passportAgency = find { it.fieldType == PassportFieldType.PASSPORT_AGENCY }?.text
+                val passportCode = find { it.fieldType == PassportFieldType.PASSPORT_CODE }?.text
+                val passportAddress = find { it.fieldType == PassportFieldType.REGISTRATION_ADDRESS }?.text
+
+                usersRepository.editAccount(name, surname, patronymic)
+
+                usersRepository.editPassport(
+                    name,
+                    surname,
+                    patronymic,
+                    passportSeries,
+                    passportNumber,
+                    passportAgency,
+                    passportCode,
+                    passportAddress
+                )
+            }
             onExit()
         }
     }

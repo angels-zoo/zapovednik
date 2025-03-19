@@ -8,6 +8,7 @@ import io.ktor.client.statement.HttpResponse
 import ru.sangel.zaya.data.map.entities.LocationEntity
 import ru.sangel.zaya.data.users.entities.EditAccountRequestEntity
 import ru.sangel.zaya.data.users.entities.EditPhotoRequestEntity
+import ru.sangel.zaya.data.users.entities.PassportRequestEntity
 import ru.sangel.zaya.data.users.entities.SetVisibilityTypeRequestEntity
 
 interface UserApi {
@@ -36,4 +37,12 @@ interface UserApi {
     suspend fun setVisibilityType(
         @Body setVisibilityTypeRequestEntity: SetVisibilityTypeRequestEntity,
     ): HttpResponse
+
+    @POST("/settings/passport")
+    suspend fun editPassport(
+        @Body passportRequestEntity: PassportRequestEntity,
+    ): HttpResponse
+
+    @GET("/settings/get_passport")
+    suspend fun getPassport(): HttpResponse
 }
