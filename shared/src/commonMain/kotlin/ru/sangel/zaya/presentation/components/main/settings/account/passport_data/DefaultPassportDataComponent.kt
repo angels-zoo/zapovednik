@@ -57,27 +57,29 @@ class DefaultPassportDataComponent(
 
     override fun onSaveAndExit() {
         coroutineScope.launch {
-            val name = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.NAME }?.text
-            val surname = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.SURNAME }?.text
-            val patronymic = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.SECOND_NAME }?.text
-            val passportSeries = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.PASSPORT_SERIES }?.text
-            val passportNumber = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.PASSPORT_NUMBER }?.text
-            val passportAgency = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.PASSPORT_AGENCY }?.text
-            val passportCode = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.PASSPORT_CODE }?.text
-            val passportAddress = _model.value.passportDataFields.find { it.fieldType == PassportFieldType.REGISTRATION_ADDRESS }?.text
+            with (_model.value.passportDataFields) {
+                val name = find { it.fieldType == PassportFieldType.NAME }?.text
+                val surname = find { it.fieldType == PassportFieldType.SURNAME }?.text
+                val patronymic = find { it.fieldType == PassportFieldType.SECOND_NAME }?.text
+                val passportSeries = find { it.fieldType == PassportFieldType.PASSPORT_SERIES }?.text
+                val passportNumber = find { it.fieldType == PassportFieldType.PASSPORT_NUMBER }?.text
+                val passportAgency = find { it.fieldType == PassportFieldType.PASSPORT_AGENCY }?.text
+                val passportCode = find { it.fieldType == PassportFieldType.PASSPORT_CODE }?.text
+                val passportAddress = find { it.fieldType == PassportFieldType.REGISTRATION_ADDRESS }?.text
 
-            usersRepository.editAccount(name, surname, patronymic)
+                usersRepository.editAccount(name, surname, patronymic)
 
-            usersRepository.editPassport(
-                name,
-                surname,
-                patronymic,
-                passportSeries,
-                passportNumber,
-                passportAgency,
-                passportCode,
-                passportAddress
-            )
+                usersRepository.editPassport(
+                    name,
+                    surname,
+                    patronymic,
+                    passportSeries,
+                    passportNumber,
+                    passportAgency,
+                    passportCode,
+                    passportAddress
+                )
+            }
             onExit()
         }
     }
