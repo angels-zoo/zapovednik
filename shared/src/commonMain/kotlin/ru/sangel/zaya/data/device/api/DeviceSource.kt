@@ -6,8 +6,8 @@ interface DeviceSource {
     suspend fun deleteDevice(macAddress: String)
 
     suspend fun createNewEvent(
-        startLatitude: Float,
-        startLongitude: Float,
+        startLatitude: Double,
+        startLongitude: Double,
         calledSecurityGroup: Boolean,
         calledUsers: Boolean
     )

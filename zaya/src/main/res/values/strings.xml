@@ -12,6 +12,7 @@
     <string name="settings">Настройки</string>
     <string name="about_app">О приложении</string>
     <string name="privacy">Приватность</string>
+    <string name="sos_call">Вызов помощи</string>
     <string name="contacts">Контакты</string>
     <string name="all_around">Все поблизости</string>
     <string name="all_around_caption">Пользователи в районе 3000 метров.</string>
@@ -57,6 +58,9 @@
 
     <string name="user_agreement_title">Пользовательское соглашение</string>
     <string name="user_agreement">Полный текст пользовательского соглашения: TODO()</string>
+
+    <string name="sos_call_gbr_info">В случае ложного вызова пользователь несет ответственность в соответствии с правилами пользования устройством.</string>
+    <string name="sos_call_users_info">Вашим избранным контактам и пользователям в радиусе 3000 метров будет отправлена ваша геопозиция с просьбой о помощи.</string>
 
     <string name="rules_of_device_title">Правила пользования устройством</string>
     <string name="rules_of_device">Полный текст правил пользования устройством: TODO()</string>

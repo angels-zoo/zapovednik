@@ -13,6 +13,7 @@ object FigmaColors {
 
     val grey_light = Color(0xFFF3F3F3)
     val grey_symbols = Color(0xFF818181)
+    val grey_dark = Color(0xFFE4E4E4)
 
     val minor_grey = Color(0xFF939191)
 
@@ -31,6 +32,7 @@ data class ExtendedColors(
 
     val greyLight: Color,
     val greySymbols: Color,
+    val greyDark: Color,
 
     val minorGrey: Color,
 
@@ -55,6 +57,7 @@ fun sangelDefaultThemeExtendedColors(
 
     greyLight = FigmaColors.grey_light,
     greySymbols = FigmaColors.grey_symbols,
+    greyDark = FigmaColors.grey_dark,
 
     minorGrey = FigmaColors.minor_grey,
 

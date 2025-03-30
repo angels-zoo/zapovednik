@@ -5,10 +5,12 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
+import ru.sangel.zaya.presentation.entities.SosState
 import kotlin.coroutines.CoroutineContext
 
 class DefaultDeviceComponent(
@@ -33,6 +35,7 @@ class DefaultDeviceComponent(
                 }
             }
         }
+        startCountdown()
     }
 
     override fun getUser() {
@@ -56,4 +59,60 @@ class DefaultDeviceComponent(
     }
 
     override fun toAddDevice() = toAddDevice.invoke()
+
+    private fun startCountdown() {
+        coroutineScope.launchWithExceptionHandler {
+            while (true) {
+                delay(1000L)
+                val updatedState = when (val currentSosState = _model.value.sosState) {
+                    is SosState.FindSavers -> {
+                        val newTime = currentSosState.countdownSec - 1
+                        if (newTime <= 0) SosState.SaversFounded(200)
+                        else SosState.FindSavers(newTime)
+                    }
+                    is SosState.SaversFounded -> {
+                        val newTime = currentSosState.countdownSec - 1
+                        if (newTime <= 0) SosState.Idle
+                        else SosState.SaversFounded(newTime)
+                    }
+                    is SosState.CancelWait -> {
+                        val newTime = currentSosState.countdownSec - 1
+                        if (newTime <= 0) SosState.FindSavers(200)
+                        else SosState.CancelWait(newTime)
+                    }
+                    else -> currentSosState
+                }
+                _model.update { it.copy(sosState = updatedState) }
+            }
+        }
+    }
+
+    override fun createNewEvent(calledSecurityGroup: Boolean, calledUsers: Boolean) {
+        _model.update {
+            it.copy(sosState = SosState.CancelWait(120), isEventCreated = true)
+        }
+        coroutineScope.launchWithExceptionHandler {
+            val lat = usersRepository.getMine().latitude
+            val lon = usersRepository.getMine().longitude
+            if (lat != null && lon != null) {
+                    deviceRepository.createNewEvent(lat, lon, calledSecurityGroup, calledUsers)
+
+            }
+        }
+    }
+
+    override fun stopEvent() {
+        _model.update {
+            it.copy(sosState = SosState.Idle, isEventCreated = false)
+        }
+        coroutineScope.launchWithExceptionHandler {
+            deviceRepository.stopEvent()
+        }
+    }
+
+    override fun getEvent() {
+        coroutineScope.launchWithExceptionHandler {
+            deviceRepository.getEvent()
+        }
+    }
 }
