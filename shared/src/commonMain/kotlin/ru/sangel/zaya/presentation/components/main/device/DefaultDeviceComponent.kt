@@ -24,6 +24,8 @@ class DefaultDeviceComponent(
 
     override val model: Value<DeviceComponent.Model> = _model
 
+    private var isCounting = false
+
     init {
         coroutineScope.launchWithExceptionHandler {
             getUser()
@@ -35,7 +37,6 @@ class DefaultDeviceComponent(
                 }
             }
         }
-        startCountdown()
     }
 
     override fun getUser() {
@@ -61,8 +62,11 @@ class DefaultDeviceComponent(
     override fun toAddDevice() = toAddDevice.invoke()
 
     private fun startCountdown() {
+        if (isCounting) return
+
+        isCounting = true
         coroutineScope.launchWithExceptionHandler {
-            while (true) {
+            while (isCounting) {
                 delay(1000L)
                 val updatedState = when (val currentSosState = _model.value.sosState) {
                     is SosState.FindSavers -> {
@@ -83,20 +87,24 @@ class DefaultDeviceComponent(
                     else -> currentSosState
                 }
                 _model.update { it.copy(sosState = updatedState) }
+
+                if (updatedState is SosState.Idle) {
+                    isCounting = false
+                }
             }
         }
     }
 
     override fun createNewEvent(calledSecurityGroup: Boolean, calledUsers: Boolean) {
         _model.update {
-            it.copy(sosState = SosState.CancelWait(120), isEventCreated = true)
+            it.copy(sosState = SosState.CancelWait(20), isEventCreated = true)
         }
         coroutineScope.launchWithExceptionHandler {
             val lat = usersRepository.getMine().latitude
             val lon = usersRepository.getMine().longitude
             if (lat != null && lon != null) {
-                    deviceRepository.createNewEvent(lat, lon, calledSecurityGroup, calledUsers)
-
+                deviceRepository.createNewEvent(lat, lon, calledSecurityGroup, calledUsers)
+                startCountdown()
             }
         }
     }
@@ -107,6 +115,7 @@ class DefaultDeviceComponent(
         }
         coroutineScope.launchWithExceptionHandler {
             deviceRepository.stopEvent()
+            isCounting = false
         }
     }
 
