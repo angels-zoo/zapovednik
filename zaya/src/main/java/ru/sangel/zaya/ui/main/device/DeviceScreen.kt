@@ -35,7 +35,7 @@ import ru.sangel.zaya.ui.main.sos.common.SliderButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DeviceScreen(component: DeviceComponent) {
+fun SosScreen(component: DeviceComponent) {
     val model by component.model.subscribeAsState()
 
     var sosState = model.sosState
