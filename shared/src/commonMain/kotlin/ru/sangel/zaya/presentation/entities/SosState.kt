@@ -1,4 +1,4 @@
-package ru.sangel.zaya.ui.main.sos.domain
+package ru.sangel.zaya.presentation.entities
 
 import kotlin.time.Duration.Companion.seconds
 

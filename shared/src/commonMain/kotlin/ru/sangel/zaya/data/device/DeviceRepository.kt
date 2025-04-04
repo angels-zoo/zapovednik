@@ -22,8 +22,8 @@ interface DeviceRepository {
     )
 
     suspend fun createNewEvent(
-        startLatitude: Float,
-        startLongitude: Float,
+        startLatitude: Double,
+        startLongitude: Double,
         calledSecurityGroup: Boolean,
         calledUsers: Boolean
     ) : Result<Unit>

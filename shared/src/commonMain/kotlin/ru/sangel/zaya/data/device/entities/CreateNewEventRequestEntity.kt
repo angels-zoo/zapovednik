@@ -6,9 +6,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class CreateNewEventRequestEntity(
     @SerialName("start_latitude")
-    val startLatitude: Float,
+    val startLatitude: Double,
     @SerialName("start_longitude")
-    val startLongitude: Float,
+    val startLongitude: Double,
     @SerialName("called_security_group")
     val calledSecurityGroup: Boolean,
     @SerialName("called_users")

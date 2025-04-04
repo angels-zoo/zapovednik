@@ -31,7 +31,7 @@ import androidx.glance.text.TextDefaults
 import androidx.glance.unit.ColorProvider
 import ru.sangel.common.ui.theme.color.FigmaColors
 import ru.sangel.zaya.R
-import ru.sangel.zaya.ui.main.sos.domain.SosState
+import ru.sangel.zaya.presentation.entities.SosState
 
 
 class SosWidget : GlanceAppWidget() {

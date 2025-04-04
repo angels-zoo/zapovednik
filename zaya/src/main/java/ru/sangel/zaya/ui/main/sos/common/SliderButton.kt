@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
-import ru.sangel.zaya.ui.main.sos.domain.SosState
+import ru.sangel.zaya.presentation.entities.SosState
 import kotlin.math.roundToInt
 
 private enum class AnchorState { Start, End }

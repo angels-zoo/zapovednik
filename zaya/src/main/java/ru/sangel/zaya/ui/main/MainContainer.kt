@@ -44,7 +44,7 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.ui.main.device.ConnectDeviceScreen
-import ru.sangel.zaya.ui.main.device.DeviceScreen
+import ru.sangel.zaya.ui.main.device.SosScreen
 import ru.sangel.zaya.ui.main.map.MapScreen
 import ru.sangel.zaya.ui.settings.SettingsContainer
 import ru.sangel.zaya.presentation.components.main.MainComponent
@@ -66,7 +66,7 @@ fun MainContainer(component: MainComponent) {
             animation = stackAnimation(fade()),
         ) {
             when (val config = it.instance) {
-                is MainComponent.Child.Device -> DeviceScreen(config.component)
+                is MainComponent.Child.Device -> SosScreen(config.component)
                 is MainComponent.Child.Settings -> SettingsContainer(config.component)
                 is MainComponent.Child.Map -> MapScreen(paddingValues, config.component)
                 is MainComponent.Child.AddDevice -> ConnectDeviceScreen(
