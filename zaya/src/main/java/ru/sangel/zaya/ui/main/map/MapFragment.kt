@@ -5,30 +5,24 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewModelScope
 import com.yandex.mapkit.Animation
 import com.yandex.mapkit.MapKitFactory
-import com.yandex.mapkit.layers.ObjectEvent
 import com.yandex.mapkit.map.CameraPosition
 import com.yandex.mapkit.map.CameraUpdateReason
-import com.yandex.mapkit.map.IconStyle
-import com.yandex.mapkit.map.RotationType
 import com.yandex.mapkit.mapview.MapView
-import com.yandex.mapkit.user_location.UserLocationObjectListener
-import com.yandex.mapkit.user_location.UserLocationView
-import com.yandex.runtime.image.ImageProvider
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import org.koin.core.context.GlobalContext.get
 import ru.sangel.zaya.R
 import ru.sangel.zaya.databinding.FragmentMapBinding
-import ru.sangel.zaya.data.map.MapPoints
+import ru.sangel.zaya.presentation.map.MapPointAction
 import ru.sangel.zaya.presentation.map.MapViewModel
 
-class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener {
+
+class MapFragment : Fragment(R.layout.fragment_map) {
     private var mapView: MapView? = null
     private val viewModel: MapViewModel by viewModel()
     private var binding: FragmentMapBinding? = null
@@ -61,8 +55,14 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
         }
 
         setupUserLocationLayer()
-        observeMapZoom()
-        observeMapCameraPosition()
+        observeMapZoom(mapView!!)
+        observeMapCameraPosition(mapView!!)
+        observeMapPoints()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        viewModel.mapPts.deleteAllPoints()
     }
 
     override fun onStop() {
@@ -74,26 +74,42 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
 
     private fun observeMapPoints() {
         val map = mapView!!.mapWindow.map
-        val mapPoints: MapPoints = get()
-        CoroutineScope(Dispatchers.Main).launch {
-            viewModel.mapPoints.collect { points ->
-                points.forEach {
-                    if (!mapPoints.isPointExist(it.userId)) {
-                        mapPoints.addPoint(
-                            it.userId,
-                            map.mapObjects
-                                .addPlacemark()
-                                .setupNearUser(requireContext(), it.location, null, it.name),
-                        )
-                    } else {
-                        mapPoints.updatePoint(it.userId, it.location)
+        viewModel.viewModelScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){
+                viewModel.mapPoints.collect { event ->
+                    when (event) {
+                        is MapPointAction.AddPoint -> {
+                            if (!viewModel.mapPts.isPointExist(event.userId)) {
+                                val mark = map.mapObjects
+                                    .addPlacemark()
+                                    .setupNearUser(requireContext(), event.location, null, event.name)
+                                viewModel.mapPts.addPoint(
+                                    event.userId,
+                                    mark,
+                                )
+                                viewModel.onObjectAdded(mark, requireContext(), R.drawable.ic_map_user)
+
+                            }
+                        }
+                        is MapPointAction.UpdatePoint -> {
+                            val mark = viewModel.mapPts.getPoint(event.userId)
+                            viewModel.mapPts.updatePoint(event.userId, event.location)
+                            if (mark != null) {
+                                mark.geometry = event.location
+                                viewModel.onObjectUpdated(
+                                    mark,
+                                    requireContext(),
+                                    R.drawable.ic_map_user
+                                )
+                            }
+                        }
                     }
                 }
             }
         }
     }
 
-    private fun observeMapCameraPosition() {
+    private fun observeMapCameraPosition(mapView: MapView) {
         mapView?.mapWindow?.map?.addCameraListener { _, cameraPosition, cameraUpdateReason, _ ->
             if (cameraUpdateReason == CameraUpdateReason.GESTURES) {
                 viewModel.setZoom(cameraPosition.zoom)
@@ -102,23 +118,25 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
         }
     }
 
-    private fun observeMapZoom() {
-        CoroutineScope(Dispatchers.Main).launch {
-            viewModel.zoom.collect {
-                mapView?.let { mapView ->
-                    val cameraPosition = mapView.mapWindow.map.cameraPosition
-                    val newCameraPosition =
-                        CameraPosition(
-                            cameraPosition.target,
-                            it,
-                            cameraPosition.azimuth,
-                            cameraPosition.tilt,
+    private fun observeMapZoom(mapView: MapView) {
+        viewModel.viewModelScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.zoom.collect {
+                    mapView?.let { mapView ->
+                        val cameraPosition = mapView.mapWindow.map.cameraPosition
+                        val newCameraPosition =
+                            CameraPosition(
+                                cameraPosition.target,
+                                it,
+                                cameraPosition.azimuth,
+                                cameraPosition.tilt,
+                            )
+                        mapView.mapWindow.map.move(
+                            newCameraPosition,
+                            Animation(Animation.Type.LINEAR, 1f),
+                            null,
                         )
-                    mapView.mapWindow.map.move(
-                        newCameraPosition,
-                        Animation(Animation.Type.LINEAR, 1f),
-                        null,
-                    )
+                    }
                 }
             }
         }
@@ -134,32 +152,7 @@ class MapFragment : Fragment(R.layout.fragment_map), UserLocationObjectListener 
             val mapKit = MapKitFactory.getInstance()
             val userLocation = mapKit.createUserLocationLayer(mapView.mapWindow)
             userLocation.isVisible = true
-
-            userLocation.setObjectListener(this)
         }
     }
-
-    override fun onObjectAdded(p0: UserLocationView) {
-        p0.pin.setIcon(
-            ImageProvider.fromResource(
-                requireContext(),
-                R.drawable.ic_map_pin,
-            ),
-            IconStyle().setScale(0.5f),
-        )
-    }
-
-    override fun onObjectUpdated(
-        p0: UserLocationView,
-        p1: ObjectEvent,
-    ) {
-        p0.arrow.setIcon(
-            ImageProvider.fromResource(requireContext(), R.drawable.ic_map_user),
-            IconStyle()
-                .setScale(0.5f)
-                .setRotationType(RotationType.ROTATE),
-        )
-    }
-
-    override fun onObjectRemoved(p0: UserLocationView) {}
 }
+

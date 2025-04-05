@@ -13,4 +13,6 @@ interface MapPoints {
     fun updatePoint(id: String, location: Point)
 
     fun isPointExist(id: String): Boolean
+
+    fun deleteAllPoints()
 }

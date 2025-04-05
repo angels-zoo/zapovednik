@@ -26,4 +26,8 @@ class MapPointsImpl :
     }
 
     override fun isPointExist(id: String): Boolean = _mapPoints[id] != null
+
+    override fun deleteAllPoints() {
+        _mapPoints.clear()
+    }
 }
