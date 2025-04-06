@@ -65,7 +65,7 @@ class DefaultMainComponent(
         componentContext = componentContext
     )
 
-    private fun mapComponent() = DefaultMapComponent(mapRepository = mapRepository)
+    private fun mapComponent() = DefaultMapComponent(mapRepository, componentContext)
     private fun settingsComponent(context: ComponentContext) = DefaultSettingsComponent(context)
     private fun deviceComponent(componentContext: ComponentContext) = DefaultDeviceComponent(
         componentContext = componentContext,
