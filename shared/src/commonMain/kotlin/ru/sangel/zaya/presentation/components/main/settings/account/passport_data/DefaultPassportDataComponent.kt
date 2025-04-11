@@ -31,7 +31,7 @@ class DefaultPassportDataComponent(
                 onSuccess = { passportEntity ->
                     _model.update {
                         val updatedFields = it.passportDataFields.map { field ->
-                            when (field.fieldType) {
+                            val updatedField = when (field.fieldType) {
                                 PassportFieldType.SURNAME -> field.copy(text = passportEntity.surname ?: "")
                                 PassportFieldType.NAME -> field.copy(text = passportEntity.name ?: "")
                                 PassportFieldType.SECOND_NAME -> field.copy(text = passportEntity.patronymic ?: "")
@@ -42,6 +42,7 @@ class DefaultPassportDataComponent(
                                 PassportFieldType.REGISTRATION_ADDRESS -> field.copy(text = passportEntity.passportAddress ?: "")
                                 else -> field
                             }
+                            updatedField.copy(isValid = updatedField.validityStatus)
                         }
                         it.copy(passportDataFields = updatedFields)
                     }
@@ -87,6 +88,7 @@ class DefaultPassportDataComponent(
     override fun onExitUnsaved() = onExit()
 
     override fun onFieldChange(field: PassportDataField) {
+        val field = field.copy(isValid = field.validityStatus)
         _model.update { state ->
             state.copy(
                 passportDataFields = state.passportDataFields.map {

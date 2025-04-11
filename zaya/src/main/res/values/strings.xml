@@ -46,6 +46,7 @@
     <string name="last_name_example">Иванова</string>
     <string name="phone">Телефон</string>
     <string name="enter">Войти</string>
+    <string name="save">Сохранить изменения</string>
     <string name="who_can_see_your_geo">Кто может видеть ваше местоположение на карте?</string>
     <string name="code_has_been_sent_to_number">На номер %1$s был отправлен код-подтвержение.</string>
     <string name="get_new_code_in">Получить новый код через</string>
