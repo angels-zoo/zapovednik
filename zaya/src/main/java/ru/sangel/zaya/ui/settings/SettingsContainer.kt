@@ -14,6 +14,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,6 +29,7 @@ import com.arkivanov.decompose.extensions.compose.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.router.stack.ChildStack
+import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.main.settings.SettingsComponent
 
@@ -38,7 +40,7 @@ fun SettingsContainer(component: SettingsComponent) {
         topBar = {
             SettingsTopAppBar(stack, component)
         },
-        containerColor = Color.Transparent,
+        containerColor = SangelTheme.colors.majorWhite,
     ) { paddingValues ->
         Children(
             stack = stack,
@@ -63,10 +65,14 @@ private fun SettingsTopAppBar(
     stack: ChildStack<*, SettingsComponent.Child>,
     component: SettingsComponent
 ) {
-    CenterAlignedTopAppBar(
+    TopAppBar(
         title = {
             AnimatedContent(targetState = stack) {
-                Text(it.getTopBarTitle())
+                Text(
+                    text = it.getTopBarTitle(),
+                    style = SangelTheme.textStyles.header,
+                    modifier = Modifier.padding(start = 28.dp)
+                )
             }
         },
         navigationIcon = {
@@ -77,7 +83,7 @@ private fun SettingsTopAppBar(
             ) {
                 IconButton(
                     onClick = component::onBack,
-                    modifier = Modifier.padding(start = 24.dp),
+                    modifier = Modifier.padding(start = 16.dp),
                 ) {
                     Image(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -87,7 +93,7 @@ private fun SettingsTopAppBar(
             }
         },
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = SangelTheme.colors.majorWhite,
         )
     )
 }
