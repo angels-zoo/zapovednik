@@ -34,6 +34,7 @@ class DefaultPrivacyComponent(
         _model.update { it.copy(isFavContactsSeeGeo = newValue) }
         coroutineScope.launchWithExceptionHandler {
             appPrefs.setValue(AppPrefs.IS_SHOW_LOCATION_TO_SELECTED_CONTACTS, newValue)
+            updateVisibilityType()
         }
     }
 
@@ -42,6 +43,7 @@ class DefaultPrivacyComponent(
         _model.update { it.copy(isNearbyUsersSeeGeo = newValue) }
         coroutineScope.launchWithExceptionHandler {
             appPrefs.setValue(AppPrefs.IS_SHOW_LOCATION_TO_NEARBY_USERS, newValue)
+            updateVisibilityType()
         }
     }
 
@@ -57,6 +59,7 @@ class DefaultPrivacyComponent(
                     isNearbyUsersSeeGeo = isNearbyUsersSeeGeo
                 )
             }
+            updateVisibilityType()
         }
     }
 
@@ -68,11 +71,29 @@ class DefaultPrivacyComponent(
         }
     }
 
+    private fun updateVisibilityType() {
+        val isFavContactsSeeGeo = _model.value.isFavContactsSeeGeo
+        val isNearbyUsersSeeGeo = _model.value.isNearbyUsersSeeGeo
+
+        val visibilityType = when {
+            isFavContactsSeeGeo && !isNearbyUsersSeeGeo -> "Избранные контакты"
+            !isFavContactsSeeGeo && !isNearbyUsersSeeGeo -> "Никто"
+            isNearbyUsersSeeGeo -> {
+                _model.update { it.copy(isFavContactsSeeGeo = true) }
+                "Все"
+            }
+            else -> "Никто"
+        }
+
+        coroutineScope.launchWithExceptionHandler {
+            usersRepository.setVisibilityType(visibilityType)
+        }
+    }
+
     companion object {
         const val MAX_DISPLAYED_CONTACTS = 3
         private fun createContactsPreviewText(favContacts: List<ContactUiEntity>): String {
             var outStr = ""
-
             favContacts.forEachIndexed { i, item ->
                 if (i >= MAX_DISPLAYED_CONTACTS) return@forEachIndexed
                 outStr += "${item.name} "
