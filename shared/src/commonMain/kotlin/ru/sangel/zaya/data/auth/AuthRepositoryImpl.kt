@@ -5,6 +5,7 @@ import ru.sangel.zaya.AuthException
 import ru.sangel.zaya.TokenExpiredException
 import ru.sangel.zaya.TokenNotFoundException
 import ru.sangel.zaya.data.auth.entities.AuthTokens
+import ru.sangel.zaya.data.auth.entities.CheckCodeResponseEntity
 import ru.sangel.zaya.data.settings.AppPrefs
 import java.util.UUID
 
@@ -33,7 +34,7 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun checkCode(phone: String, code: String): Result<Boolean> {
+    override suspend fun checkCode(phone: String, code: String): Result<CheckCodeResponseEntity> {
         return try {
             val response = authSource.checkCode(phone, code)
             if (response.is_authorized) {
@@ -41,7 +42,7 @@ class AuthRepositoryImpl(
                 val refreshToken = response.refreshToken ?: throw AuthException()
                 saveLoginData(AuthTokens(accessToken, refreshToken))
             }
-            Result.success(response.is_authorized)
+            Result.success(CheckCodeResponseEntity(response.is_authorized, response.registrationToken))
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -57,6 +58,7 @@ class AuthRepositoryImpl(
     }
 
     override suspend fun registration(
+        registrationToken: String,
         name: String,
         surname: String,
         patronymic: String?,
@@ -65,6 +67,7 @@ class AuthRepositoryImpl(
     ): Result<AuthTokens> {
         return try {
             val response = authSource.registration(
+                registrationToken,
                 name,
                 surname,
                 patronymic,

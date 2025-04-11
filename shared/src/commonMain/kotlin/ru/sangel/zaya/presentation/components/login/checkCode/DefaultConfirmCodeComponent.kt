@@ -7,6 +7,7 @@ import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnCreate
 import kotlinx.coroutines.Dispatchers
 import ru.sangel.zaya.data.auth.AuthRepository
+import ru.sangel.zaya.data.auth.entities.CheckCodeResponseEntity
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.components.login.checkCode.ConfirmCodeComponent.Model
 import ru.sangel.zaya.presentation.entities.States
@@ -19,7 +20,7 @@ class DefaultConfirmCodeComponent(
     override val phoneNumber: String,
     private val backToSignIn: () -> Unit,
     private val onCodeCorrectAndUserSignedUp: () -> Unit,
-    private val onCodeCorrectAndUserNotSignedUp: (phone: String) -> Unit,
+    private val onCodeCorrectAndUserNotSignedUp: (phone: String, registrationToken: String) -> Unit,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : ConfirmCodeComponent, BaseComponent(componentContext, coroutineContext) {
@@ -49,9 +50,11 @@ class DefaultConfirmCodeComponent(
             coroutineScope.launchWithExceptionHandler {
                 val result = isAuthorized()
                 result.fold(
-                    onSuccess = { isSignedUp ->
-                        if (isSignedUp) onCodeCorrectAndUserSignedUp()
-                        else onCodeCorrectAndUserNotSignedUp(phoneNumber)
+                    onSuccess = { responseEntity ->
+                        if (responseEntity.is_authorized) onCodeCorrectAndUserSignedUp()
+                        else responseEntity.registrationToken?.let {
+                            onCodeCorrectAndUserNotSignedUp(phoneNumber, it)
+                        }
                     },
                     onFailure = { error ->
                         _model.update {
@@ -75,7 +78,7 @@ class DefaultConfirmCodeComponent(
         }
     }
 
-    private suspend fun isAuthorized(): Result<Boolean> {
+    private suspend fun isAuthorized(): Result<CheckCodeResponseEntity> {
         val code = _model.value.code
         return authRepository.checkCode(phoneNumber, code)
     }
