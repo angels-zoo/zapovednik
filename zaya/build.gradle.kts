@@ -8,6 +8,16 @@ plugins {
     alias(libs.plugins.googleFirebaseFirebasePerf)
 }
 
+fun getVersionCode() : Int {
+    val tag = System.getenv("CI_COMMIT_TAG")
+    val tagInts = tag?.replace(".", "")?.toIntOrNull() ?: return Int.MAX_VALUE
+    return tagInts
+}
+
+fun getVersionName() : String {
+    return System.getenv("CI_COMMIT_TAG") ?: "undefined"
+}
+
 android {
     namespace = "ru.sangel.zaya"
     compileSdk = 34
@@ -15,8 +25,8 @@ android {
         applicationId = "ru.sangel.zaya"
         minSdk = 26
         targetSdk = 34
-        versionCode = 4
-        versionName = "0.2"
+        versionCode = getVersionCode()
+        versionName = getVersionName()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures {
