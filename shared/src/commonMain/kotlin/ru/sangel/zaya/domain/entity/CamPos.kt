@@ -1,4 +1,6 @@
-package ru.sangel.zaya.data.map.entities
+package ru.sangel.zaya.domain.entity
+
+import ru.sangel.zaya.data.map.entities.LocationEntity
 
 data class CamPos(
     val loc: LocationEntity,

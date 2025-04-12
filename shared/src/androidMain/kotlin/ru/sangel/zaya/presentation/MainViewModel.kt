@@ -3,12 +3,10 @@ package ru.sangel.zaya.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
-import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.data.settings.AppPrefs
 
 class MainViewModel(
-    private val mapRepository: MapRepository,
-    private val appPrefs: AppPrefs,
+    private val appPrefs: AppPrefs
 ) : ViewModel() {
     fun updateLocation(
         latitude: Double,
@@ -16,10 +14,7 @@ class MainViewModel(
     ) {
         viewModelScope.launch {
             if (appPrefs.isAuthorized()) {
-                mapRepository.updateLocation(
-                    latitude,
-                    longtude,
-                )
+                // TODO: обновлять местополежение (даже не в опасности) когда появится такое API
             }
         }
     }

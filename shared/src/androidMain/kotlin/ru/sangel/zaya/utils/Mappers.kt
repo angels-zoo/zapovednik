@@ -2,7 +2,7 @@ package ru.sangel.zaya.utils
 
 import com.yandex.mapkit.geometry.Point
 import com.yandex.mapkit.map.CameraPosition
-import ru.sangel.zaya.data.map.entities.CamPos
+import ru.sangel.zaya.domain.entity.CamPos
 
 fun CamPos.toPresentation() : CameraPosition = CameraPosition(
     /* target = */ Point(lat, lon),

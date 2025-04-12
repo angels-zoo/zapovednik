@@ -14,22 +14,22 @@ import com.yandex.runtime.image.ImageProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
-import ru.sangel.zaya.data.map.MapPoints
-import ru.sangel.zaya.data.map.MapRepository
-import ru.sangel.zaya.domain.MapUseCase
+import ru.sangel.zaya.domain.map.MapPoints
+import ru.sangel.zaya.domain.map.MapPointsUseCase
+import ru.sangel.zaya.domain.map.MapCameraActions
 import ru.sangel.zaya.utils.toDomain
 import ru.sangel.zaya.utils.toPresentation
 
 class MapViewModel(
-    private val mapUseCase: MapUseCase,
-    private val mapRepository: MapRepository,
+    private val mapPointsUseCase: MapPointsUseCase,
+    private val mapCameraActions: MapCameraActions,
     val mMapPoints: MapPoints
 ) : ViewModel() {
 
-    val cameraPosition: Flow<CameraPosition?> = mapRepository.cameraPosition.map { it?.toPresentation() }
+    val cameraPosition: Flow<CameraPosition?> = mapCameraActions.cameraPosition.map { it?.toPresentation() }
 
     val mapPoints = flow {
-        mapUseCase.mapPoints.collect { points ->
+        mapPointsUseCase.mapPoints.collect { points ->
             points.forEach { point ->
                 if (!mMapPoints.isPointExist(point.userId)) {
                     emit(MapPointAction.AddPoint(point.userId, point.location, point.name))
@@ -40,10 +40,10 @@ class MapViewModel(
         }
     }
 
-    fun getCameraPosition(): CameraPosition? = mapRepository.cameraPosition.value?.toPresentation()
+    fun getCameraPosition(): CameraPosition? = mapCameraActions.cameraPosition.value?.toPresentation()
 
     fun updateCamera(cameraPosition: CameraPosition) {
-        mapRepository.updateCameraPosition(cameraPosition.toDomain())
+        mapCameraActions.updateCameraPosition(cameraPosition.toDomain())
     }
 
     fun checkPermission(context: Context): Boolean {

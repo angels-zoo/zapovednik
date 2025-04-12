@@ -1,22 +1,20 @@
-package ru.sangel.zaya.domain
+package ru.sangel.zaya.domain.map
 
-import android.content.Context
 import android.graphics.BitmapFactory
-import com.yandex.mapkit.MapKitFactory
 import com.yandex.mapkit.geometry.Point
 import io.ktor.util.decodeBase64Bytes
 import kotlinx.coroutines.flow.map
 import ru.sangel.zaya.app.ui.uiEntities.MapPointUiEntity
-import ru.sangel.zaya.data.users.UsersRemoteRepository
+import ru.sangel.zaya.data.map.repo.MapRepository
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
-class MapUseCase(
-    usersRepository: UsersRemoteRepository,
+class MapPointsUseCase(
+    mapRepo: MapRepository
 ) {
     @OptIn(ExperimentalEncodingApi::class)
     val mapPoints =
-        usersRepository.nearUsers.map { userEntities ->
+        mapRepo.nearUsers.map { userEntities ->
             userEntities.mapNotNull {
                 if (it.latitude == null || it.longitude == null) return@mapNotNull null
                 val avatar =
@@ -36,8 +34,4 @@ class MapUseCase(
                 )
             }
         }
-
-    fun initMap(context: Context) {
-        MapKitFactory.initialize(context)
-    }
 }

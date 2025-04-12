@@ -3,7 +3,7 @@ package ru.sangel.zaya.data.map
 import com.yandex.mapkit.geometry.Point
 import com.yandex.mapkit.map.PlacemarkMapObject
 import org.koin.core.component.KoinComponent
-import ru.sangel.zaya.data.map.MapPoints
+import ru.sangel.zaya.domain.map.MapPoints
 
 class MapPointsImpl :
     MapPoints,

@@ -5,13 +5,6 @@ import ru.sangel.zaya.data.users.entities.PassportRequestEntity
 
 
 interface UsersSource {
-    suspend fun getNearUsers(): List<UserEntity>
-
-    suspend fun setLocation(
-        longitude: Double,
-        latitude: Double,
-    )
-
 
     suspend fun getMine(): UserEntity
 

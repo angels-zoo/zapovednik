@@ -1,4 +1,4 @@
-package ru.sangel.zaya.data.map
+package ru.sangel.zaya.domain.map
 
 import com.yandex.mapkit.geometry.Point
 import com.yandex.mapkit.map.PlacemarkMapObject

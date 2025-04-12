@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.fragment.app.FragmentActivity
 import com.arkivanov.decompose.defaultComponentContext
+import com.yandex.mapkit.MapKitFactory
 import com.yandex.mapkit.location.FilteringMode
 import com.yandex.mapkit.location.Location
 import com.yandex.mapkit.location.LocationListener
@@ -21,7 +22,6 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.parameter.parametersOf
 import ru.sangel.zaya.ui.root.RootScreen
 import ru.sangel.common.ui.theme.SangelTheme
-import ru.sangel.zaya.domain.MapUseCase
 import ru.sangel.zaya.presentation.MainViewModel
 import ru.sangel.zaya.presentation.components.root.DefaultRootComponent
 
@@ -54,11 +54,11 @@ class MainActivity :
     }
 
     private fun initMap() {
-        get<MapUseCase>().initMap(this)
+        MapKitFactory.initialize(this)
         get<LocationManager>().subscribeForLocationUpdates(
             0.0,
             100L,
-            2.0.toDouble(),
+            2.0,
             true,
             FilteringMode.ON,
             this@MainActivity,
