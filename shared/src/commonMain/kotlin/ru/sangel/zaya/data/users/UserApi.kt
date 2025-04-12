@@ -12,16 +12,9 @@ import ru.sangel.zaya.data.users.entities.PassportRequestEntity
 import ru.sangel.zaya.data.users.entities.SetVisibilityTypeRequestEntity
 
 interface UserApi {
+
     @GET("api/about-user")
     suspend fun getMyUser(): HttpResponse
-
-    @PATCH("api/location/update-coodinates")
-    suspend fun updateCoordinates(
-        @Body locationEntity: LocationEntity,
-    ) : HttpResponse
-
-    @POST("api/location/near-users")
-    suspend fun getNearestUser(): HttpResponse
 
     @POST("/settings/edit_account")
     suspend fun editAccount(

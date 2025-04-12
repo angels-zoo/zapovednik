@@ -10,37 +10,32 @@ import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.component.inject
-import org.koin.java.KoinJavaComponent.inject
 import ru.sangel.zaya.EmergencyNumberNotFoundException
 import ru.sangel.zaya.LocationNotFoundException
-import ru.sangel.zaya.data.map.MapRepository
 import ru.sangel.zaya.common.R
 import ru.sangel.zaya.data.contacts.ContactsRepository
-import ru.sangel.zaya.data.firebase.FirebaseRepository
+import ru.sangel.zaya.data.map.source.LocationSource
 import ru.sangel.zaya.data.messages.source.NotificationsSource
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.utils.showLogToast
 
-actual class MessagesRepositoryImpl :
-    MessagesRepository,
-    KoinComponent {
-    private val messagesSource by inject<MessagesSource>()
+actual class MessagesRepositoryImpl(
+    private val locationSource: LocationSource
+) : MessagesRepository, KoinComponent {
 
     private val coroutineScope = CoroutineScope(Dispatchers.IO)
 
-    private val appPrefs: AppPrefs by inject(AppPrefs::class.java)
-
-    private val mapRepository by inject<MapRepository>()
+    private val messagesSource by inject<MessagesSource>()
+    private val appPrefs by inject<AppPrefs>()
     private val contactsRepository by inject<ContactsRepository>()
     private val userRepository by inject<UsersRemoteRepository>()
-    private val firebaseRepository by inject<FirebaseRepository>()
     private val notificationsSource by inject<NotificationsSource>()
 
     override suspend fun sendMessageToFavorites() {
         val favs = contactsRepository.favorites.first()
         val context = get<Context>()
-        val location = mapRepository.getLinkLocation() ?: return
+        val location = locationSource.getLinkLocation() ?: return
         favs.forEach {
             withContext(Dispatchers.IO) {
                 messagesSource.sendSms(
@@ -101,7 +96,7 @@ actual class MessagesRepositoryImpl :
         notificationsSource.sendInDanger()
     }
 
-    private suspend fun getLocation(): String? = mapRepository.getLinkLocation()
+    private suspend fun getLocation(): String? = locationSource.getLinkLocation()
 
     private fun getName(): Deferred<String> = coroutineScope.async { "TODO имя" }
 
