@@ -26,7 +26,7 @@ import ru.sangel.zaya.presentation.components.main.settings.root.DefaultSettings
 import kotlin.coroutines.CoroutineContext
 
 class DefaultSettingsComponent(
-    private val componentContext: ComponentContext,
+    componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : SettingsComponent, BaseComponent(componentContext, coroutineContext), KoinComponent {
 
@@ -52,7 +52,7 @@ class DefaultSettingsComponent(
         componentContext: ComponentContext,
     ): SettingsComponent.Child = when (config) {
         is Config.Root -> SettingsComponent.Child.Root(settingsRootComponent(componentContext))
-        is Config.Account -> SettingsComponent.Child.Account(accountComponent())
+        is Config.Account -> SettingsComponent.Child.Account(accountComponent(componentContext))
         is Config.About -> SettingsComponent.Child.About(aboutAppComponent())
         is Config.Privacy -> SettingsComponent.Child.Privacy(privacyComponent(componentContext))
         is Config.Contacts -> SettingsComponent.Child.Contacts(contactsComponent(componentContext))
@@ -88,7 +88,7 @@ class DefaultSettingsComponent(
         appPrefs = appPrefs
     )
 
-    private fun accountComponent() = DefaultAccountComponent(
+    private fun accountComponent(componentContext: ComponentContext) = DefaultAccountComponent(
         usersRepository = usersRepository,
         componentContext = componentContext
     )
