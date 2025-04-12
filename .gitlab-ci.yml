@@ -3,6 +3,7 @@ workflow:
     on_new_commit: conservative
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_TAG
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 stages:
@@ -15,7 +16,7 @@ include:
   - component: $CI_SERVER_FQDN/infra/ci-templates/tag-new-version@$CI_DEFAULT_BRANCH
     rules:
       - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-  - component: $CI_SERVER_FQDN/infra/pipeline-templates/build@$CI_DEFAULT_BRANCH
+  - component: $CI_SERVER_FQDN/infra/ci-templates/build@$CI_DEFAULT_BRANCH
     inputs: 
       gradle-script: testDebugUnitTest --stacktrace
       apk-path: $CI_PROJECT_DIR/zaya/build/outputs/
