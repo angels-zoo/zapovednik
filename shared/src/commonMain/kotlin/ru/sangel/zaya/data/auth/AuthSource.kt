@@ -20,6 +20,7 @@ interface AuthSource {
     ): UploadPhotoResponseEntity
 
     suspend fun registration(
+        registrationToken: String,
         name: String,
         surname: String,
         patronymic: String?,

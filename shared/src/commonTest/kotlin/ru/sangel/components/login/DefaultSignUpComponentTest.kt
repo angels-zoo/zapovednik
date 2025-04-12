@@ -40,7 +40,8 @@ class DefaultSignUpComponentTest {
         phoneNumber = "",
         toMain = toMain,
         onBack = onBack,
-        userRepo = userRepo
+        userRepo = userRepo,
+        registrationToken = ""
     )
 
     @Test
@@ -124,7 +125,8 @@ class DefaultSignUpComponentTest {
                 name = "",
                 surname = "",
                 patronymic = "",
-                phone = ""
+                phone = "",
+                registrationToken = ""
             )
         ).thenReturn(Result.success(mockAuthTokens))
         `when`(userRepo.setUserName("")).thenReturn(true)
@@ -134,7 +136,7 @@ class DefaultSignUpComponentTest {
         component.signUp()
         advanceUntilIdle()
 
-        verify(authRepository).registration("", "", "", "", email)
+        verify(authRepository).registration("", "", "", "", "", email)
         verify(toMain).invoke()
     }
 

@@ -63,18 +63,19 @@ class DefaultLoginComponent(
             )
 
             is LoginConfig.SignUp -> LoginComponent.Child.SignUp(
-                signUpComponent(config.phoneNumber)
+                signUpComponent(config.phoneNumber, config.registrationToken)
             )
         }
 
-    private fun signUpComponent(phoneNumber: String) =
+    private fun signUpComponent(phoneNumber: String, registrationToken: String) =
         DefaultSignUpComponent(
             phoneNumber = phoneNumber,
             authRepository = authRepository,
             componentContext = componentContext,
             onBack = navigation::pop,
             toMain = toMain,
-            userRepo = userLocalRepository
+            userRepo = userLocalRepository,
+            registrationToken = registrationToken,
         )
 
     private fun onboardingComponent(componentContext: ComponentContext) =
@@ -99,8 +100,8 @@ class DefaultLoginComponent(
             phoneNumber = phoneNumber,
             backToSignIn = ::onBack,
             onCodeCorrectAndUserSignedUp = toMain,
-            onCodeCorrectAndUserNotSignedUp = { phone ->
-                navigation.replaceCurrent(LoginConfig.SignUp(phoneNumber = phone))
+            onCodeCorrectAndUserNotSignedUp = { phone, registrationToken ->
+                navigation.replaceCurrent(LoginConfig.SignUp(phoneNumber = phone, registrationToken=registrationToken))
             }
         )
 
@@ -117,7 +118,7 @@ class DefaultLoginComponent(
         data object SignIn : LoginConfig
 
         @Serializable
-        data class SignUp(val phoneNumber: String) : LoginConfig
+        data class SignUp(val phoneNumber: String, val registrationToken: String) : LoginConfig
 
         @Serializable
         data class ConfirmCode(val phoneNumber: String) : LoginConfig

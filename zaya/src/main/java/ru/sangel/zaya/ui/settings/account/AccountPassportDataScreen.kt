@@ -1,29 +1,41 @@
 package ru.sangel.zaya.ui.settings.account
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.components.main.settings.account.passport_data.PassportDataComponent
 import ru.sangel.zaya.presentation.components.main.settings.account.passport_data.entities.PassportDataField
 import ru.sangel.zaya.presentation.components.main.settings.account.passport_data.entities.PassportFieldType
 import ru.sangel.zaya.ui.components.SangelTextField
 import ru.sangel.zaya.R
+import ru.sangel.zaya.ui.components.SangelButtonWideGreen
 
 @Composable
 fun AccountPassportDataScreen(component: PassportDataComponent) {
     val state = component.model.subscribeAsState().value
+    val isSaveEnabled = state.passportDataFields.all { it.isValid == PassportDataField.Validity.VALID }
     Column(
         verticalArrangement = Arrangement.spacedBy(
             space = 16.dp,
@@ -34,14 +46,44 @@ fun AccountPassportDataScreen(component: PassportDataComponent) {
             .imePadding()
             .padding(22.dp)
     ) {
+        if (!isSaveEnabled){
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp, start=22.dp, end = 22.dp, bottom = 26.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Image(
+                    modifier = Modifier.size(28.dp),
+                    painter = painterResource(id = R.drawable.ic_need_to_upload_data),
+                    contentDescription = "",
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+                Text(
+                    modifier = Modifier.fillMaxWidth().padding(end = 16.dp),
+                    text = "Заполните недостающую информацию",
+                    style = SangelTheme.textStyles.forComments
+                )
+            }
+        }
         state.passportDataFields.forEach { field ->
             SangelTextField(
+                isError = field.isValid != PassportDataField.Validity.VALID,
                 text = field.text,
                 onTextChange = { component.onFieldChange(field.copy(text = it)) },
                 placeholderText = field.placeholderText,
                 keyboardOptions = field.keyboardOptions
             )
         }
+        SangelButtonWideGreen(
+            enabled = isSaveEnabled,
+            onClick = component::onSaveAndExit,
+            content = {
+                Text(
+                    text = stringResource(id = R.string.save),
+                    style = SangelTheme.textStyles.bodyTxt,
+                    color = SangelTheme.colors.majorWhite
+                )
+            }
+        )
     }
 }
 

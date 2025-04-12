@@ -18,6 +18,7 @@ class StubAuthSource : AuthSource {
     }
 
     override suspend fun registration(
+        registrationToken: String,
         name: String,
         surname: String,
         patronymic: String?,

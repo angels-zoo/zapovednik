@@ -28,6 +28,7 @@ class DefaultSignUpComponent(
     private val onBack: () -> Unit,
     private val toMain: () -> Unit,
     private val userRepo: UserLocalRepository,
+    private val registrationToken: String,
     phoneNumber: String,
     componentContext: ComponentContext,
     coroutineContext: CoroutineContext = Dispatchers.IO,
@@ -81,6 +82,7 @@ class DefaultSignUpComponent(
             if (Validator.isValidEmail(_model.value.email.text)) {
                 try {
                     val result = authRepository.registration(
+                        registrationToken = registrationToken,
                         email = model.value.email.text,
                         name = model.value.firstName.text,
                         surname = model.value.firstName.text,

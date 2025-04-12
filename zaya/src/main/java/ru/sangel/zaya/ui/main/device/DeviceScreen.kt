@@ -17,6 +17,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -46,16 +47,19 @@ fun SosScreen(component: DeviceComponent) {
                 title = {
                     Text(
                         text = stringResource(R.string.sos_call),
-                        style = SangelTheme.textStyles.header)
-                }
+                        style = SangelTheme.textStyles.header,
+                        modifier = Modifier.padding(start = 28.dp))
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = SangelTheme.colors.majorWhite
+                )
             )
         },
-        containerColor = Color.Transparent,
+        containerColor = SangelTheme.colors.majorWhite,
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White)
                 .padding(paddingValues),
         ) {
             Spacer(modifier = Modifier.height(26.dp))

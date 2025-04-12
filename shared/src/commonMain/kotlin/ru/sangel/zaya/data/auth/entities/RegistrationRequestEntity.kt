@@ -6,6 +6,8 @@ import java.util.UUID
 
 @Serializable
 data class RegistrationRequestEntity(
+    @SerialName("registration_token")
+    val registrationToken: String,
     @SerialName("name")
     val name: String,
     @SerialName("surname")

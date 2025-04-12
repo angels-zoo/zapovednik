@@ -38,6 +38,7 @@ class KtorfitAuthSource(
         } as UploadPhotoResponseEntity
 
     override suspend fun registration(
+        registrationToken: String,
         name: String,
         surname: String,
         patronymic: String?,
@@ -46,6 +47,7 @@ class KtorfitAuthSource(
     ): RegistrationResponseEntity = wrapKtorfitExceptions {
         authApi.registration(
             RegistrationRequestEntity(
+                registrationToken,
                 name,
                 surname,
                 patronymic,
