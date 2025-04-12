@@ -16,17 +16,17 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import ru.sangel.zaya.domain.map.MapPoints
 import ru.sangel.zaya.domain.map.MapPointsUseCase
-import ru.sangel.zaya.domain.map.MapUseCase
+import ru.sangel.zaya.domain.map.MapCameraActions
 import ru.sangel.zaya.utils.toDomain
 import ru.sangel.zaya.utils.toPresentation
 
 class MapViewModel(
     private val mapPointsUseCase: MapPointsUseCase,
-    private val mapRepository: MapUseCase,
+    private val mapCameraActions: MapCameraActions,
     val mMapPoints: MapPoints
 ) : ViewModel() {
 
-    val cameraPosition: Flow<CameraPosition?> = mapRepository.cameraPosition.map { it?.toPresentation() }
+    val cameraPosition: Flow<CameraPosition?> = mapCameraActions.cameraPosition.map { it?.toPresentation() }
 
     val mapPoints = flow {
         mapPointsUseCase.mapPoints.collect { points ->
@@ -40,10 +40,10 @@ class MapViewModel(
         }
     }
 
-    fun getCameraPosition(): CameraPosition? = mapRepository.cameraPosition.value?.toPresentation()
+    fun getCameraPosition(): CameraPosition? = mapCameraActions.cameraPosition.value?.toPresentation()
 
     fun updateCamera(cameraPosition: CameraPosition) {
-        mapRepository.updateCameraPosition(cameraPosition.toDomain())
+        mapCameraActions.updateCameraPosition(cameraPosition.toDomain())
     }
 
     fun checkPermission(context: Context): Boolean {

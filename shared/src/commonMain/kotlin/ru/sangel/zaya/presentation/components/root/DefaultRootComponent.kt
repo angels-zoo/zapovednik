@@ -16,7 +16,7 @@ import ru.sangel.zaya.ROOT_STACK
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
-import ru.sangel.zaya.domain.map.MapUseCase
+import ru.sangel.zaya.domain.map.MapCameraActions
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.data.users.user_local.UserLocalRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
@@ -33,7 +33,7 @@ class DefaultRootComponent(
     private val authRepository: AuthRepository by inject(AuthRepository::class.java)
     private val userLocalRepository: UserLocalRepository by inject(UserLocalRepository::class.java)
     private val usersRepository: UsersRemoteRepository by inject(UsersRemoteRepository::class.java)
-    private val mapUseCase: MapUseCase by inject(MapUseCase::class.java)
+    private val mapCameraActions: MapCameraActions by inject(MapCameraActions::class.java)
     private val deviceRepository: DeviceRepository by inject(DeviceRepository::class.java)
     private val firebaseRepository: FirebaseRepository by inject(FirebaseRepository::class.java)
 
@@ -80,7 +80,7 @@ class DefaultRootComponent(
         DefaultMainComponent(
             componentContext = componentContext,
             usersRepository = usersRepository,
-            mapUseCase = mapUseCase,
+            mapCameraActions = mapCameraActions,
             deviceRepository = deviceRepository,
         )
 

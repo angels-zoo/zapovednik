@@ -1,23 +1,19 @@
 package ru.sangel.zaya.domain.map
 
 import com.yandex.mapkit.location.LocationManager
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import ru.sangel.zaya.data.map.repo.LocationRepository
 import ru.sangel.zaya.data.map.repo.MapRepository
-import ru.sangel.zaya.data.map.source.LocationSource
 import ru.sangel.zaya.domain.entity.CamPos
 
-class MapUseCaseImpl(
+class MapCameraActionsImpl(
     private val mapRepository: MapRepository,
     private val locationRepository: LocationRepository
-) : MapUseCase, KoinComponent {
+) : MapCameraActions, KoinComponent {
 
     private val _cameraPosition = MutableStateFlow<CamPos?>(null)
     override val cameraPosition: StateFlow<CamPos?> = _cameraPosition
