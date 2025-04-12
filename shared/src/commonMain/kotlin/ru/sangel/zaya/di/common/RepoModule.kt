@@ -8,6 +8,8 @@ import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.auth.AuthRepositoryImpl
 import ru.sangel.zaya.data.map.repo.MapRepositoryImpl
 import ru.sangel.zaya.data.map.repo.MapRepository
+import ru.sangel.zaya.data.map.repo.LocationRepository
+import ru.sangel.zaya.data.map.repo.LocationRepositoryImpl
 import ru.sangel.zaya.data.auth.AuthSource
 import ru.sangel.zaya.data.auth.KtorfitAuthSource
 import ru.sangel.zaya.data.auth.StubAuthSource
@@ -56,6 +58,7 @@ val repoModule =
     module {
         singleOf(::AuthRepositoryImpl) bind AuthRepository::class
         singleOf(::MapRepositoryImpl) bind MapRepository::class
+        singleOf(::LocationRepositoryImpl) bind LocationRepository::class
         singleOf(::UsersRemoteRepositoryImpl) bind UsersRemoteRepository::class
         singleOf(::ContactsRepositoryImpl) bind ContactsRepository::class
         singleOf(::DeviceRepositoryImpl) bind DeviceRepository::class
