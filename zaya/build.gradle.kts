@@ -46,12 +46,18 @@ android {
         }
     }
     buildTypes {
+        getByName("debug") {
+            resValue("bool", "FIREBASE_ANALYTICS_DEACTIVATED", "true")
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = "false"
+        }
         getByName("release") {
             isMinifyEnabled = false
 
             isShrinkResources = false
 
             proguardFiles("proguard-rules.pro")
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = "true"
+            resValue("bool", "FIREBASE_ANALYTICS_DEACTIVATED", "false")
         }
     }
     compileOptions {
