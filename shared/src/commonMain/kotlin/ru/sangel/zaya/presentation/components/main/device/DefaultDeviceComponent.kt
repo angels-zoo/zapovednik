@@ -96,15 +96,17 @@ class DefaultDeviceComponent(
     }
 
     override fun createNewEvent(calledSecurityGroup: Boolean, calledUsers: Boolean) {
-        _model.update {
-            it.copy(sosState = SosState.CancelWait(20), isEventCreated = true)
+        if (calledSecurityGroup){
+            _model.update {
+                it.copy(sosState = SosState.CancelWait(20), isEventCreated = true)
+            }
         }
         coroutineScope.launchWithExceptionHandler {
             val lat = usersRepository.getMine().latitude
             val lon = usersRepository.getMine().longitude
             if (lat != null && lon != null) {
                 deviceRepository.createNewEvent(lat, lon, calledSecurityGroup, calledUsers)
-                startCountdown()
+                if (calledSecurityGroup) startCountdown()
             }
         }
     }
