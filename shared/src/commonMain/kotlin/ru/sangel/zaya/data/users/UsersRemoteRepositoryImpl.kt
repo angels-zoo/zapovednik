@@ -73,7 +73,7 @@ class UsersRemoteRepositoryImpl(
     override suspend fun getPassport(): Result<PassportRequestEntity> {
         return try {
             val response = usersSource.getPassport()
-            Result.success(response)
+            Result.success(response.passport)
         } catch (e: Exception) {
             Result.failure(e)
         }

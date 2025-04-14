@@ -1,7 +1,7 @@
 package ru.sangel.zaya.data.users
 
 import ru.sangel.zaya.data.entities.UserEntity
-import ru.sangel.zaya.data.users.entities.PassportRequestEntity
+import ru.sangel.zaya.data.users.entities.PassportResponseEntity
 
 
 interface UsersSource {
@@ -33,5 +33,5 @@ interface UsersSource {
         passportAddress: String?,
     )
 
-    suspend fun getPassport() : PassportRequestEntity
+    suspend fun getPassport() : PassportResponseEntity
 }

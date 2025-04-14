@@ -68,12 +68,14 @@ class DefaultPassportDataComponent(
                 val passportCode = find { it.fieldType == PassportFieldType.PASSPORT_CODE }?.text
                 val passportAddress = find { it.fieldType == PassportFieldType.REGISTRATION_ADDRESS }?.text
 
-                usersRepository.editAccount(name, surname, patronymic)
+                val updatedPatronymic = if (patronymic.isNullOrBlank()) null else patronymic
+
+                usersRepository.editAccount(name, surname, updatedPatronymic)
 
                 usersRepository.editPassport(
                     name,
                     surname,
-                    patronymic,
+                    updatedPatronymic,
                     passportSeries,
                     passportNumber,
                     passportAgency,
