@@ -7,4 +7,6 @@ interface MapComponent {
     fun plusZoom()
 
     fun minusZoom()
+
+    fun getUser(id: String)
 }

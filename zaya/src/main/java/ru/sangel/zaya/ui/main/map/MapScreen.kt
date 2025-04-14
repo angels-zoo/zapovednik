@@ -47,7 +47,14 @@ fun MapScreen(
     }
     Box(modifier = Modifier.fillMaxSize()) {
         AndroidViewBinding(FragmentContainerBinding::inflate, modifier = Modifier) {
-            root.getFragment<MapFragment>()
+            root.getFragment<MapFragment>().setOnPointerClickListener { mapObject, _ ->
+                if ((mapObject.userData as? String) == null) {
+                    return@setOnPointerClickListener false
+                }
+                component.getUser(mapObject.userData as String)
+                return@setOnPointerClickListener true
+
+            }
         }
 
         Column(

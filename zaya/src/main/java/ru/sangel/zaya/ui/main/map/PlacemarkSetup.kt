@@ -12,6 +12,7 @@ import ru.sangel.zaya.R
 fun PlacemarkMapObject.setupNearUser(
     context: Context,
     location: Point,
+    userId: String,
     userImage: Bitmap?,
     name: String,
 ): PlacemarkMapObject {
@@ -30,6 +31,7 @@ fun PlacemarkMapObject.setupNearUser(
             IconStyle().setScale(0.5f),
         )
     }
+    userData = userId
     setText(
         name,
         TextStyle().apply {

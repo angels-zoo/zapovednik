@@ -21,6 +21,9 @@ class DefaultMapComponent(
     override fun plusZoom() = mapCameraActions.plusZoom()
 
     override fun minusZoom() = mapCameraActions.minusZoom()
+    override fun getUser(id: String) {
+//        TODO("Not yet implemented")
+    }
 
     override fun onException(error: String?) {}
 }

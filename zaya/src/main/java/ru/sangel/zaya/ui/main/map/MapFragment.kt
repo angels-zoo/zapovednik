@@ -13,6 +13,7 @@ import com.yandex.mapkit.MapKitFactory
 import com.yandex.mapkit.map.CameraListener
 import com.yandex.mapkit.map.CameraUpdateReason
 import com.yandex.mapkit.map.Map
+import com.yandex.mapkit.map.MapObjectTapListener
 import com.yandex.mapkit.map.MapWindow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +33,7 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     private lateinit var mapWindow: MapWindow
 
     private val viewModel: MapViewModel by viewModel()
-
+    private var onPointerClickListener: MapObjectTapListener? = null
     private val setupUserLocationLayer =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {
             if (it) {
@@ -83,6 +84,12 @@ class MapFragment : Fragment(R.layout.fragment_map) {
         viewModel.mMapPoints.deleteAllPoints()
     }
 
+    fun setOnPointerClickListener(touchListener: MapObjectTapListener) {
+        onPointerClickListener?.let { map.mapObjects.removeTapListener(it) }
+        onPointerClickListener = touchListener
+        map.mapObjects.addTapListener(touchListener)
+    }
+
     private fun observeProgrammaticCameraPosition() {
         CoroutineScope(Dispatchers.Main).launch {
             viewModel.cameraPosition.filterNotNull().collect { cameraPosition ->
@@ -121,13 +128,18 @@ class MapFragment : Fragment(R.layout.fragment_map) {
                             if (!viewModel.mMapPoints.isPointExist(event.userId)) {
                                 val mark = map.mapObjects
                                     .addPlacemark()
-                                    .setupNearUser(requireContext(), event.location, null, event.name)
+                                    .setupNearUser(
+                                        context = requireContext(),
+                                        location = event.location,
+                                        userId = event.userId,
+                                        userImage = null,
+                                        name = event.name
+                                    )
                                 viewModel.mMapPoints.addPoint(
                                     event.userId,
                                     mark,
                                 )
                                 viewModel.onObjectAdded(mark, requireContext(), R.drawable.ic_map_user)
-
                             }
                         }
                         is MapPointAction.UpdatePoint -> {
