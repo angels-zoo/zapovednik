@@ -1,8 +1,3 @@
-.auth: &auth
-  authentication:
-    type: token
-    token: $INFRA_ACCESS_TOKEN
-
 workflow:
   auto_cancel:
     on_new_commit: conservative
@@ -15,13 +10,24 @@ stages:
   - tag
   - build
   - test
+  - sign
   - deploy
   - notify
 
 include:
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/tag-new-version@$CI_DEFAULT_BRANCH
+    inputs:
+      stage: tag
     rules:
       - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
+    inputs:
+      gradle-script: assembleRelease --stacktrace
+      apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
+      stage: build
+    rules:
+      - if: $CI_COMMIT_TAG
 
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
     inputs:
@@ -30,14 +36,14 @@ include:
       stage: test
     rules:
       - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-
-  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
+  
+  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/sign-apk@$CI_DEFAULT_BRANCH
     inputs:
-      gradle-script: assembleDebug --stacktrace
-      apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
-      stage: build
+      stage: sign
+      apk-path: zaya/build/outputs/apk/release/zaya-release-unsigned.apk
     rules:
       - if: $CI_COMMIT_TAG
+
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/create-release@$CI_DEFAULT_BRANCH
     inputs:
       apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
