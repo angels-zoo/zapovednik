@@ -10,7 +10,7 @@ data class PassportRequestEntity(
     @SerialName("surname")
     val surname: String?,
     @SerialName("patronymic")
-    val patronymic: String?,
+    val patronymic: String? = null,
     @SerialName("passport_series")
     val passportSeries: String?,
     @SerialName("passport_number")

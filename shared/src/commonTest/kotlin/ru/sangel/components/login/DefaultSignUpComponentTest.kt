@@ -124,7 +124,7 @@ class DefaultSignUpComponentTest {
                 email = email,
                 name = "",
                 surname = "",
-                patronymic = "",
+                patronymic = null,
                 phone = "",
                 registrationToken = ""
             )
@@ -136,7 +136,7 @@ class DefaultSignUpComponentTest {
         component.signUp()
         advanceUntilIdle()
 
-        verify(authRepository).registration("", "", "", "", "", email)
+        verify(authRepository).registration("", "", "", null, "", email)
         verify(toMain).invoke()
     }
 

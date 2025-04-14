@@ -2,6 +2,7 @@ package ru.sangel.zaya.data.users
 
 import ru.sangel.zaya.data.entities.UserEntity
 import ru.sangel.zaya.data.users.entities.PassportRequestEntity
+import ru.sangel.zaya.data.users.entities.PassportResponseEntity
 
 class StubUsersSource : UsersSource {
 
@@ -27,7 +28,7 @@ class StubUsersSource : UsersSource {
         passportAddress: String?
     ) {}
 
-    override suspend fun getPassport(): PassportRequestEntity {
-        return PassportRequestEntity("name", "surname", "patronymic", "1234", "123456", "passportAgency", "123-123", "passportAddress")
+    override suspend fun getPassport(): PassportResponseEntity {
+        return PassportResponseEntity(PassportRequestEntity("name", "surname", "patronymic", "1234", "123456", "passportAgency", "123-123", "passportAddress"))
     }
 }
