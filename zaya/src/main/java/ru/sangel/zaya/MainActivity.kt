@@ -49,7 +49,7 @@ class MainActivity :
                     RootScreen(component = rootComponent.value)
                 }
             }
-            startForegroundService(Intent(this@MainActivity, DeviceService::class.java))
+            //startForegroundService(Intent(this@MainActivity, DeviceService::class.java))
         }
     }
 

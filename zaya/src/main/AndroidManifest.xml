@@ -65,11 +65,6 @@
             android:name="ru.sangel.zaya.SmsResultReciever"
             android:exported="false" />
 
-        <service
-            android:name=".DeviceService"
-            android:enabled="true"
-            android:foregroundServiceType="remoteMessaging|connectedDevice" />
-
         <receiver
             android:name="ru.sangel.zaya.presentation.IncomingEmergencyReciever"
             android:exported="true"
