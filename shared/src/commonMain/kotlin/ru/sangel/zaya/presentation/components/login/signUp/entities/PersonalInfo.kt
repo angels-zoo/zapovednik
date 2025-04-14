@@ -15,7 +15,7 @@ data class PersonalInfo(
     val validity: Validity get() = when(infoType) {
         InfoType.FIRST_NAME -> validityForNames()
         InfoType.LAST_NAME -> validityForNames()
-        InfoType.MIDDLE_NAME -> validityForNames()
+        InfoType.MIDDLE_NAME -> if (text.isBlank()) Validity.VALID else validityForNames()
 
         InfoType.EMAIL -> {
             if (text.isBlank()) Validity.EMPTY

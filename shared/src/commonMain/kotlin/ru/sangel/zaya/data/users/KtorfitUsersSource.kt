@@ -7,6 +7,7 @@ import ru.sangel.zaya.data.map.entities.LocationEntity
 import ru.sangel.zaya.data.users.entities.EditAccountRequestEntity
 import ru.sangel.zaya.data.users.entities.EditPhotoRequestEntity
 import ru.sangel.zaya.data.users.entities.PassportRequestEntity
+import ru.sangel.zaya.data.users.entities.PassportResponseEntity
 import ru.sangel.zaya.data.users.entities.SetVisibilityTypeRequestEntity
 
 class KtorfitUsersSource(
@@ -61,7 +62,7 @@ class KtorfitUsersSource(
                 passportAddress))
     } as Unit
 
-    override suspend fun getPassport() : PassportRequestEntity = wrapKtorfitExceptions {
+    override suspend fun getPassport() : PassportResponseEntity = wrapKtorfitExceptions {
         userApi.getPassport()
-    } as PassportRequestEntity
+    } as PassportResponseEntity
 }

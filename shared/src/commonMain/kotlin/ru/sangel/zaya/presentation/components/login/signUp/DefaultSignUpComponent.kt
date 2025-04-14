@@ -81,12 +81,14 @@ class DefaultSignUpComponent(
 
             if (Validator.isValidEmail(_model.value.email.text)) {
                 try {
+                    val patronymic = model.value.middleName.text.takeIf { it.isNotBlank() }
+
                     val result = authRepository.registration(
                         registrationToken = registrationToken,
                         email = model.value.email.text,
                         name = model.value.firstName.text,
                         surname = model.value.firstName.text,
-                        patronymic = model.value.middleName.text,
+                        patronymic = patronymic,
                         phone = model.value.phone.text
                     )
                     result.fold(

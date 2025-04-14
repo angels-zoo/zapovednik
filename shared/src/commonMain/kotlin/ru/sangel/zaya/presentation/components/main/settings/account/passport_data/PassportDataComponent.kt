@@ -19,7 +19,11 @@ interface PassportDataComponent {
     ) {
         companion object {
             private fun emptyFields() = PassportFieldType.entries.map {
-                PassportDataField(fieldType = it)
+                when(it){
+                    PassportFieldType.BLOCK_NUM,
+                    PassportFieldType.SECOND_NAME -> PassportDataField(fieldType = it, isValid = PassportDataField.Validity.VALID)
+                    else -> PassportDataField(fieldType = it, isValid = PassportDataField.Validity.EMPTY)
+                }
             }
         }
     }

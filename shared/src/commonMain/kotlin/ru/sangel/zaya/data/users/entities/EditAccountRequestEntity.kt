@@ -10,5 +10,5 @@ data class EditAccountRequestEntity(
     @SerialName("surname")
     val surname: String?,
     @SerialName("patronymic")
-    val patronymic: String?,
+    val patronymic: String? = null,
 )

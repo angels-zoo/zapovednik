@@ -5,7 +5,7 @@ import ru.sangel.zaya.presentation.utils.Validator
 data class PassportDataField(
     val text: String = "",
     val fieldType: PassportFieldType,
-    val isValid: Validity = Validity.EMPTY,
+    val isValid: Validity,
 ){
 
     private val validityForNames = {
@@ -17,8 +17,11 @@ data class PassportDataField(
 
     val validityStatus: Validity get() = when (fieldType) {
         PassportFieldType.SURNAME,
-        PassportFieldType.NAME,
-        PassportFieldType.SECOND_NAME -> validityForNames()
+        PassportFieldType.NAME -> validityForNames()
+
+        PassportFieldType.SECOND_NAME -> {
+            if (text.isBlank()) Validity.VALID else validityForNames()
+        }
 
         PassportFieldType.PASSPORT_SERIES -> {
             if (text.length == 4) Validity.VALID else Validity.INVALID
@@ -31,7 +34,6 @@ data class PassportDataField(
         PassportFieldType.PASSPORT_AGENCY,
         PassportFieldType.REGISTRATION_ADDRESS,
         PassportFieldType.HOUSE_NUM,
-        PassportFieldType.BLOCK_NUM,
         PassportFieldType.ROOM_NUM -> {
             if (text.isNotBlank()) Validity.VALID else Validity.EMPTY
         }
@@ -39,6 +41,8 @@ data class PassportDataField(
         PassportFieldType.PASSPORT_CODE -> {
             if (Validator.isValidPassportCode(text)) Validity.VALID else Validity.INVALID
         }
+
+        PassportFieldType.BLOCK_NUM -> Validity.VALID
     }
 
     enum class Validity {
