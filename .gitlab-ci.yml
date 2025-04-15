@@ -10,7 +10,6 @@ stages:
   - tag
   - build
   - test
-  - sign
   - deploy
   - notify
 
@@ -23,24 +22,17 @@ include:
 
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
     inputs:
-      gradle-script: assembleRelease --stacktrace
-      apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
-      stage: build
-    rules:
-      - if: $CI_COMMIT_TAG
-
-  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
-    inputs:
       gradle-script: testDebugUnitTest --stacktrace
       apk-path: $CI_PROJECT_DIR/zaya/build/outputs/
       stage: test
     rules:
       - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  
-  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/sign-apk@$CI_DEFAULT_BRANCH
+
+  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
     inputs:
-      stage: sign
-      apk-path: zaya/build/outputs/apk/release/zaya-release-unsigned.apk
+      gradle-script: assembleDebug --stacktrace
+      apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
+      stage: build
     rules:
       - if: $CI_COMMIT_TAG
 
