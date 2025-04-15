@@ -90,6 +90,6 @@
     <string name="passport_field_house_num_placeholder_text">Дом</string>
     <string name="passport_field_block_num_placeholder_text">Корпус</string>
     <string name="passport_field_room_num_placeholder_text">Квартира</string>
->>>>>>> zaya/src/main/res/values/strings.xml
-
+    <string name="user_in_danger">Пользователь в опасности</string>
+    <string name="help">Помочь</string>
 </resources>

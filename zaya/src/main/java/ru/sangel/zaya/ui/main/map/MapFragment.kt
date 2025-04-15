@@ -57,19 +57,6 @@ class MapFragment : Fragment(R.layout.fragment_map) {
         setupUserLocationLayer()
         observeMapPoints()
         observeMapMarkersActions()
-        handleMapObjectTaps()
-    }
-
-    private fun handleMapObjectTaps() {
-        map.mapObjects.addTapListener { mapObject, point ->
-            val eventId = mapObject.userData as? String
-            if (eventId != null) {
-                // TODO("Обрабатывать клик на объект по айдишнику")
-                true
-            } else {
-                false
-            }
-        }
     }
 
     override fun onStart() {
@@ -173,6 +160,7 @@ class MapFragment : Fragment(R.layout.fragment_map) {
                                 geometry = event.location
                                 assignPlacemarkIcon(requireContext())
                                 isDraggable = false
+                                userData = event.pointId
                             }
                             viewModel.mMapMarkers.addPoint(id = event.pointId, placemark = placemark)
                         }
