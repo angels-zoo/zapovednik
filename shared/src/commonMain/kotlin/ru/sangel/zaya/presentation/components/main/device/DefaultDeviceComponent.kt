@@ -8,6 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import ru.sangel.zaya.data.device.DeviceRepository
+import ru.sangel.zaya.data.map.repo.LocationRepository
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.SosState
@@ -17,6 +18,7 @@ class DefaultDeviceComponent(
     private val componentContext: ComponentContext,
     private val deviceRepository: DeviceRepository,
     private val usersRepository: UsersRemoteRepository,
+    private val locationRepository: LocationRepository,
     private val toAddDevice: () -> Unit,
     coroutineContext: CoroutineContext = Dispatchers.IO,
 ) : DeviceComponent, BaseComponent(componentContext, coroutineContext) {
@@ -102,9 +104,10 @@ class DefaultDeviceComponent(
             }
         }
         coroutineScope.launchWithExceptionHandler {
-            val lat = usersRepository.getMine().latitude
-            val lon = usersRepository.getMine().longitude
-            if (lat != null && lon != null) {
+            val location = locationRepository.getLocationCoarse()
+            location?.let {
+                val lat = it.latitude
+                val lon = it.longitude
                 deviceRepository.createNewEvent(lat, lon, calledSecurityGroup, calledUsers)
                 if (calledSecurityGroup) startCountdown()
             }
