@@ -15,6 +15,7 @@ import org.junit.Before
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import ru.sangel.zaya.data.device.DeviceRepository
+import ru.sangel.zaya.data.map.repo.LocationRepository
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.presentation.components.main.device.DefaultDeviceComponent
 import kotlin.coroutines.CoroutineContext
@@ -27,6 +28,7 @@ class DefaultDeviceComponentTest {
 
     private val deviceRepository: DeviceRepository = mock()
     private val usersRepository: UsersRemoteRepository = mock()
+    private val locationRepository: LocationRepository = mock()
 
     private val toAddDevice: () -> Unit = mock()
 
@@ -37,7 +39,8 @@ class DefaultDeviceComponentTest {
         toAddDevice = toAddDevice,
         componentContext = componentContext,
         coroutineContext = coroutineContext,
-        usersRepository = usersRepository
+        usersRepository = usersRepository,
+        locationRepository = locationRepository,
     )
 
     @Before
