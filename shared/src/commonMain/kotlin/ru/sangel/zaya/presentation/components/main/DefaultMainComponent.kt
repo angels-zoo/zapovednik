@@ -9,8 +9,8 @@ import com.arkivanov.decompose.value.Value
 import kotlinx.serialization.Serializable
 import ru.sangel.zaya.MAIN_STACK
 import ru.sangel.zaya.data.device.DeviceRepository
-import ru.sangel.zaya.domain.map.MapCameraActions
 import ru.sangel.zaya.data.users.UsersRemoteRepository
+import ru.sangel.zaya.domain.map.map_actions.MapActions
 import ru.sangel.zaya.presentation.components.main.device.DefaultDeviceComponent
 import ru.sangel.zaya.presentation.components.main.device.connect.DefaultConnectDeviceComponent
 import ru.sangel.zaya.presentation.components.main.map.DefaultMapComponent
@@ -19,7 +19,7 @@ import ru.sangel.zaya.presentation.components.main.settings.DefaultSettingsCompo
 class DefaultMainComponent(
     private val componentContext: ComponentContext,
     private val usersRepository: UsersRemoteRepository,
-    private val mapCameraActions: MapCameraActions,
+    private val mapActions: MapActions,
     private val deviceRepository: DeviceRepository,
 ) : MainComponent,
     ComponentContext by componentContext {
@@ -65,7 +65,7 @@ class DefaultMainComponent(
         componentContext = componentContext
     )
 
-    private fun mapComponent() = DefaultMapComponent(mapCameraActions, componentContext)
+    private fun mapComponent() = DefaultMapComponent(mapActions, componentContext)
     private fun settingsComponent(context: ComponentContext) = DefaultSettingsComponent(context)
     private fun deviceComponent(componentContext: ComponentContext) = DefaultDeviceComponent(
         componentContext = componentContext,

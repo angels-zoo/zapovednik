@@ -6,6 +6,7 @@ import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewModelScope
 import com.yandex.mapkit.Animation
@@ -15,8 +16,6 @@ import com.yandex.mapkit.map.CameraUpdateReason
 import com.yandex.mapkit.map.Map
 import com.yandex.mapkit.map.MapObjectTapListener
 import com.yandex.mapkit.map.MapWindow
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -24,7 +23,8 @@ import ru.sangel.zaya.R
 import ru.sangel.zaya.databinding.FragmentMapBinding
 import ru.sangel.zaya.presentation.map.MapPointAction
 import ru.sangel.zaya.presentation.map.MapViewModel
-
+import ru.sangel.zaya.utils.MapObject
+import ru.sangel.zaya.utils.checkPermission
 
 class MapFragment : Fragment(R.layout.fragment_map) {
 
@@ -34,6 +34,12 @@ class MapFragment : Fragment(R.layout.fragment_map) {
 
     private val viewModel: MapViewModel by viewModel()
     private var onPointerClickListener: MapObjectTapListener? = null
+
+    private val cameraListener = CameraListener { _, cameraPosition, cameraUpdateReason, _ ->
+        if (cameraUpdateReason == CameraUpdateReason.GESTURES) {
+            viewModel.updateCamera(cameraPosition)
+        }
+    }
     private val setupUserLocationLayer =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {
             if (it) {
@@ -42,26 +48,28 @@ class MapFragment : Fragment(R.layout.fragment_map) {
             }
         }
 
-    override fun onViewCreated(
-        view: View,
-        savedInstanceState: Bundle?,
-    ) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding = FragmentMapBinding.bind(view)
         mapWindow = binding.root.mapWindow
         map = mapWindow.map
 
-        val currCameraPosition = viewModel.getCameraPosition()
-        if (currCameraPosition != null) {
-            map.move(
-                currCameraPosition,
-                Animation(Animation.Type.SMOOTH, 1f),
-                null
-            )
-        }
-
         setupUserLocationLayer()
         observeMapPoints()
+        observeMapMarkersActions()
+        handleMapObjectTaps()
+    }
+
+    private fun handleMapObjectTaps() {
+        map.mapObjects.addTapListener { mapObject, point ->
+            val eventId = mapObject.userData as? String
+            if (eventId != null) {
+                // TODO("Обрабатывать клик на объект по айдишнику")
+                true
+            } else {
+                false
+            }
+        }
     }
 
     override fun onStart() {
@@ -91,25 +99,19 @@ class MapFragment : Fragment(R.layout.fragment_map) {
     }
 
     private fun observeProgrammaticCameraPosition() {
-        CoroutineScope(Dispatchers.Main).launch {
+        lifecycleScope.launch {
             viewModel.cameraPosition.filterNotNull().collect { cameraPosition ->
                 map.move(
                     cameraPosition,
-                    Animation(Animation.Type.SMOOTH, 1f),
+                    Animation(Animation.Type.SMOOTH, 0.2f),
                     null
                 )
             }
         }
     }
 
-    private val cameraListener = CameraListener { _, cameraPosition, cameraUpdateReason, _ ->
-        if (cameraUpdateReason == CameraUpdateReason.GESTURES) {
-            viewModel.updateCamera(cameraPosition)
-        }
-    }
-
     private fun setupUserLocationLayer() {
-        val locationPermission = viewModel.checkPermission(requireContext())
+        val locationPermission = checkPermission(requireContext())
         if (!locationPermission) {
             setupUserLocationLayer.launch(Manifest.permission.ACCESS_FINE_LOCATION)
             return
@@ -125,35 +127,58 @@ class MapFragment : Fragment(R.layout.fragment_map) {
                 viewModel.mapPoints.collect { event ->
                     when (event) {
                         is MapPointAction.AddPoint -> {
-                            if (!viewModel.mMapPoints.isPointExist(event.userId)) {
+                            if (!viewModel.mMapPoints.isPointExist(event.pointId)) {
                                 val mark = map.mapObjects
                                     .addPlacemark()
                                     .setupNearUser(
                                         context = requireContext(),
                                         location = event.location,
-                                        userId = event.userId,
+                                        userId = event.pointId,
                                         userImage = null,
                                         name = event.name
                                     )
                                 viewModel.mMapPoints.addPoint(
-                                    event.userId,
+                                    event.pointId,
                                     mark,
                                 )
-                                viewModel.onObjectAdded(mark, requireContext(), R.drawable.ic_map_user)
+                                MapObject.onObjectAdded(mark, requireContext(), R.drawable.ic_map_user)
+
                             }
                         }
                         is MapPointAction.UpdatePoint -> {
-                            val mark = viewModel.mMapPoints.getPoint(event.userId)
-                            viewModel.mMapPoints.updatePoint(event.userId, event.location)
+                            val mark = viewModel.mMapPoints.getPoint(event.pointId)
+                            viewModel.mMapPoints.updatePoint(event.pointId, event.location)
                             if (mark != null) {
                                 mark.geometry = event.location
-                                viewModel.onObjectUpdated(
+                                MapObject.onObjectUpdated(
                                     mark,
                                     requireContext(),
                                     R.drawable.ic_map_user
                                 )
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun observeMapMarkersActions() = lifecycleScope.launch {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            viewModel.mapMarkersActions.collect { event ->
+                when (event) {
+                    is MapPointAction.AddPoint -> {
+                        if (!viewModel.mMapMarkers.isPointExist(event.pointId)) {
+                            val placemark = map.mapObjects.addPlacemark().apply {
+                                geometry = event.location
+                                assignPlacemarkIcon(requireContext())
+                                isDraggable = false
+                            }
+                            viewModel.mMapMarkers.addPoint(id = event.pointId, placemark = placemark)
+                        }
+                    }
+                    is MapPointAction.UpdatePoint -> {
+                        viewModel.mMapMarkers.updatePoint(event.pointId, event.location)
                     }
                 }
             }

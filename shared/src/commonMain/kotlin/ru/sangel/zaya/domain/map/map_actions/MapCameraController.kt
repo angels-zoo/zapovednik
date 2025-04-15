@@ -1,9 +1,9 @@
-package ru.sangel.zaya.domain.map
+package ru.sangel.zaya.domain.map.map_actions
 
 import kotlinx.coroutines.flow.StateFlow
 import ru.sangel.zaya.domain.entity.CamPos
 
-interface MapCameraActions {
+interface MapCameraController {
 
     val cameraPosition: StateFlow<CamPos?>
 

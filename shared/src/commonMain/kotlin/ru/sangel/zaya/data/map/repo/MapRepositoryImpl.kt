@@ -3,6 +3,9 @@ package ru.sangel.zaya.data.map.repo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import ru.sangel.zaya.data.entities.UserEntity
+import ru.sangel.zaya.data.map.entities.EventStatusDto
+import ru.sangel.zaya.data.map.entities.EventsDto
+import ru.sangel.zaya.data.map.entities.LocationEntity
 import ru.sangel.zaya.data.map.source.MapSource
 
 class MapRepositoryImpl(
@@ -31,6 +34,10 @@ class MapRepositoryImpl(
         mapSource.getMyEvent()
     }
 
+    override suspend fun observeHelp(myLocation: LocationEntity): EventsDto {
+        return mapSource.observeHelp(myLocation)
+    }
+
     override suspend fun joinEvent(eventId: String) {
         mapSource.joinEvent(eventId)
     }
@@ -39,8 +46,8 @@ class MapRepositoryImpl(
         mapSource.leaveEvent(eventId)
     }
 
-    override suspend fun getEventStatus(eventId: String) {
-        mapSource.getEventStatus(eventId)
+    override suspend fun getEventStatus(eventId: String): EventStatusDto {
+        return mapSource.getEventStatus(eventId)
     }
 
     override val nearUsers: Flow<List<UserEntity>> = flowOf()

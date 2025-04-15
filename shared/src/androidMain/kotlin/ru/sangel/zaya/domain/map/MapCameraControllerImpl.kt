@@ -1,19 +1,15 @@
 package ru.sangel.zaya.domain.map
 
-import com.yandex.mapkit.location.LocationManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.get
 import ru.sangel.zaya.data.map.repo.LocationRepository
-import ru.sangel.zaya.data.map.repo.MapRepository
 import ru.sangel.zaya.domain.entity.CamPos
+import ru.sangel.zaya.domain.map.map_actions.MapCameraController
 
-class MapCameraActionsImpl(
-    private val mapRepository: MapRepository,
+class MapCameraControllerImpl(
     private val locationRepository: LocationRepository
-) : MapCameraActions, KoinComponent {
+) : MapCameraController {
 
     private val _cameraPosition = MutableStateFlow<CamPos?>(null)
     override val cameraPosition: StateFlow<CamPos?> = _cameraPosition
@@ -31,9 +27,7 @@ class MapCameraActionsImpl(
     }
 
     override suspend fun moveCameraToUser() {
-        val locationManager = get<LocationManager>()
-        locationRepository.getLocationCoarse(locationManager)?.let { location ->
-            _cameraPosition.value = CamPos(lat = location.latitude, lon = location.longitude)
-        }
+        val myLocation = locationRepository.getLocationCoarse() ?: return
+        _cameraPosition.value = CamPos(lat = myLocation.latitude, lon = myLocation.longitude)
     }
 }
