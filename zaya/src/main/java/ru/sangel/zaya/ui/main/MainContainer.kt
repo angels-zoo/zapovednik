@@ -68,7 +68,7 @@ fun MainContainer(component: MainComponent) {
             when (val config = it.instance) {
                 is MainComponent.Child.Device -> SosScreen(config.component)
                 is MainComponent.Child.Settings -> SettingsContainer(config.component)
-                is MainComponent.Child.Map -> MapScreen(paddingValues, config.component)
+                is MainComponent.Child.Map -> MapScreen(config.component)
                 is MainComponent.Child.AddDevice -> ConnectDeviceScreen(
                     paddingValues,
                     config.compmonent
