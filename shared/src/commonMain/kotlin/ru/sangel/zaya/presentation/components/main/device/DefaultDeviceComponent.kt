@@ -105,13 +105,11 @@ class DefaultDeviceComponent(
         }
         coroutineScope.launchWithExceptionHandler {
             withContext(Dispatchers.Main) {
-                val location = locationRepository.getLocationCoarse()
-                location?.let {
-                    val lat = it.latitude
-                    val lon = it.longitude
-                    deviceRepository.createNewEvent(lat, lon, calledSecurityGroup, calledUsers)
-                    if (calledSecurityGroup) startCountdown()
-                }
+                val location = locationRepository.getLocationCoarse() ?: return@withContext
+                val lat = location.latitude
+                val lon = location.longitude
+                deviceRepository.createNewEvent(lat, lon, calledSecurityGroup, calledUsers)
+                if (calledSecurityGroup) startCountdown()
             }
         }
     }
