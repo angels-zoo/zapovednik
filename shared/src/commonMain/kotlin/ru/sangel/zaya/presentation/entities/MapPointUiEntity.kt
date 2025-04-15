@@ -1,4 +1,4 @@
-package ru.sangel.zaya.app.ui.uiEntities
+package ru.sangel.zaya.presentation.entities
 
 import android.graphics.Bitmap
 import com.yandex.mapkit.geometry.Point
@@ -7,7 +7,7 @@ import ru.sangel.zaya.data.entities.UserStatus
 
 data class MapPointUiEntity(
     val userId: String,
-    val type:UserStatus,
+    val type: UserStatus,
     val avatar: Bitmap?,
     val name: String,
     val location: Point,

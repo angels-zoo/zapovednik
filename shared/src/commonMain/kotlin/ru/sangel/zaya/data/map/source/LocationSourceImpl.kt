@@ -14,13 +14,11 @@ class LocationSourceImpl(
 ) : LocationSource {
 
     override suspend fun getLinkLocation(): String? {
-        val location = getLocationCoarse(locationManager)
+        val location = getLocationCoarse()
         return location?.let { "https://yandex.ru/maps/?pt=${it.longitude},${it.latitude}&l=map" }
     }
 
-    override suspend fun getLocationCoarse(
-        locationManager: LocationManager
-    ): LocationEntity? = suspendCoroutine { continuation ->
+    override suspend fun getLocationCoarse(): LocationEntity? = suspendCoroutine { continuation ->
         val locationListener = object : LocationListener {
             override fun onLocationUpdated(p0: Location) {
                 val locationEntity = LocationEntity(p0.position.latitude, p0.position.longitude)
