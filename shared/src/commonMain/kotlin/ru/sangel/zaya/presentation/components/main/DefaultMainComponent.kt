@@ -9,6 +9,7 @@ import com.arkivanov.decompose.value.Value
 import kotlinx.serialization.Serializable
 import ru.sangel.zaya.MAIN_STACK
 import ru.sangel.zaya.data.device.DeviceRepository
+import ru.sangel.zaya.data.map.repo.LocationRepository
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.domain.map.map_actions.MapActions
 import ru.sangel.zaya.presentation.components.main.device.DefaultDeviceComponent
@@ -21,6 +22,7 @@ class DefaultMainComponent(
     private val usersRepository: UsersRemoteRepository,
     private val mapActions: MapActions,
     private val deviceRepository: DeviceRepository,
+    private val locationRepository: LocationRepository,
 ) : MainComponent,
     ComponentContext by componentContext {
     private val navigation = StackNavigation<MainConfig>()
@@ -71,7 +73,8 @@ class DefaultMainComponent(
         componentContext = componentContext,
         deviceRepository = deviceRepository,
         usersRepository = usersRepository,
-        toAddDevice = { navigation.pushToFront(MainConfig.AddDevice) }
+        toAddDevice = { navigation.pushToFront(MainConfig.AddDevice) },
+        locationRepository = locationRepository,
     )
 
     @Serializable
