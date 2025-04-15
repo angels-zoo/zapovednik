@@ -16,6 +16,7 @@ import ru.sangel.zaya.ROOT_STACK
 import ru.sangel.zaya.data.auth.AuthRepository
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
+import ru.sangel.zaya.data.map.repo.LocationRepository
 import ru.sangel.zaya.data.users.UsersRemoteRepository
 import ru.sangel.zaya.data.users.user_local.UserLocalRepository
 import ru.sangel.zaya.domain.map.map_actions.MapActions
@@ -36,6 +37,7 @@ class DefaultRootComponent(
     private val mapActions: MapActions by inject(MapActions::class.java)
     private val deviceRepository: DeviceRepository by inject(DeviceRepository::class.java)
     private val firebaseRepository: FirebaseRepository by inject(FirebaseRepository::class.java)
+    private val locationRepository: LocationRepository by inject(LocationRepository::class.java)
 
     private val navigation = StackNavigation<TopConfig>()
     override val stack: Value<ChildStack<*, RootComponent.Child>> =
@@ -82,6 +84,7 @@ class DefaultRootComponent(
             usersRepository = usersRepository,
             mapActions = mapActions,
             deviceRepository = deviceRepository,
+            locationRepository = locationRepository,
         )
 
     @Serializable
