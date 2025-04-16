@@ -5,6 +5,7 @@ import ru.sangel.zaya.data.device.api.DeviceApi
 import ru.sangel.zaya.data.device.entities.CreateNewEventRequestEntity
 import ru.sangel.zaya.data.map.MapApi
 import ru.sangel.zaya.data.map.entities.EventStatusDto
+import ru.sangel.zaya.data.map.entities.EventStatusRequestDto
 import ru.sangel.zaya.data.map.entities.EventsDto
 import ru.sangel.zaya.data.map.entities.LocationEntity
 
@@ -47,6 +48,6 @@ class MapSourceImpl(
     } as Unit
 
     override suspend fun getEventStatus(eventId: String) = wrapKtorfitExceptions {
-        mapApi.getEventStatus(eventId)
+        mapApi.getEventStatus(EventStatusRequestDto(eventId))
     } as EventStatusDto
 }
