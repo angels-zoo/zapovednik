@@ -2,6 +2,7 @@ package ru.sangel.zaya.di.platform
 
 import com.yandex.mapkit.MapKitFactory
 import org.koin.core.module.Module
+import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
@@ -18,12 +19,10 @@ import ru.sangel.zaya.domain.map.MapMarkerControllerImpl
 
 actual fun mapModule(): Module =
     module {
-        singleOf(::MapCameraControllerImpl) bind MapCameraController::class
-        singleOf(::MapMarkerControllerImpl) bind MapMarkerController::class
         singleOf(::MapActionsImpl) bind MapActions::class
-        singleOf(::MapCameraControllerImpl) bind MapCameraController::class
-        singleOf(::MapCameraControllerImpl) bind MapCameraController::class
-        singleOf(::MapPointsImpl) bind MapPoints::class
-        singleOf(::MapMarkersImpl) bind MapMarkers::class
+        factoryOf(::MapCameraControllerImpl) bind MapCameraController::class
+        factoryOf(::MapMarkerControllerImpl) bind MapMarkerController::class
+        factoryOf(::MapPointsImpl) bind MapPoints::class
+        factoryOf(::MapMarkersImpl) bind MapMarkers::class
         single { MapKitFactory.getInstance().createLocationManager() }
     }

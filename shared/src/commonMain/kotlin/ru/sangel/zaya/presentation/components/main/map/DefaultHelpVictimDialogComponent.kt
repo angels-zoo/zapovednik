@@ -28,7 +28,7 @@ class DefaultHelpVictimDialogComponent(
     }
 
     override fun closeDialog() {
-        this.closeDialog()
+        closeDialog.invoke()
     }
 
 }
