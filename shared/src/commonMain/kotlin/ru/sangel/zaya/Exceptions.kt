@@ -8,6 +8,16 @@ class EmergencyNumberNotFoundException : NullPointerException("Emergency Number 
 
 class LocationNotFoundException : NullPointerException("Location Not Found")
 
-class TokenExpiredException(e: String? = "") : Exception(e)
+open class ApiException(message: String, cause: Throwable? = null) : Exception(message, cause)
 
-class AuthException(e: String? = "") : Exception(e)
+class TokenExpiredException(message: String = "Token expired") : ApiException(message)
+
+class AuthException(message: String = "Authentication error") : ApiException(message)
+
+class BadRequestException(message: String = "Bad request") : ApiException(message)
+
+class ForbiddenException(message: String = "Forbidden") : ApiException(message)
+
+class ServerErrorException(message: String = "Server error") : ApiException(message)
+
+class UnknownApiException(message: String = "Unknown API error") : ApiException(message)

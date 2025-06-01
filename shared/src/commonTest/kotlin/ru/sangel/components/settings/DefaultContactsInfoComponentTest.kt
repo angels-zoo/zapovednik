@@ -88,12 +88,12 @@ class DefaultContactsInfoComponentTest {
         val contact = ContactUiEntity(
             id = 1,
             name = "Имя",
-            phoneNumber = "phone",
+            phoneNumber = "8(999)-999-99-99",
             favorite = false,
         )
         component.addContact(contact)
         advanceUntilIdle()
-        verify(contactsRepository).addFavorite( contact, "access_token")
+        verify(contactsRepository).addFavorite( contact.copy(phoneNumber = "89999999999"), "access_token")
     }
 
     @Test
@@ -104,12 +104,12 @@ class DefaultContactsInfoComponentTest {
         val contact = ContactUiEntity(
             id = 1,
             name = "Имя",
-            phoneNumber = "phone",
+            phoneNumber = "8(999)-999-99-99",
             favorite = false,
         )
         component.deleteContact(contact)
         advanceUntilIdle()
-        verify(contactsRepository).deleteFavorite(contact, "access_token")
+        verify(contactsRepository).deleteFavorite(contact.copy(phoneNumber = "89999999999"), "access_token")
     }
 
 }

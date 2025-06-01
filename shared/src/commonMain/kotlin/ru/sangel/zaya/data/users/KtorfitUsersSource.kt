@@ -9,12 +9,18 @@ import ru.sangel.zaya.data.users.entities.EditPhotoRequestEntity
 import ru.sangel.zaya.data.users.entities.PassportRequestEntity
 import ru.sangel.zaya.data.users.entities.PassportResponseEntity
 import ru.sangel.zaya.data.users.entities.SetVisibilityTypeRequestEntity
+import ru.sangel.zaya.data.users.entities.UserInfoResponseEntity
 
 class KtorfitUsersSource(
     private val ktorfit: Ktorfit
 ) : BaseKtorfitSource(), UsersSource {
 
     private val userApi = ktorfit.createUserApi()
+
+    override suspend fun getInfo(): UserInfoResponseEntity =
+        wrapKtorfitExceptions {
+        userApi.getInfo()
+    }
 
     override suspend fun getMine(): UserEntity =
         wrapKtorfitExceptions {

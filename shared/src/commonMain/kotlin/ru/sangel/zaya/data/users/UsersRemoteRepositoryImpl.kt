@@ -2,10 +2,19 @@ package ru.sangel.zaya.data.users
 
 import ru.sangel.zaya.data.entities.UserEntity
 import ru.sangel.zaya.data.users.entities.PassportRequestEntity
+import ru.sangel.zaya.data.users.entities.UserInfoEntity
 
 class UsersRemoteRepositoryImpl(
     private val usersSource: UsersSource
 ) : UsersRemoteRepository {
+    override suspend fun getInfo(): Result<UserInfoEntity> {
+        return try {
+            val response = usersSource.getInfo()
+            Result.success(response.user)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 
     override suspend fun getMine(): UserEntity {
         return usersSource.getMine()

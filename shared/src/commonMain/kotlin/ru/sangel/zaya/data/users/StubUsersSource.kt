@@ -3,8 +3,13 @@ package ru.sangel.zaya.data.users
 import ru.sangel.zaya.data.entities.UserEntity
 import ru.sangel.zaya.data.users.entities.PassportRequestEntity
 import ru.sangel.zaya.data.users.entities.PassportResponseEntity
+import ru.sangel.zaya.data.users.entities.UserInfoEntity
+import ru.sangel.zaya.data.users.entities.UserInfoResponseEntity
 
 class StubUsersSource : UsersSource {
+    override suspend fun getInfo(): UserInfoResponseEntity{
+        return UserInfoResponseEntity(UserInfoEntity("name", "surname", "patronymic", "89999999999", "123456@mail.ru"), false, null)
+    }
 
     override suspend fun getMine(): UserEntity = UserEntity.stub()
 
