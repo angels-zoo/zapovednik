@@ -2,8 +2,11 @@ package ru.sangel.zaya.data.users
 
 import ru.sangel.zaya.data.entities.UserEntity
 import ru.sangel.zaya.data.users.entities.PassportRequestEntity
+import ru.sangel.zaya.data.users.entities.UserInfoEntity
 
 interface UsersRemoteRepository {
+
+    suspend fun getInfo(): Result<UserInfoEntity>
 
     suspend fun getMine(): UserEntity
 

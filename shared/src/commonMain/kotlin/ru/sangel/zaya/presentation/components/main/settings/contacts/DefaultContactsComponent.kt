@@ -67,8 +67,10 @@ class DefaultContactsComponent(
         coroutineScope.launchWithExceptionHandler {
             val accessToken = appPrefs.getValue(AppPrefs.ACCESS_TOKEN, null).first()
                 ?: throw TokenNotFoundException()
-
-            contactsRepository.addFavorite(contact, accessToken)
+            val cleanedContact = contact.copy(
+                phoneNumber = contact.phoneNumber.cleanPhoneNumber()
+            )
+            contactsRepository.addFavorite(cleanedContact, accessToken)
         }
     }
 
@@ -76,11 +78,21 @@ class DefaultContactsComponent(
         coroutineScope.launchWithExceptionHandler {
             val accessToken = appPrefs.getValue(AppPrefs.ACCESS_TOKEN, null).first()
                 ?: throw TokenNotFoundException()
-            contactsRepository.deleteFavorite(contact, accessToken)
+            val cleanedContact = contact.copy(
+                phoneNumber = contact.phoneNumber.cleanPhoneNumber()
+            )
+            contactsRepository.deleteFavorite(cleanedContact, accessToken)
         }
     }
 
     override fun sendContactsList() {
         TODO("Not yet implemented")
+    }
+
+    private fun String.cleanPhoneNumber() = Regex(NOT_NUMBERS_PATTERN)
+        .replace(this, "").trim()
+
+    companion object {
+        private const val NOT_NUMBERS_PATTERN = "[^0-9+]"
     }
 }

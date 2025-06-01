@@ -2,9 +2,12 @@ package ru.sangel.zaya.data.users
 
 import ru.sangel.zaya.data.entities.UserEntity
 import ru.sangel.zaya.data.users.entities.PassportResponseEntity
+import ru.sangel.zaya.data.users.entities.UserInfoResponseEntity
 
 
 interface UsersSource {
+
+    suspend fun getInfo(): UserInfoResponseEntity
 
     suspend fun getMine(): UserEntity
 

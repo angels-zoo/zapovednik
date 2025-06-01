@@ -13,6 +13,9 @@ import ru.sangel.zaya.data.users.entities.SetVisibilityTypeRequestEntity
 
 interface UserApi {
 
+    @GET("/user/get_info")
+    suspend fun getInfo(): HttpResponse
+
     @GET("api/about-user")
     suspend fun getMyUser(): HttpResponse
 
