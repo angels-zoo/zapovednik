@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="start">НАЧАТЬ</string>
-    <string name="enter_sangel">Вход SANGEL</string>
-    <string name="enter_code">Введите код из SMS:</string>
     <string name="my_devices">Мои устройства</string>
     <string name="braclet_s">Браслет S</string>
     <string name="account">Аккаунт</string>
@@ -16,13 +13,10 @@
     <string name="contacts">Контакты</string>
     <string name="all_around">Все поблизости</string>
     <string name="all_around_caption">Пользователи в районе 3000 метров.</string>
-    <string name="sign_up">Регистрация</string>
     <string name="name">Имя</string>
-    <string name="first_name">Имя</string>
     <string name="_7_952_812_751_82">+7 (952) 812 75–12</string>
     <string name="your_mail">mail@example.ru</string>
     <string name="phone_number">Номер телефона</string>
-    <string name="e_mail">Электронная почта</string>
     <string name="next">Продолжить</string>
     <string name="fav_contacts">Избранные контакты</string>
     <string name="search">Поиск</string>
@@ -41,30 +35,16 @@
     <string name="uri_vk_group">https://vk.com/sangel_78</string>
     <string name="contact_us_email">mailto:den.levshin.007@mail.ru</string>
     <string name="change_photo">Изменить фото</string>
-    <string name="second_name">Фамилия</string>
-    <string name="middle_name">Отчество</string>
+
     <string name="last_name_example">Иванова</string>
-    <string name="phone">Телефон</string>
+
     <string name="enter">Войти</string>
     <string name="save">Сохранить изменения</string>
     <string name="who_can_see_your_geo">Кто может видеть ваше местоположение на карте?</string>
-    <string name="code_has_been_sent_to_number">На номер %1$s был отправлен код-подтвержение.</string>
-    <string name="get_new_code_in">Получить новый код через</string>
-    <string name="get_new_code">Получить новый код.</string>
-    <string name="load_photo">Загрузить фото</string>
-    <string name="explain_photo_request">Это необходимо, чтобы в случае угрозы Вас могли идентифицировать для оказания помощи.</string>
-    <string name="personal_data">Согласен на обработку персональных данных</string>
-    <string name="name_error_text">Используйте кириллицу (А-Я)</string>
-    <string name="email_error_text">"Формат электронной почты — example@sangel.com "</string>
-
-    <string name="user_agreement_title">Пользовательское соглашение</string>
-    <string name="user_agreement">Полный текст пользовательского соглашения: TODO()</string>
 
     <string name="sos_call_gbr_info">В случае ложного вызова пользователь несет ответственность в соответствии с правилами пользования устройством.</string>
     <string name="sos_call_users_info">Вашим избранным контактам и пользователям в радиусе 3000 метров будет отправлена ваша геопозиция с просьбой о помощи.</string>
 
-    <string name="rules_of_device_title">Правила пользования устройством</string>
-    <string name="rules_of_device">Полный текст правил пользования устройством: TODO()</string>
     <string name="sos">SOS</string>
     <string name="cancel_call">Отменить вызов</string>
     <string name="find_savers">Ищем экипаж</string>

@@ -19,10 +19,7 @@ class App :
         startKoin {
             androidContext(this@App)
             androidLogger()
-            modules(
-                commonModule(),
-                platformModule,
-            )
+            modules(rootComponentModule)
         }
 
         initFirebase()

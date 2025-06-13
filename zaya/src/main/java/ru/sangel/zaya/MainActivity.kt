@@ -1,6 +1,5 @@
 package ru.sangel.zaya
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -23,7 +22,6 @@ import org.koin.core.parameter.parametersOf
 import ru.sangel.zaya.ui.root.RootScreen
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.MainViewModel
-import ru.sangel.zaya.presentation.components.root.DefaultRootComponent
 
 class MainActivity :
     FragmentActivity(),
@@ -49,7 +47,7 @@ class MainActivity :
                     RootScreen(component = rootComponent.value)
                 }
             }
-            //startForegroundService(Intent(this@MainActivity, DeviceService::class.java))
+            //startForegroundService(Intent(this@MainActivity, DeviceService::class.kotlin))
         }
     }
 

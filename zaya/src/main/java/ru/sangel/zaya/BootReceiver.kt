@@ -9,6 +9,6 @@ class BootReceiver : BroadcastReceiver() {
         context: Context,
         intent: Intent,
     ) {
-        //context.startService(Intent(context, DeviceService::class.java))
+        //context.startService(Intent(context, DeviceService::class.kotlin))
     }
 }
