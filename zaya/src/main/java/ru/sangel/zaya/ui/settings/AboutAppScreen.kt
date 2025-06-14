@@ -53,7 +53,7 @@ fun AboutAppScreen(
                         style = MaterialTheme.typography.titleLarge,
                     )
                     Text(
-                        stringResource(R.string.version, BuildConfig.VERSION_NAME),
+                        stringResource(R.string.version, BuildConfig.APPLICATION_ID),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }

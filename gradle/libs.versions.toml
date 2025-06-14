@@ -2,6 +2,8 @@
 glanceAppwidget = "1.1.1"
 glanceMaterial3 = "1.1.1"
 jdk = "17"
+targetSdk = "34"
+minSdk = "26"
 accompanistPermissions = "0.35.0-alpha"
 agp = "8.4.1"
 composeBom = "2024.06.00"

@@ -20,11 +20,11 @@ fun getVersionName() : String {
 
 android {
     namespace = "ru.sangel.zaya"
-    compileSdk = 34
+    compileSdk = libs.versions.targetSdk.get().toInt()
     defaultConfig {
         applicationId = "ru.sangel.zaya"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = getVersionCode()
         versionName = getVersionName()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -62,8 +62,10 @@ android {
         jvmTarget = libs.versions.jdk.get()
     }
     dependencies {
-        implementation(projects.shared)
-        implementation(projects.map)
+        implementation(projects.shared.auth.domain)
+        implementation(projects.shared.common)
+        implementation(projects.shared.zaya)
+        implementation(projects.shared.auth.ui)
         implementation(projects.common)
         implementation(platform(libs.androidx.compose.bom))
 

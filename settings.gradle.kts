@@ -16,7 +16,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "Sangel"
 include(":zaya")
-include(":shared")
-include(":auth")
-include(":map")
 include(":common")
+include(":shared")
+apply(from = "shared/settings-shared.gradle.kts")
