@@ -2,8 +2,8 @@ package ru.sangel.zaya.ui.root
 
 import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.extensions.compose.stack.Children
-import ru.sangel.zaya.presentation.components.root.RootComponent
-import ru.sangel.zaya.ui.login.LoginContainer
+import ru.sangel.auth.ui.LoginContainer
+import ru.sangel.zaya.RootComponent
 import ru.sangel.zaya.ui.main.MainContainer
 
 @Composable

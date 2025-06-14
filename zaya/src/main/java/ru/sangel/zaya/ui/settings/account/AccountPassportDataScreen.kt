@@ -28,9 +28,9 @@ import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.presentation.components.main.settings.account.passport_data.PassportDataComponent
 import ru.sangel.zaya.presentation.components.main.settings.account.passport_data.entities.PassportDataField
 import ru.sangel.zaya.presentation.components.main.settings.account.passport_data.entities.PassportFieldType
-import ru.sangel.zaya.ui.components.SangelTextField
+import ru.sangel.common.ui.theme.text.SangelTextField
 import ru.sangel.zaya.R
-import ru.sangel.zaya.ui.components.SangelButtonWideGreen
+import ru.sangel.common.ui.theme.buttons.SangelButtonWideGreen
 
 @Composable
 fun AccountPassportDataScreen(component: PassportDataComponent) {

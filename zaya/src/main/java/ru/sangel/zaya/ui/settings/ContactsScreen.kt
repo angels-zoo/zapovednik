@@ -40,7 +40,7 @@ import ru.sangel.zaya.R
 import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactUiEntity
 import ru.sangel.zaya.presentation.components.main.settings.contacts.ContactsComponent
 import ru.sangel.zaya.ui.components.ContactCard
-import ru.sangel.zaya.ui.components.SangelTextField
+import ru.sangel.common.ui.theme.text.SangelTextField
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
