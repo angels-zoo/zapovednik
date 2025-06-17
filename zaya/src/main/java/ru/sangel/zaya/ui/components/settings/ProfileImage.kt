@@ -1,6 +1,5 @@
 package ru.sangel.zaya.ui.components.settings
 
-import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.border
@@ -10,9 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,13 +20,11 @@ import coil3.ImageLoader
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import ru.sangel.common.ui.theme.SangelTheme
 
 @Composable
 fun ProfileImage(
-    setUserImage: (Uri) -> Unit,
+    setUserImage: (String) -> Unit,
     userImageFilePath: String?
 ) {
     var trigger by remember { mutableIntStateOf(1) }
@@ -44,7 +39,7 @@ fun ProfileImage(
         contract = ActivityResultContracts.GetContent(),
         onResult = { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
-            setUserImage(uri)
+            setUserImage(uri.toString())
             trigger = (Int.MIN_VALUE..Int.MAX_VALUE).random()
         }
     )

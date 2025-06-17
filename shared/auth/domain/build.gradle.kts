@@ -15,10 +15,15 @@ kotlin {
 
     androidTarget()
 
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
+
     sourceSets {
         androidMain.dependencies {
             implementation(libs.koin.android)
             implementation(libs.jetbrains.kotlinx.coroutines.android)
+            implementation(libs.koin.logger.slf4j)
         }
 
         commonMain.dependencies {
@@ -27,7 +32,6 @@ kotlin {
             implementation(libs.androidx.datastore.preferences.core)
 
             implementation(libs.koin.core)
-            implementation(libs.koin.logger.slf4j)
 
             implementation(libs.ktorfit.lib)
             implementation(libs.ktor.client.logging)

@@ -2,6 +2,7 @@ package ru.sangel.zaya.presentation.components.main.settings.account.contacts_in
 
 import com.arkivanov.decompose.ComponentContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import ru.sangel.zaya.presentation.components.BaseComponent
 import kotlin.coroutines.CoroutineContext
 

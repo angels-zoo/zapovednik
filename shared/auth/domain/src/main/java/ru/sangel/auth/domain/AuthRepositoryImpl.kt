@@ -2,11 +2,12 @@ package ru.sangel.auth.domain
 
 import kotlinx.coroutines.flow.first
 import ru.sangel.auth.contract.AuthRepository
+import ru.sangel.auth.contract.CheckCodeResponseEntity
+import ru.sangel.auth.contract.PhotoUUID
 import ru.sangel.zaya.AuthException
 import ru.sangel.zaya.TokenExpiredException
 import ru.sangel.zaya.TokenNotFoundException
 import ru.sangel.zaya.data.settings.AppPrefs
-import java.util.UUID
 
 class AuthRepositoryImpl(
     private val authSource: AuthSource,
@@ -24,7 +25,7 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun authPhone(phone: String) : Result<Unit> {
+    override suspend fun authPhone(phone: String): Result<Unit> {
         return try {
             authSource.authPhone(phone)
             Result.success(Unit)
@@ -33,7 +34,10 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun checkCode(phone: String, code: String): Result<ru.sangel.auth.contract.CheckCodeResponseEntity> {
+    override suspend fun checkCode(
+        phone: String,
+        code: String
+    ): Result<CheckCodeResponseEntity> {
         return try {
             val response = authSource.checkCode(phone, code)
             if (response.is_authorized) {
@@ -42,7 +46,7 @@ class AuthRepositoryImpl(
                 saveLoginData(ru.sangel.auth.contract.AuthTokens(accessToken, refreshToken))
             }
             Result.success(
-                ru.sangel.auth.contract.CheckCodeResponseEntity(
+                CheckCodeResponseEntity(
                     response.is_authorized,
                     response.registrationToken
                 )
@@ -52,10 +56,10 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun uploadPhoto(image: String): Result<UUID> {
+    override suspend fun uploadPhoto(image: String): Result<PhotoUUID> {
         return try {
             val response = authSource.uploadPhoto(image)
-            Result.success(UUID.fromString(response.photoId))
+            Result.success(PhotoUUID(response.photoId))
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -92,7 +96,7 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun updateCode(phone: String) : Result<Unit> {
+    override suspend fun updateCode(phone: String): Result<Unit> {
         return try {
             authSource.updateCode(phone)
             Result.success(Unit)

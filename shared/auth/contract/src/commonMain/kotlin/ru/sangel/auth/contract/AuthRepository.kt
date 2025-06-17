@@ -1,14 +1,12 @@
 package ru.sangel.auth.contract
 
-import java.util.UUID
-
 interface AuthRepository {
 
     suspend fun authPhone(phone: String) : Result<Unit>
 
     suspend fun checkCode(phone: String, code: String): Result<CheckCodeResponseEntity>
 
-    suspend fun uploadPhoto(image: String): Result<UUID>
+    suspend fun uploadPhoto(image: String): Result<PhotoUUID>
 
     suspend fun registration(
         registrationToken: String,

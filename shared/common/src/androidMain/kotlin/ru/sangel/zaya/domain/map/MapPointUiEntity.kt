@@ -1,4 +1,4 @@
-package ru.sangel.zaya.presentation.entities
+package ru.sangel.zaya.domain.map
 
 import android.graphics.Bitmap
 import com.yandex.mapkit.geometry.Point

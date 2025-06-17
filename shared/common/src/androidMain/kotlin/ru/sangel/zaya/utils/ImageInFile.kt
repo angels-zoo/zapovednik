@@ -1,4 +1,4 @@
-package ru.sangel.zaya.data.users.user_local
+package ru.sangel.zaya.utils
 
 import android.content.Context
 import android.net.Uri

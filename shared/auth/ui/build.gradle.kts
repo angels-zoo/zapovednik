@@ -4,6 +4,7 @@ plugins {
     kotlin("plugin.serialization")
     id("kotlin-parcelize")
     id("kotlinx-serialization")
+    alias(libs.plugins.composeCompiler)
 }
 
 kotlin {
@@ -60,16 +61,6 @@ android {
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
-    }
-
-    buildFeatures {
-        compose = true
-    }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion =
-            libs.versions.compose.compiler
-                .get()
     }
 
     dependencies {

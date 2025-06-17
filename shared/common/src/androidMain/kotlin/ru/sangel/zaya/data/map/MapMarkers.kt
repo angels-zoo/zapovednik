@@ -1,4 +1,4 @@
-package ru.sangel.zaya.domain.map
+package ru.sangel.zaya.data.map
 
 import com.yandex.mapkit.geometry.Point
 import com.yandex.mapkit.map.MapObject

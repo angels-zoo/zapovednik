@@ -6,8 +6,8 @@ import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
-import ru.sangel.zaya.domain.map.MapPoints
-import ru.sangel.zaya.domain.map.MapMarkers
+import ru.sangel.zaya.presentation.map.MapPoints
+import ru.sangel.zaya.data.map.MapMarkers
 import ru.sangel.zaya.data.map.MapPointsImpl
 import ru.sangel.zaya.data.map.MapMarkersImpl
 import ru.sangel.zaya.domain.map.map_actions.MapCameraController
