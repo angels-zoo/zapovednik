@@ -4,13 +4,17 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.net.Uri
 import androidx.core.content.edit
+import ru.sangel.zaya.utils.getImageFilePath
+import ru.sangel.zaya.utils.saveImageFromUri
+import androidx.core.net.toUri
 
 class UserLocalRepositoryImpl(
     private val context: Context,
-    private val sp: SharedPreferences = context.getSharedPreferences("user_local",
+    private val sp: SharedPreferences = context.getSharedPreferences(
+        "user_local",
         Context.MODE_PRIVATE
     )
-): UserLocalRepository {
+) : UserLocalRepository {
 
     override suspend fun getMyUser(): UserLocal {
         val name = sp.getString("user_name", null)
@@ -33,8 +37,8 @@ class UserLocalRepositoryImpl(
         return true
     }
 
-    override fun setUserImage(imageUri: Uri): Boolean {
-        return saveImageFromUri(context, imageUri)
+    override fun setUserImage(imageUri: String): Boolean {
+        return saveImageFromUri(context, imageUri.toUri())
     }
 
 }

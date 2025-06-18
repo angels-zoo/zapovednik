@@ -8,7 +8,7 @@ import androidx.core.app.PendingIntentCompat
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import ru.sangel.zaya.SmsResultReciever
-import ru.sangel.zaya.presentation.utils.showLogToast
+import ru.sangel.zaya.utils.showLogToast
 
 class DefaultMessagesSource :
     MessagesSource,

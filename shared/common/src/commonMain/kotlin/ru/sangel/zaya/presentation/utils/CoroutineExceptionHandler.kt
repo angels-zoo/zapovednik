@@ -4,5 +4,5 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 
 fun coroutineExceptionHandler(messageError: (String?) -> Unit) =
     CoroutineExceptionHandler { coroutineContext, throwable ->
-        messageError(throwable.localizedMessage)
+        messageError(throwable.message)
     }

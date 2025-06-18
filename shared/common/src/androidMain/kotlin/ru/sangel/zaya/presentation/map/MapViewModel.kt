@@ -7,8 +7,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapConcat
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
-import ru.sangel.zaya.domain.map.MapMarkers
-import ru.sangel.zaya.domain.map.MapPoints
+import ru.sangel.zaya.data.map.MapMarkers
+import ru.sangel.zaya.presentation.map.MapPoints
 import ru.sangel.zaya.domain.map.MapPointsUseCase
 import ru.sangel.zaya.domain.map.map_actions.MapActions
 import ru.sangel.zaya.utils.toDomain

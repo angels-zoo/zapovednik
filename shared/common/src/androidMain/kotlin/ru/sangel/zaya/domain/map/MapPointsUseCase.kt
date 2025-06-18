@@ -5,7 +5,7 @@ import com.yandex.mapkit.geometry.Point
 import io.ktor.util.decodeBase64Bytes
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import ru.sangel.zaya.presentation.entities.MapPointUiEntity
+import ru.sangel.zaya.domain.map.MapPointUiEntity
 import ru.sangel.zaya.data.map.repo.MapRepository
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi

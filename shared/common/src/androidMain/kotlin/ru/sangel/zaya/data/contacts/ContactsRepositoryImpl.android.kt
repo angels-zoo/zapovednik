@@ -26,12 +26,12 @@ actual class ContactsRepositoryImpl(
             ContactsContract.Contacts.DISPLAY_NAME,
             ContactsContract.CommonDataKinds.Phone.NUMBER,
         )
-    override val favorites: Flow<List<ContactUiEntity>> =
+    actual override val favorites: Flow<List<ContactUiEntity>> =
         contactsDao.getFavContacts().map {
             it.map { contactEntity -> contactEntity.toUiEntity() }
         }
 
-    override suspend fun getContacts(): List<ContactUiEntity> {
+    actual override suspend fun getContacts(): List<ContactUiEntity> {
         val cr = get<Context>().contentResolver
         val out = mutableListOf<ContactUiEntity>()
         val cursor =
@@ -61,7 +61,7 @@ actual class ContactsRepositoryImpl(
         return out
     }
 
-    override suspend fun addFavorite(
+    actual override suspend fun addFavorite(
         contactUiEntity: ContactUiEntity,
         accessToken: String
     ) : Result<Unit>{
@@ -74,7 +74,7 @@ actual class ContactsRepositoryImpl(
         }
     }
 
-    override suspend fun deleteFavorite(
+    actual override suspend fun deleteFavorite(
         contactUiEntity: ContactUiEntity,
         accessToken: String
     ) : Result<Unit> {

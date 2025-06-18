@@ -1,4 +1,4 @@
-package ru.sangel.zaya.data.map.source
+package ru.sangel.zaya.data.map
 
 import com.yandex.mapkit.location.FilteringMode
 import com.yandex.mapkit.location.Location
@@ -6,6 +6,7 @@ import com.yandex.mapkit.location.LocationListener
 import com.yandex.mapkit.location.LocationManager
 import com.yandex.mapkit.location.LocationStatus
 import ru.sangel.zaya.data.map.entities.LocationEntity
+import ru.sangel.zaya.data.map.source.LocationSource
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
