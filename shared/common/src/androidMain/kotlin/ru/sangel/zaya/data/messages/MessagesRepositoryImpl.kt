@@ -18,9 +18,9 @@ import ru.sangel.zaya.data.map.source.LocationSource
 import ru.sangel.zaya.data.messages.source.NotificationsSource
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.data.users.UsersRemoteRepository
-import ru.sangel.zaya.presentation.utils.showLogToast
+import ru.sangel.zaya.utils.showLogToast
 
-actual class MessagesRepositoryImpl(
+class MessagesRepositoryImpl(
     private val locationSource: LocationSource
 ) : MessagesRepository, KoinComponent {
 

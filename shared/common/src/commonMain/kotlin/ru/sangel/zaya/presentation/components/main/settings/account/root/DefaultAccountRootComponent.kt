@@ -1,11 +1,10 @@
 package ru.sangel.zaya.presentation.components.main.settings.account.root
 
-import android.net.Uri
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
-import com.arkivanov.decompose.value.update
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import ru.sangel.zaya.data.users.user_local.UserLocalRepository
@@ -33,7 +32,7 @@ class DefaultAccountRootComponent(
     override fun navigateToPassportData() = navigateToPassportData.invoke()
     override fun navigateToPaymentData() = navigateToPaymentData.invoke()
     override fun navigateToContacts() = navigateToContacts.invoke()
-    override fun setUserImageUri(uri: Uri) {
+    override fun setUserImageUri(uri: String) {
         userRepo.setUserImage(uri)
         updateUserImageUri()
     }

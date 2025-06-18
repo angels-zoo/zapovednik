@@ -1,8 +1,6 @@
-package ru.sangel.zaya.data
+package ru.sangel.zaya.utils
 
-import android.content.Context
 import androidx.datastore.core.DataMigration
-import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -10,13 +8,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import okio.Path.Companion.toPath
-
-expect fun dataStorePreferences(
-    applicationContext: Context,
-    corruptionHandler: ReplaceFileCorruptionHandler<Preferences>?,
-    coroutineScope: CoroutineScope,
-    migrations: List<DataMigration<Preferences>>,
-): DataStore<Preferences>
 
 internal const val SETTINGS_PREFERENCES = "settings_preferences.preferences_pb"
 

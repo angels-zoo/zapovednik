@@ -6,7 +6,7 @@ import com.yandex.mapkit.map.PlacemarkMapObject
 import ru.sangel.zaya.domain.entity.CamPos
 import ru.sangel.zaya.domain.entity.MapMarker
 import ru.sangel.zaya.domain.entity.MarkerType
-import ru.sangel.zaya.presentation.entities.MapMarkerUiEntity
+import ru.sangel.zaya.domain.map.MapMarkerUiEntity
 import java.util.UUID
 
 fun CamPos.toPresentation() : CameraPosition = CameraPosition(

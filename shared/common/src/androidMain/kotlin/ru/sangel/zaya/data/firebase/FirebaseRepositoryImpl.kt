@@ -16,14 +16,12 @@ import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.component.inject
-import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository.Companion.EMERGENCY_NUMBER
 import ru.sangel.zaya.data.firebase.FirebaseRepository.Companion.INCOMING_EMERGENCY_NUMBER
 import ru.sangel.zaya.data.settings.AppPrefs
 
-actual class FirebaseRepositoryImpl :
-    FirebaseRepository,
-    KoinComponent {
+class FirebaseRepositoryImpl : FirebaseRepository, KoinComponent {
+
     private val appPrefs by inject<AppPrefs>()
     private val confingUpdateListener =
         object : ConfigUpdateListener {
@@ -32,8 +30,8 @@ actual class FirebaseRepositoryImpl :
                     Firebase.remoteConfig.activate()
                     configUpdate.updatedKeys.forEach {
                         when (it) {
-                            FirebaseRepository.EMERGENCY_NUMBER -> setEmergencyNumber()
-                            FirebaseRepository.INCOMING_EMERGENCY_NUMBER -> setIncomingEmergencyNumber()
+                            EMERGENCY_NUMBER -> setEmergencyNumber()
+                            INCOMING_EMERGENCY_NUMBER -> setIncomingEmergencyNumber()
                         }
                     }
                 }

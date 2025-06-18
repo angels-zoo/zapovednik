@@ -10,12 +10,13 @@ kotlin {
 
     androidTarget()
 
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
+
     sourceSets {
-        val androidMain by getting {}
-        val commonMain by getting {
-            dependencies {
-                implementation(libs.kotlinx.serialization.json)
-            }
+        commonMain.dependencies {
+            implementation(libs.kotlinx.serialization.json)
         }
     }
 }
@@ -23,8 +24,6 @@ kotlin {
 android {
     namespace = "ru.sangel.auth.contract"
     compileSdk = libs.versions.targetSdk.get().toInt()
-
-
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

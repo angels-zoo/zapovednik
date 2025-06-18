@@ -12,7 +12,7 @@ import com.yandex.mapkit.map.PlacemarkMapObject
 import com.yandex.mapkit.map.TextStyle
 import com.yandex.runtime.image.ImageProvider
 import ru.sangel.zaya.R
-import ru.sangel.zaya.presentation.entities.MapMarkerUiEntity
+import ru.sangel.zaya.domain.map.MapMarkerUiEntity
 
 fun PlacemarkMapObject.setupNearUser(
     context: Context,

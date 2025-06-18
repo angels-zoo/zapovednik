@@ -7,6 +7,7 @@ import com.arkivanov.decompose.value.update
 import com.juul.kable.Advertisement
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -52,15 +53,15 @@ class DefaultConnectDeviceComponent(
     }
 
     private suspend fun addToList(advertisement: Advertisement) {
-        if (deviceRepository.getDeviceFromDb(advertisement.identifier) != null) return
+        if (deviceRepository.getDeviceFromDb(advertisement.identifier.toString()) != null) return
 
-        if (model.value.list.find { it.id == advertisement.identifier } == null) {
+        if (model.value.list.find { it.id == advertisement.identifier.toString() } == null) {
             withContext(Dispatchers.Main) {
                 _model.update {
                     ConnectDeviceComponent.Model(
                         it.list.plus(
                             ConnectDeviceEntity(
-                                advertisement.identifier,
+                                advertisement.identifier.toString(),
                                 advertisement.name ?: "",
                             )
                         )

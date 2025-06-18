@@ -15,7 +15,6 @@ import org.koin.java.KoinJavaComponent.inject
 import ru.sangel.auth.contract.AuthRepository
 import ru.sangel.auth.ui.DefaultLoginComponent
 import ru.sangel.auth.ui.LoginComponent
-import ru.sangel.zaya.ROOT_STACK
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.data.map.repo.LocationRepository
