@@ -101,12 +101,28 @@ dependencies {
     implementation(libs.firebase.messaging)
     implementation(libs.firebase.config)
     add("kspCommonMainMetadata", libs.ktorfit.ksp)
-    add("kspAndroid", libs.ktorfit.ksp)
-    add("kspAndroid", libs.androidx.room.compiler)
+    listOf(
+        "kspAndroid",
+        "kspIosArm64",
+        "kspIosX64",
+        "kspIosSimulatorArm64"
+    ).forEach {
+        add(it, libs.ktorfit.ksp)
+        add(it, libs.androidx.room.compiler)
+    }
 }
 
-tasks.matching { it.name == "kspDebugKotlinAndroid" }.configureEach {
+tasks.matching {
+    it.name in listOf(
+        "kspDebugKotlinAndroid",
+        "kspReleaseKotlinAndroid",
+        "kspKotlinIosX64",
+        "kspKotlinIosArm64",
+        "kspKotlinIosSimulatorArm64",
+    )
+}.configureEach {
     dependsOn(tasks.named("kspCommonMainKotlinMetadata"))
+    enabled = false
 }
 
 room {
