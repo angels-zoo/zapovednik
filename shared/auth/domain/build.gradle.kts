@@ -49,14 +49,16 @@ kotlin {
 
 
 dependencies {
-    add("kspCommonMainMetadata", "de.jensklingenberg.ktorfit:ktorfit-ksp:1.13.0")
-    add("kspAndroid", "de.jensklingenberg.ktorfit:ktorfit-ksp:1.13.0")
-
+    add("kspCommonMainMetadata", libs.ktorfit.ksp)
+    add("kspAndroid", libs.ktorfit.ksp)
     add("kspAndroid", libs.androidx.room.compiler)
+}
+
+tasks.matching { it.name == "kspDebugKotlinAndroid" }.configureEach {
+    dependsOn(tasks.named("kspCommonMainKotlinMetadata"))
 }
 
 android {
     namespace = "ru.sangel.auth.domain"
     compileSdk = libs.versions.targetSdk.get().toInt()
-
 }

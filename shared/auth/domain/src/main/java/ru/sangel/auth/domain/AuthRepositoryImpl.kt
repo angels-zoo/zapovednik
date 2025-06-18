@@ -3,11 +3,12 @@ package ru.sangel.auth.domain
 import kotlinx.coroutines.flow.first
 import ru.sangel.auth.contract.AuthRepository
 import ru.sangel.auth.contract.CheckCodeResponseEntity
-import ru.sangel.auth.contract.PhotoUUID
 import ru.sangel.zaya.AuthException
 import ru.sangel.zaya.TokenExpiredException
 import ru.sangel.zaya.TokenNotFoundException
 import ru.sangel.zaya.data.settings.AppPrefs
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 
 class AuthRepositoryImpl(
     private val authSource: AuthSource,
@@ -56,10 +57,11 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun uploadPhoto(image: String): Result<PhotoUUID> {
+    @OptIn(ExperimentalUuidApi::class)
+    override suspend fun uploadPhoto(image: String): Result<Uuid> {
         return try {
             val response = authSource.uploadPhoto(image)
-            Result.success(PhotoUUID(response.photoId))
+            Result.success(Uuid.parse(response.photoId))
         } catch (e: Exception) {
             Result.failure(e)
         }

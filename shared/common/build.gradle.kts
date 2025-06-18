@@ -86,9 +86,9 @@ kotlin {
 
 android {
     namespace = "ru.sangel.zaya.common"
-    compileSdk = 34
+    compileSdk = libs.versions.targetSdk.get().toInt()
     defaultConfig {
-        minSdk = 26
+        minSdk = libs.versions.minSdk.get().toInt()
     }
 
     compileOptions {
@@ -100,10 +100,13 @@ android {
 dependencies {
     implementation(libs.firebase.messaging)
     implementation(libs.firebase.config)
-    add("kspCommonMainMetadata", "de.jensklingenberg.ktorfit:ktorfit-ksp:1.13.0")
-    add("ksp", "de.jensklingenberg.ktorfit:ktorfit-ksp:1.13.0")
-
+    add("kspCommonMainMetadata", libs.ktorfit.ksp)
+    add("kspAndroid", libs.ktorfit.ksp)
     add("kspAndroid", libs.androidx.room.compiler)
+}
+
+tasks.matching { it.name == "kspDebugKotlinAndroid" }.configureEach {
+    dependsOn(tasks.named("kspCommonMainKotlinMetadata"))
 }
 
 room {

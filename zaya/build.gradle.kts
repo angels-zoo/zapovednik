@@ -24,7 +24,7 @@ android {
     compileSdk = libs.versions.targetSdk.get().toInt()
     defaultConfig {
         applicationId = "ru.sangel.zaya"
-        minSdk = 26
+        minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = getVersionCode()
         versionName = getVersionName()
