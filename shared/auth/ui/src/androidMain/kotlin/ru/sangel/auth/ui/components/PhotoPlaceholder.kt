@@ -1,6 +1,5 @@
 package ru.sangel.auth.ui.components
 
-import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.border
@@ -38,7 +37,7 @@ import ru.sangel.common.ui.theme.SangelTheme
 @Composable
 fun PhotoPlaceholder(
     onPhotoSaved: () -> Unit,
-    setUserImage: (Uri) -> Boolean,
+    setUserImage: (String) -> Boolean,
     getUserImageFilePath: suspend () -> String?
 ) {
     var imageFilePath by remember { mutableStateOf<String?>(null) }
@@ -48,7 +47,7 @@ fun PhotoPlaceholder(
         onResult = { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
 
-            val isSaveSuccessful = setUserImage(uri)
+            val isSaveSuccessful = setUserImage(uri.toString())
 
             if (isSaveSuccessful) {
                 scope.launch {

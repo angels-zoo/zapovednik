@@ -1,11 +1,13 @@
 package ru.sangel.zaya.data.map.source
 
-import com.yandex.mapkit.geometry.Point
 import ru.sangel.zaya.data.map.entities.EventStatusDto
 import ru.sangel.zaya.data.map.entities.EventsDto
 import ru.sangel.zaya.data.map.entities.LocationEntity
+import ru.sangel.zaya.util.currentTimeMillis
 
 class StubMapSource : MapSource {
+
+    private data class Point(val latitude: Double, val longitude: Double)
 
     private val eventIds = listOf("event1", "event2")
     private val initialPositions = mapOf(
@@ -13,14 +15,14 @@ class StubMapSource : MapSource {
         "event2" to Point(59.998, 59.998)  // South-West
     )
 
-    private val startTime = System.currentTimeMillis()
+    private val startTime = currentTimeMillis()
 
     override suspend fun observeHelp(myLocation: LocationEntity): EventsDto {
         return EventsDto(eventIds)
     }
 
     override suspend fun getEventStatus(eventId: String): EventStatusDto {
-        val now = System.currentTimeMillis()
+        val now = currentTimeMillis()
         val elapsed = now - startTime
 
         val original = initialPositions[eventId] ?: Point(60.0, 60.0)

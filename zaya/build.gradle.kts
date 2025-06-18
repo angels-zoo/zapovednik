@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.googleFirebaseCrashlytics)
     alias(libs.plugins.googleFirebaseFirebasePerf)
+    alias(libs.plugins.composeCompiler)
 }
 
 fun getVersionCode() : Int {
@@ -23,21 +24,15 @@ android {
     compileSdk = libs.versions.targetSdk.get().toInt()
     defaultConfig {
         applicationId = "ru.sangel.zaya"
-        minSdk = 26
+        minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = getVersionCode()
         versionName = getVersionName()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures {
-        compose = true
         buildConfig = true
         viewBinding = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion =
-            libs.versions.compose.compiler
-                .get()
     }
     packaging {
         resources {

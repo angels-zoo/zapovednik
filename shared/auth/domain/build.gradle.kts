@@ -15,10 +15,15 @@ kotlin {
 
     androidTarget()
 
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
+
     sourceSets {
         androidMain.dependencies {
             implementation(libs.koin.android)
             implementation(libs.jetbrains.kotlinx.coroutines.android)
+            implementation(libs.koin.logger.slf4j)
         }
 
         commonMain.dependencies {
@@ -27,7 +32,6 @@ kotlin {
             implementation(libs.androidx.datastore.preferences.core)
 
             implementation(libs.koin.core)
-            implementation(libs.koin.logger.slf4j)
 
             implementation(libs.ktorfit.lib)
             implementation(libs.ktor.client.logging)
@@ -45,14 +49,16 @@ kotlin {
 
 
 dependencies {
-    add("kspCommonMainMetadata", "de.jensklingenberg.ktorfit:ktorfit-ksp:1.13.0")
-    add("kspAndroid", "de.jensklingenberg.ktorfit:ktorfit-ksp:1.13.0")
-
+    add("kspCommonMainMetadata", libs.ktorfit.ksp)
+    add("kspAndroid", libs.ktorfit.ksp)
     add("kspAndroid", libs.androidx.room.compiler)
+}
+
+tasks.matching { it.name == "kspDebugKotlinAndroid" }.configureEach {
+    dependsOn(tasks.named("kspCommonMainKotlinMetadata"))
 }
 
 android {
     namespace = "ru.sangel.auth.domain"
     compileSdk = libs.versions.targetSdk.get().toInt()
-
 }

@@ -15,14 +15,14 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import org.junit.After
-import org.junit.Before
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 import ru.sangel.zaya.data.device.DeviceRepository
 import ru.sangel.zaya.presentation.components.main.device.connect.DefaultConnectDeviceComponent
 import ru.sangel.zaya.presentation.entities.ConnectDeviceEntity
 import kotlin.coroutines.CoroutineContext
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -39,12 +39,12 @@ class DefaultConnectDeviceComponentTest {
         componentContext = DefaultComponentContext(LifecycleRegistry())
     )
 
-    @Before
+    @BeforeTest
     fun setUp() {
         Dispatchers.setMain(StandardTestDispatcher(TestCoroutineScheduler()))
     }
 
-    @After
+    @AfterTest
     fun tearDown() {
         Dispatchers.resetMain()
     }

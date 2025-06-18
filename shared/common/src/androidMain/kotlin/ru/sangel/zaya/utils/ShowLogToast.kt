@@ -1,4 +1,4 @@
-package ru.sangel.zaya.presentation.utils
+package ru.sangel.zaya.utils
 
 import android.content.Context
 import android.os.Handler

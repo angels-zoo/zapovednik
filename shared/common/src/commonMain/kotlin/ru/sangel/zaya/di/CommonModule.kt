@@ -3,6 +3,7 @@ package ru.sangel.zaya.di
 import org.koin.dsl.module
 import ru.sangel.zaya.di.common.apiModule
 import ru.sangel.zaya.di.common.ktorfitModule
+import ru.sangel.zaya.di.common.platformModule
 import ru.sangel.zaya.di.common.repoModule
 import ru.sangel.zaya.di.common.settingsModule
 import ru.sangel.zaya.di.common.sourceModule
@@ -17,5 +18,6 @@ fun commonModule() =
 //            stubSourceModule,
             apiModule,
             repoModule,
+            platformModule
         )
     }

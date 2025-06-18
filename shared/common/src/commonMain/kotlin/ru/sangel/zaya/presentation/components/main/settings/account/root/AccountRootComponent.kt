@@ -1,13 +1,12 @@
 package ru.sangel.zaya.presentation.components.main.settings.account.root
 
-import android.net.Uri
 import com.arkivanov.decompose.value.Value
 
 interface AccountRootComponent {
 
     val model: Value<Model>
 
-    fun setUserImageUri(uri: Uri)
+    fun setUserImageUri(uri: String)
     fun navigateToPassportData()
     fun navigateToPaymentData()
     fun navigateToContacts()

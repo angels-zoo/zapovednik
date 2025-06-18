@@ -1,6 +1,5 @@
 package ru.sangel.auth.ui
 
-import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -202,7 +201,7 @@ private class PreviewSignUpComponent : SignUpComponent {
 
     override fun signUp() {}
     override fun onBack() {}
-    override fun setUserImage(uri: Uri): Boolean {
+    override fun setUserImage(uri: String): Boolean {
         TODO("Not yet implemented")
     }
 

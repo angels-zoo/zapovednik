@@ -1,6 +1,5 @@
 package ru.sangel.auth.ui.signUp
 
-import android.net.Uri
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.slot.ChildSlot
 import com.arkivanov.decompose.router.slot.SlotNavigation
@@ -118,7 +117,7 @@ class DefaultSignUpComponent(
         onBack.invoke()
     }
 
-    override fun setUserImage(uri: Uri): Boolean {
+    override fun setUserImage(uri: String): Boolean {
         return userRepo.setUserImage(uri)
     }
 

@@ -5,7 +5,6 @@ import com.yandex.mapkit.geometry.Point
 import com.yandex.mapkit.map.CircleMapObject
 import com.yandex.mapkit.map.MapObject
 import com.yandex.mapkit.map.PlacemarkMapObject
-import ru.sangel.zaya.domain.map.MapMarkers
 
 class MapMarkersImpl : MapMarkers {
 
