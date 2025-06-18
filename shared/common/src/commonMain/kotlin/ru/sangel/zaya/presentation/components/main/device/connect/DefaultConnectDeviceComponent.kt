@@ -55,7 +55,7 @@ class DefaultConnectDeviceComponent(
     private suspend fun addToList(advertisement: Advertisement) {
         if (deviceRepository.getDeviceFromDb(advertisement.identifier.toString()) != null) return
 
-        if (model.value.list.find { it.id == advertisement.identifier } == null) {
+        if (model.value.list.find { it.id == advertisement.identifier.toString() } == null) {
             withContext(Dispatchers.Main) {
                 _model.update {
                     ConnectDeviceComponent.Model(
