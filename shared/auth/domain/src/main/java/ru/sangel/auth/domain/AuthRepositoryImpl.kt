@@ -73,7 +73,7 @@ class AuthRepositoryImpl(
         surname: String,
         patronymic: String?,
         phone: String,
-        email: String?,
+        login: String,
     ): Result<ru.sangel.auth.contract.AuthTokens> {
         return try {
             val response = authSource.registration(
@@ -82,7 +82,7 @@ class AuthRepositoryImpl(
                 surname,
                 patronymic,
                 phone,
-                email,
+                login,
             )
 
             val accessToken = response.accessToken ?: throw AuthException()

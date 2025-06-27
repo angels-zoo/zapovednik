@@ -1,6 +1,5 @@
 package ru.sangel.auth.domain
 
-import ru.sangel.auth.contract.CheckCodeResponseEntity
 import ru.sangel.auth.domain.entities.GetAccessTokenResponseEntity
 import ru.sangel.auth.domain.entities.RegistrationResponseEntity
 import ru.sangel.auth.domain.entities.UploadPhotoResponseEntity
@@ -25,7 +24,7 @@ interface AuthSource {
         surname: String,
         patronymic: String?,
         phone: String,
-        email: String?,
+        login: String,
     ): RegistrationResponseEntity
 
     suspend fun updateCode(

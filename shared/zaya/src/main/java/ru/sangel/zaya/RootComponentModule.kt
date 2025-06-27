@@ -5,12 +5,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import org.koin.dsl.module
-import ru.sangel.auth.domain.di.authDomainModule
+import ru.sangel.auth.domain.zaya.di.zayaAuthModule
 import ru.sangel.zaya.data.settings.AppPrefs
 import ru.sangel.zaya.di.commonModule
 import ru.sangel.zaya.di.platformModule
 
-val rootComponentModule = commonModule() + authDomainModule + platformModule + module {
+val rootComponentModule = commonModule() + zayaAuthModule + platformModule + module {
     single {
         DefaultRootComponent(it.get(), it.get())
     }
