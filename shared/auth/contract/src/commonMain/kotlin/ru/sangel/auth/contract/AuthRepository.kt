@@ -12,13 +12,16 @@ interface AuthRepository {
     @OptIn(ExperimentalUuidApi::class)
     suspend fun uploadPhoto(image: String): Result<Uuid>
 
+    /**
+     * @param login Для zaya: email, для wolfpack: organizationCode
+     */
     suspend fun registration(
         registrationToken: String,
         name: String,
         surname: String,
         patronymic: String?,
         phone: String,
-        email: String?,
+        login: String
     ): Result<AuthTokens>
 
     suspend fun updateCode(phone: String) : Result<Unit>

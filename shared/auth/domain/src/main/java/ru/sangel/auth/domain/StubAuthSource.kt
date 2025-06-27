@@ -23,7 +23,7 @@ class StubAuthSource : AuthSource {
         surname: String,
         patronymic: String?,
         phone: String,
-        email: String?,
+        login: String,
     ): RegistrationResponseEntity {
         return RegistrationResponseEntity("access_token", "refresh_token")
     }

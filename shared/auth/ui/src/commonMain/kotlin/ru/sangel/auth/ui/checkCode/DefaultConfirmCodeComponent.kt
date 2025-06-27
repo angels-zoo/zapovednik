@@ -7,7 +7,6 @@ import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnCreate
 import kotlinx.coroutines.Dispatchers
 import ru.sangel.auth.contract.AuthRepository
-import ru.sangel.auth.contract.CheckCodeResponseEntity
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.States
 import kotlin.concurrent.fixedRateTimer

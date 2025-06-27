@@ -84,11 +84,11 @@ class DefaultSignUpComponent(
 
                     val result = authRepository.registration(
                         registrationToken = registrationToken,
-                        email = model.value.email.text,
                         name = model.value.firstName.text,
                         surname = model.value.firstName.text,
                         patronymic = patronymic,
-                        phone = model.value.phone.text
+                        phone = model.value.phone.text,
+                        login = model.value.email.text,
                     )
                     result.fold(
                         onSuccess = { registration ->

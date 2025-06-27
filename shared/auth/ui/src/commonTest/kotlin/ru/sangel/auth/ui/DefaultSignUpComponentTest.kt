@@ -121,7 +121,7 @@ class DefaultSignUpComponentTest {
         )
         `when`(
             authRepository.registration(
-                email = email,
+                login = email,
                 name = "",
                 surname = "",
                 patronymic = null,

@@ -1,22 +1,24 @@
-package ru.sangel.auth.domain
+package ru.sangel.auth.domain.wolfpack
 
 import de.jensklingenberg.ktorfit.Ktorfit
-import ru.sangel.zaya.data.BaseKtorfitSource
+import ru.sangel.auth.contract.CheckCodeResponseEntity
+import ru.sangel.auth.domain.AuthSource
 import ru.sangel.auth.domain.entities.AuthPhoneRequestEntity
 import ru.sangel.auth.domain.entities.CheckCodeRequestEntity
-import ru.sangel.auth.contract.CheckCodeResponseEntity
 import ru.sangel.auth.domain.entities.GetAccessTokenRequestEntity
 import ru.sangel.auth.domain.entities.GetAccessTokenResponseEntity
-import ru.sangel.auth.domain.entities.RegistrationRequestEntity
 import ru.sangel.auth.domain.entities.RegistrationResponseEntity
 import ru.sangel.auth.domain.entities.UploadPhotoRequestEntity
 import ru.sangel.auth.domain.entities.UploadPhotoResponseEntity
+import ru.sangel.auth.domain.entities.WolfRegistrationRequestEntity
+import ru.sangel.zaya.data.BaseKtorfitSource
 
-class KtorfitAuthSource(
+
+class WolfKtorfitAuthSource(
     private val ktorfit: Ktorfit,
 ) : BaseKtorfitSource(),
     AuthSource {
-    private val authApi = ktorfit.createAuthApi()
+    private val authApi = ktorfit.createWolfAuthApi()
 
     override suspend fun authPhone(phone: String) =
         wrapKtorfitExceptions {
@@ -42,16 +44,16 @@ class KtorfitAuthSource(
         surname: String,
         patronymic: String?,
         phone: String,
-        email: String?,
+        login: String,
     ): RegistrationResponseEntity = wrapKtorfitExceptions {
         authApi.registration(
-            RegistrationRequestEntity(
+            WolfRegistrationRequestEntity(
                 registrationToken,
                 name,
                 surname,
                 patronymic,
                 phone,
-                email,
+                login,
             )
         )
     } as RegistrationResponseEntity

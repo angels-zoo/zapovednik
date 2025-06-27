@@ -1,14 +1,14 @@
-package ru.sangel.auth.domain.di
+package ru.sangel.auth.domain.wolfpack.di
 
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
 import ru.sangel.auth.contract.AuthRepository
-import ru.sangel.auth.domain.AuthRepositoryImpl
 import ru.sangel.auth.domain.AuthSource
-import ru.sangel.auth.domain.KtorfitAuthSource
+import ru.sangel.auth.domain.AuthRepositoryImpl
+import ru.sangel.auth.domain.wolfpack.WolfKtorfitAuthSource
 
-val authDomainModule = module {
+val wolfAuthModule = module {
     singleOf(::AuthRepositoryImpl) bind AuthRepository::class
-    singleOf(::KtorfitAuthSource) bind AuthSource::class
+    singleOf(::WolfKtorfitAuthSource) bind AuthSource::class
 }
