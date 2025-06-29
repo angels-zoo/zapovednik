@@ -33,7 +33,7 @@ android {
 }
 
 dependencies {
-    implementation(projects.common)
+    implementation(project(":shared:common-ui"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
