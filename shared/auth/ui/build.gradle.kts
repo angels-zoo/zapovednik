@@ -5,6 +5,7 @@ plugins {
     id("kotlin-parcelize")
     id("kotlinx-serialization")
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.jetbrainsCompose)
 }
 
 kotlin {
@@ -18,20 +19,21 @@ kotlin {
             dependencies {
                 implementation(project(":shared:auth:domain"))
                 implementation(project(":shared:common"))
-                implementation(project(":common"))
+                implementation(project(":shared:common-ui"))
+
+                implementation(compose.runtime)
+                implementation(compose.foundation)
+                implementation(compose.material3)
+                implementation(compose.ui)
+                implementation(compose.components.uiToolingPreview)
 
                 implementation(libs.decompose)
+                implementation(libs.decompose.extensions.compose)
+                implementation(libs.coil.compose)
             }
         }
         androidMain.dependencies {
-            implementation(libs.compose.ui)
-            implementation(libs.compose.ui.tooling.preview)
-            implementation(libs.compose.material3)
             implementation(libs.androidx.activity.compose)
-
-
-            implementation(libs.decompose.extensions.compose)
-            implementation(libs.coil.compose)
         }
 
         val commonTest by getting {

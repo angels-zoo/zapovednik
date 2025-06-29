@@ -61,7 +61,7 @@ android {
         implementation(projects.shared.common)
         implementation(projects.shared.zaya)
         implementation(projects.shared.auth.ui)
-        implementation(projects.common)
+        implementation(project(":shared:common-ui"))
         implementation(platform(libs.androidx.compose.bom))
 
         implementation(libs.compose.ui)
