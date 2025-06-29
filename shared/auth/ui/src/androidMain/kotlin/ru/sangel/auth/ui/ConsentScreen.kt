@@ -15,8 +15,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import ru.sangel.auth.ui.signUp.consents.ConsentTextComponent
-import ru.sangel.auth.ui.signUp.entities.Consent
+import ru.sangel.auth.ui.signUp.component.consents.ConsentTextComponent
+import ru.sangel.auth.ui.signUp.component.entities.Consent
 import ru.sangel.common.ui.theme.SangelTheme
 
 @Composable

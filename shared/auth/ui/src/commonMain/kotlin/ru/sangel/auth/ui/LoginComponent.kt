@@ -5,7 +5,7 @@ import com.arkivanov.decompose.value.Value
 import ru.sangel.auth.ui.checkCode.ConfirmCodeComponent
 import ru.sangel.auth.ui.onboarding.OnboardingComponent
 import ru.sangel.auth.ui.signIn.SignInComponent
-import ru.sangel.auth.ui.signUp.SignUpComponent
+import ru.sangel.auth.ui.signUp.component.SignUpComponent
 
 interface LoginComponent {
     val stack: Value<ChildStack<*, Child>>

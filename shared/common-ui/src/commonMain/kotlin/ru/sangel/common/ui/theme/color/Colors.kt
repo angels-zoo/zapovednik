@@ -23,6 +23,9 @@ object FigmaColors {
     val major_white = Color(0xFFFFFFFF)
     val major_yellow = Color(0xFFFDAA33)
     val major_brown = Color(0xFFDF723D)
+    val fills_Quaternary = Color(0X14787880)
+    val labels_tertiary = Color(0x4D3C3C43)
+    val labels_secondary = Color(0x993C3C43)
 }
 
 @Immutable
@@ -41,7 +44,10 @@ data class ExtendedColors(
     val majorGreen: Color,
     val majorWhite: Color,
     val majorYellow: Color,
-    val majorBrown: Color
+    val majorBrown: Color,
+    val fillsQuaternary: Color,
+    val labelsTertiary: Color,
+    val labelsSecondary: Color
 )
 
 val LocalExtendedColors = staticCompositionLocalOf<ExtendedColors> {
@@ -66,7 +72,10 @@ fun sangelDefaultThemeExtendedColors(
     majorGreen = FigmaColors.major_green,
     majorWhite = FigmaColors.major_white,
     majorYellow = FigmaColors.major_yellow,
-    majorBrown = FigmaColors.major_brown
+    majorBrown = FigmaColors.major_brown,
+    fillsQuaternary = FigmaColors.fills_Quaternary,
+    labelsTertiary = FigmaColors.labels_tertiary,
+    labelsSecondary = FigmaColors.labels_secondary,
 )
 
 val sangelLightColorScheme = lightColorScheme(

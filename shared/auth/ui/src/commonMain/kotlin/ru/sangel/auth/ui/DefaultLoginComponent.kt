@@ -9,12 +9,14 @@ import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.router.stack.replaceCurrent
 import com.arkivanov.decompose.value.Value
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.serialization.Serializable
 import ru.sangel.auth.contract.AuthRepository
 import ru.sangel.auth.ui.checkCode.DefaultConfirmCodeComponent
 import ru.sangel.auth.ui.onboarding.DefaultOnboardingComponent
 import ru.sangel.auth.ui.signIn.DefaultSignInComponent
-import ru.sangel.auth.ui.signUp.DefaultSignUpComponent
+import ru.sangel.auth.ui.signUp.component.DefaultSignUpComponent
+import ru.sangel.auth.ui.signUp.component.entities.PersonalInfo
 import ru.sangel.zaya.LOGIN_STACK
 import ru.sangel.zaya.data.firebase.FirebaseRepository
 import ru.sangel.zaya.data.users.user_local.UserLocalRepository
@@ -26,6 +28,7 @@ class DefaultLoginComponent(
     private val firebaseRepository: FirebaseRepository,
     private val userLocalRepository: UserLocalRepository,
     private val componentContext: ComponentContext,
+    private val signUpPersonalInfoTypes: List<PersonalInfo.InfoType>,
     private val toMain: () -> Unit,
     coroutineContext: CoroutineContext = Dispatchers.IO
 ) : LoginComponent, BaseComponent(componentContext, coroutineContext) {
@@ -68,6 +71,7 @@ class DefaultLoginComponent(
 
     private fun signUpComponent(phoneNumber: String, registrationToken: String) =
         DefaultSignUpComponent(
+            personalInfoTypes = signUpPersonalInfoTypes,
             phoneNumber = phoneNumber,
             authRepository = authRepository,
             componentContext = componentContext,
