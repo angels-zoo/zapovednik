@@ -10,4 +10,7 @@ object Validator {
 
     private const val PASSPORT_CODE_PATTERN = """^\d{3}-\d{3}$"""
     fun isValidPassportCode(string: String): Boolean = Regex(PASSPORT_CODE_PATTERN).matches(string)
+
+    private const val CODE_LENGTH = 7
+    fun isValidOrganizationCode(string: String) = string.length == CODE_LENGTH
 }

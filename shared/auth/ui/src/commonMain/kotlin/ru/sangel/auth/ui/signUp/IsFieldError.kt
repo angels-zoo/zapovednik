@@ -1,7 +1,7 @@
-package ru.sangel.auth.ui.components
+package ru.sangel.auth.ui.signUp
 
 import androidx.compose.runtime.Composable
-import ru.sangel.auth.ui.signUp.entities.PersonalInfo
+import ru.sangel.auth.ui.signUp.component.entities.PersonalInfo
 
 @Composable
 fun PersonalInfo.isFieldError(): Boolean = when (this.infoType) {

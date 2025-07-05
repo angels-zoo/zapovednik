@@ -11,10 +11,10 @@ import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import ru.sangel.auth.contract.AuthRepository
-import ru.sangel.auth.ui.signUp.entities.Consent
-import ru.sangel.auth.ui.signUp.entities.PersonalInfo
-import ru.sangel.auth.ui.signUp.entities.ModelSignUp
-import ru.sangel.auth.ui.signUp.DefaultSignUpComponent
+import ru.sangel.auth.ui.signUp.component.entities.Consent
+import ru.sangel.auth.ui.signUp.component.entities.PersonalInfo
+import ru.sangel.auth.ui.signUp.component.entities.ModelSignUp
+import ru.sangel.auth.ui.signUp.component.DefaultSignUpComponent
 import ru.sangel.zaya.data.users.user_local.UserLocalRepository
 import ru.sangel.zaya.presentation.entities.States
 import ru.sangel.zaya.presentation.utils.Validator
@@ -24,7 +24,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class DefaultSignUpComponentTest {
+class ZayaSignUpComponentTest {
 
     private val authRepository: AuthRepository = mock()
     private val userRepo: UserLocalRepository = mock()
@@ -32,7 +32,7 @@ class DefaultSignUpComponentTest {
     private val toMain: () -> Unit = mock()
 
     private fun buildTestComponent(
-        coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler())
+        coroutineContext: CoroutineContext = StandardTestDispatcher(TestCoroutineScheduler()),
     ) = DefaultSignUpComponent(
         componentContext = DefaultComponentContext(LifecycleRegistry()),
         coroutineContext = coroutineContext,
@@ -41,7 +41,8 @@ class DefaultSignUpComponentTest {
         toMain = toMain,
         onBack = onBack,
         userRepo = userRepo,
-        registrationToken = ""
+        registrationToken = "",
+        personalInfoTypes = PersonalInfo.getZayaInfoTypes()
     )
 
     @Test
@@ -55,7 +56,10 @@ class DefaultSignUpComponentTest {
                 text = name
             )
         )
-        assertEquals(name, component.model.value.firstName.text)
+        assertEquals(
+            name,
+            component.model.value.personalInfos.first { it.infoType == PersonalInfo.InfoType.FIRST_NAME }.text
+        )
     }
 
     @Test
@@ -69,7 +73,10 @@ class DefaultSignUpComponentTest {
                 text = phone
             )
         )
-        assertEquals(phone, component.model.value.phone.text)
+        assertEquals(
+            phone,
+            component.model.value.personalInfos.first { it.infoType == PersonalInfo.InfoType.PHONE }.text
+        )
     }
 
     @Test
@@ -84,7 +91,10 @@ class DefaultSignUpComponentTest {
             )
         )
 
-        assertEquals(name, component.model.value.email.text)
+        assertEquals(
+            name,
+            component.model.value.personalInfos.first { it.infoType == PersonalInfo.InfoType.EMAIL }.text
+        )
     }
 
     @Test
@@ -171,11 +181,7 @@ class DefaultSignUpComponentTest {
 
         val model = ModelSignUp(
             isPhotoLoaded = true,
-            lastName = correctLastName,
-            firstName = correctFirstName,
-            middleName = correctMiddleName,
-            phone = correctPhone,
-            email = correctEmail,
+            personalInfos = listOf(correctEmail, correctPhone, correctLastName, correctMiddleName, correctFirstName),
             consents = Consent.ConsentType.entries.map {
                 Consent(
                     consentType = it,

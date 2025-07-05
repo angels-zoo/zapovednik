@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,6 +34,7 @@ import ru.sangel.auth.ui.components.HandleSnackbarControllerEvents
 import ru.sangel.auth.ui.components.LoginImage
 import ru.sangel.auth.ui.components.OnboardingFirstCard
 import ru.sangel.auth.ui.components.rememberSangelSwipeToDismissBoxState
+import ru.sangel.auth.ui.signUp.SignUpScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -103,7 +105,7 @@ fun LoginContainer(loginComponent: LoginComponent) {
                     is LoginComponent.Child.ConfirmCode -> ConfirmCodeScreen(component = config.confirmCodeComponent)
                     is LoginComponent.Child.SignUp -> SignUpScreen(
                         component = config.signUpComponent,
-                        paddingValues = paddingValues
+                        modifier = Modifier.padding(paddingValues)
                     )
                 }
             }

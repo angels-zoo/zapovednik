@@ -73,8 +73,6 @@ class FirebaseRepositoryImpl : FirebaseRepository, KoinComponent {
         return Firebase.remoteConfig.getString(INCOMING_EMERGENCY_NUMBER)
     }
 
-    override fun getMessagingToken(): Task<String> = Firebase.messaging.token
-
     private suspend fun setEmergencyNumber() {
         val value = Firebase.remoteConfig.getString(EMERGENCY_NUMBER)
         appPrefs.setValue(AppPrefs.EMERGENCY_PHONE_NUMBER, value)

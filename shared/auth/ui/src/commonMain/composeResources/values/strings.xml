@@ -1,0 +1,35 @@
+<resources>
+    <string name="enter_sangel">Вход SANGEL</string>
+    <string name="enter">Войти</string>
+    <string name="enter_code">Введите код из SMS:</string>
+    <string name="code_has_been_sent_to_number">На номер %1$s был отправлен код-подтвержение.</string>
+    <string name="get_new_code_in">Получить новый код через</string>
+    <string name="get_new_code">Получить новый код.</string>
+
+    <string name="user_agreement_title">Пользовательское соглашение</string>
+    <string name="user_agreement">Полный текст пользовательского соглашения: TODO()</string>
+
+    <string name="rules_of_device_title">Правила пользования устройством</string>
+    <string name="rules_of_device">Полный текст правил пользования устройством: TODO()</string>
+    <string name="start">НАЧАТЬ</string>
+    <string name="load_photo">Добавьте фото</string>
+    <string name="explain_photo_request">Это необходимо, чтобы в случае угрозы Вас могли идентифицировать для оказания помощи.</string>
+    <string name="personal_data">Согласен на обработку персональных данных</string>
+    <string name="name_error_text">Используйте кириллицу (А-Я)</string>
+    <string name="email_error_text">"Формат электронной почты — example@sangel.com "</string>
+    <string name="second_name">Фамилия</string>
+    <string name="middle_name">Отчество</string>
+    <string name="phone">Телефон</string>
+    <string name="e_mail">Электронная почта</string>
+    <string name="first_name">Имя</string>
+    <string name="back">Назад</string>
+    <string name="sign_up">Регистрация</string>
+    <string name="register">Зарегистрироваться</string>
+    <string name="next">Далее</string>
+    <string name="organization_code">Код организации частного охранного предприятия</string>
+    <string name="your_second_name">Ваша фамилия</string>
+    <string name="your_name">Ваше имя</string>
+    <string name="your_middle_name">Ваше отчество</string>
+    <string name="type_code">Введите код</string>
+
+</resources>

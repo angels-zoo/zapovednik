@@ -13,6 +13,9 @@ kotlin {
 
     androidTarget()
 
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
 
     sourceSets {
         val commonMain by getting {
@@ -26,17 +29,23 @@ kotlin {
                 implementation(compose.material3)
                 implementation(compose.ui)
                 implementation(compose.components.uiToolingPreview)
+                implementation(compose.components.resources)
+                implementation(libs.decompose.extensions.compose)
 
                 implementation(libs.decompose)
-                implementation(libs.decompose.extensions.compose)
                 implementation(libs.coil.compose)
+                api(libs.filekit.dialogs)
+                implementation(libs.filekit.dialogs.compose)
+                implementation(libs.filekit.coil)
+                implementation(libs.coil.compose)
+                implementation(libs.material.icons.core)
             }
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
         }
 
-        val commonTest by getting {
+        val androidUnitTest by getting {
             dependencies {
                 implementation(libs.kotlin.test)
                 implementation(libs.kotlinx.coroutines.test)
@@ -46,13 +55,6 @@ kotlin {
                 implementation(libs.mockito.core)
                 implementation(libs.mockito.kotlin)
             }
-        }
-        androidNativeTest.dependencies {
-            implementation(libs.kotlin.test)
-            implementation(libs.kotlinx.coroutines.test)
-            implementation(libs.koin.test.junit5)
-            implementation(libs.koin.test)
-            implementation(libs.koin.test.junit4)
         }
     }
 }

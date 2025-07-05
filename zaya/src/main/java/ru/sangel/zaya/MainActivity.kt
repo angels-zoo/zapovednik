@@ -11,6 +11,8 @@ import com.yandex.mapkit.location.Location
 import com.yandex.mapkit.location.LocationListener
 import com.yandex.mapkit.location.LocationManager
 import com.yandex.mapkit.location.LocationStatus
+import io.github.vinceglb.filekit.FileKit
+import io.github.vinceglb.filekit.dialogs.init
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -43,6 +45,7 @@ class MainActivity :
                 }
             enableEdgeToEdge()
             setContent {
+                FileKit.init(this@MainActivity)
                 SangelTheme {
                     RootScreen(component = rootComponent.value)
                 }
