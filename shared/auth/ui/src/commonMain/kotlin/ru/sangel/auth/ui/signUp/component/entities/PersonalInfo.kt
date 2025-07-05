@@ -1,4 +1,4 @@
-package ru.sangel.auth.ui.signUp.entities
+package ru.sangel.auth.ui.signUp.component.entities
 
 import ru.sangel.zaya.presentation.utils.Validator
 
@@ -27,6 +27,12 @@ data class PersonalInfo(
             else if (Validator.isValidRussianPhoneNumber(text)) Validity.VALID
             else Validity.INVALID
         }
+
+        InfoType.ORGANIZATION_CODE -> {
+            if (text.isBlank()) Validity.EMPTY
+            else if (text.length == 7) Validity.VALID
+            else Validity.INVALID
+        }
     }
 
     enum class Validity {
@@ -34,6 +40,17 @@ data class PersonalInfo(
     }
 
     enum class InfoType {
-        LAST_NAME, FIRST_NAME, MIDDLE_NAME, EMAIL, PHONE
+        LAST_NAME, FIRST_NAME, MIDDLE_NAME, EMAIL, ORGANIZATION_CODE, PHONE
+    }
+
+
+    companion object {
+        fun getZayaInfoTypes() = getDefaultInfoTypes() + InfoType.PHONE + InfoType.EMAIL
+
+        fun getWolfpackInfoTypes() = getDefaultInfoTypes() + InfoType.ORGANIZATION_CODE
+
+        private fun getDefaultInfoTypes() = listOf(
+            InfoType.LAST_NAME, InfoType.FIRST_NAME, InfoType.MIDDLE_NAME
+        )
     }
 }

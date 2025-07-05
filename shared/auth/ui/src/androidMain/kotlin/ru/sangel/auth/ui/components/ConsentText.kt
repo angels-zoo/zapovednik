@@ -10,7 +10,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import ru.sangel.auth.ui.R
-import ru.sangel.auth.ui.signUp.entities.Consent
+import ru.sangel.auth.ui.signUp.component.entities.Consent
 
 private const val TAG = "ConsentText"
 

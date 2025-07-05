@@ -1,4 +1,4 @@
-package ru.sangel.auth.ui.signUp.entities
+package ru.sangel.auth.ui.signUp.component.entities
 
 data class Consent(
     val consentType: ConsentType,

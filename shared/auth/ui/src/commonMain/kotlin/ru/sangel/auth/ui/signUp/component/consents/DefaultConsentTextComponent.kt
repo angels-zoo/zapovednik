@@ -1,8 +1,9 @@
-package ru.sangel.auth.ui.signUp.consents
+package ru.sangel.auth.ui.signUp.component.consents
 
 import com.arkivanov.decompose.ComponentContext
 import kotlinx.coroutines.Dispatchers
-import ru.sangel.auth.ui.signUp.entities.Consent
+import kotlinx.coroutines.IO
+import ru.sangel.auth.ui.signUp.component.entities.Consent
 import ru.sangel.zaya.presentation.components.BaseComponent
 import kotlin.coroutines.CoroutineContext
 
