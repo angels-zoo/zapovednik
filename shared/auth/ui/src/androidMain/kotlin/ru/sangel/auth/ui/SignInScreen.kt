@@ -16,11 +16,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import ru.sangel.auth.ui.components.SangelPhoneTextField
 import ru.sangel.auth.ui.signIn.SignInComponent
 import ru.sangel.common.ui.theme.SangelTheme
@@ -80,11 +80,7 @@ fun SignInScreen(component: SignInComponent) {
     }
 }
 
-@Preview(device = "id:Nexus One")
-@Preview(device = "id:Galaxy Nexus")
-@Preview(device = "id:Nexus 4")
-@Preview(device = "id:pixel_3a")
-@Preview(device = "id:pixel_fold")
+@Preview
 @Composable
 private fun SignInPreview() {
     SangelTheme {

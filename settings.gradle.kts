@@ -26,7 +26,8 @@ buildCache {
         url = uri("http://192.168.0.4/cache")
         isAllowUntrustedServer = true
         isAllowInsecureProtocol = true
-        isPush = System.getenv("IS_CI") != null
+        isPush = true
+        isEnabled = System.getenv("IS_CI") != null
     }
 }
 

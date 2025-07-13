@@ -28,11 +28,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import ru.sangel.auth.ui.checkCode.ConfirmCodeComponent
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.common.ui.theme.buttons.SangelButtonWideGreen
@@ -144,11 +144,7 @@ fun ConfirmCodeScreen(component: ConfirmCodeComponent) {
     }
 }
 
-@Preview(device = "id:pixel_3a")
-@Preview(device = "id:Nexus One")
-@Preview(device = "id:Galaxy Nexus")
-@Preview(device = "id:Nexus 4")
-@Preview(device = "id:pixel_fold")
+@Preview
 @Composable
 private fun SignInPreview() {
     SangelTheme {
