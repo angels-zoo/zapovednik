@@ -17,6 +17,8 @@ plugins {
 
     alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.jetbrainsCompose) apply false
+
+    alias(libs.plugins.cocoapods) apply false
 }
 
 buildscript {

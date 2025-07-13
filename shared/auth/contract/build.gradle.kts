@@ -1,19 +1,10 @@
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.sangel.multiplatform.library)
     kotlin("plugin.serialization")
     id("kotlin-parcelize")
     id("kotlinx-serialization")
 }
 kotlin {
-    jvmToolchain(libs.versions.jdk.get().toInt())
-
-    androidTarget()
-
-    iosX64()
-    iosArm64()
-    iosSimulatorArm64()
-
     sourceSets {
         commonMain.dependencies {
             implementation(libs.kotlinx.serialization.json)
@@ -23,11 +14,5 @@ kotlin {
 
 android {
     namespace = "ru.sangel.auth.contract"
-    compileSdk = libs.versions.targetSdk.get().toInt()
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
 }
 
