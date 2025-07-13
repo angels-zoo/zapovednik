@@ -45,7 +45,7 @@ dependencies {
     add("kspAndroid", libs.androidx.room.compiler)
 }
 
-tasks.matching { it.name == "kspDebugKotlinAndroid" }.configureEach {
+tasks.matching { it.name == "kspDebugKotlinAndroid" || it.name == "kspReleaseKotlinAndroid" }.configureEach {
     dependsOn(tasks.named("kspCommonMainKotlinMetadata"))
 }
 
