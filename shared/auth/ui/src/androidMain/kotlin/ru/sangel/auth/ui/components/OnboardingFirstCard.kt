@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import ru.sangel.auth.ui.R
 import ru.sangel.common.ui.theme.SangelTheme
 
@@ -28,7 +28,7 @@ fun OnboardingFirstCard(
     )
 }
 
-@Preview(backgroundColor = 0xFFF1C064, showBackground = true)
+@Preview
 @Composable
 private fun PreviewOnboardingFirstCard() {
     SangelTheme {
