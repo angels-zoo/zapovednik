@@ -8,10 +8,11 @@ import com.arkivanov.essenty.lifecycle.doOnCreate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import ru.sangel.auth.contract.AuthRepository
+import ru.sangel.auth.ui.timer
 import ru.sangel.zaya.presentation.components.BaseComponent
 import ru.sangel.zaya.presentation.entities.States
-import kotlin.concurrent.fixedRateTimer
 import kotlin.coroutines.CoroutineContext
+import kotlin.time.Duration.Companion.seconds
 
 class DefaultConfirmCodeComponent(
     private val authRepository: AuthRepository,
@@ -82,15 +83,15 @@ class DefaultConfirmCodeComponent(
     }
 
     private fun startTimer() {
-//        fixedRateTimer(period = 1.seconds.inWholeMilliseconds) {
-//            _model.update {
-//                val newSeconds = (it.secondsLeft - 1)
-//                    .coerceIn(0..ConfirmCodeComponent.Model.Companion.TIME_BETWEEN_CODES_SECONDS)
-//                if (newSeconds == 0) this.cancel()
-//                it.copy(
-//                    secondsLeft = newSeconds
-//                )
-//            }
-//        }
+        timer(period = 1.seconds.inWholeMilliseconds) {
+            _model.update {
+                val newSeconds = (it.secondsLeft - 1)
+                    .coerceIn(0..ConfirmCodeComponent.Model.Companion.TIME_BETWEEN_CODES_SECONDS)
+                it.copy(
+                    secondsLeft = newSeconds
+                )
+            }
+            return@timer _model.value.secondsLeft == 0
+        }
     }
 }
