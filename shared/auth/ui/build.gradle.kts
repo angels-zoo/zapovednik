@@ -1,6 +1,5 @@
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.sangel.multiplatform.library)
     kotlin("plugin.serialization")
     id("kotlin-parcelize")
     id("kotlinx-serialization")
@@ -9,14 +8,6 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(libs.versions.jdk.get().toInt())
-
-    androidTarget()
-
-    iosX64()
-    iosArm64()
-    iosSimulatorArm64()
-
     sourceSets {
         val commonMain by getting {
             dependencies {
@@ -61,11 +52,6 @@ kotlin {
 
 android {
     namespace = "ru.sangel.auth.ui"
-    compileSdk = libs.versions.targetSdk.get().toInt()
-
-    defaultConfig {
-        minSdk = libs.versions.minSdk.get().toInt()
-    }
 
     dependencies {
         implementation(platform(libs.androidx.compose.bom))

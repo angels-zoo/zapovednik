@@ -3,42 +3,20 @@ plugins {
     id("com.google.devtools.ksp")
     alias(libs.plugins.googleGmsGoogleServices)
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.googleFirebaseCrashlytics)
     alias(libs.plugins.googleFirebaseFirebasePerf)
     alias(libs.plugins.composeCompiler)
-}
-
-fun getVersionCode() : Int {
-    val tag = System.getenv("CI_COMMIT_TAG")
-    val tagInts = tag?.replace(".", "")?.toIntOrNull() ?: return Int.MAX_VALUE
-    return tagInts
-}
-
-fun getVersionName() : String {
-    return System.getenv("CI_COMMIT_TAG") ?: "undefined"
+    alias(libs.plugins.sangel.android.application)
 }
 
 android {
     namespace = "ru.sangel.zaya"
-    compileSdk = libs.versions.targetSdk.get().toInt()
     defaultConfig {
         applicationId = "ru.sangel.zaya"
-        minSdk = libs.versions.minSdk.get().toInt()
-        targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = getVersionCode()
-        versionName = getVersionName()
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures {
         buildConfig = true
         viewBinding = true
-    }
-    packaging {
-        resources {
-            excludes += "/META-INF/"
-            excludes += "/META-INF/{AL2.0,LGPL2.1,LICENSE.md,LICENSE-notice.md}"
-        }
     }
     buildTypes {
         getByName("release") {
@@ -48,13 +26,6 @@ android {
 
             proguardFiles("proguard-rules.pro")
         }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = libs.versions.jdk.get()
     }
     dependencies {
         implementation(projects.shared.auth.domain)

@@ -31,7 +31,7 @@ include:
 
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
     inputs:
-      gradle-script: assembleDebug --stacktrace
+      gradle-script: assemble --stacktrace
       zaya-apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
       wolfpack-apk-path: wolfpack/build/outputs/apk/debug/wolfpack-debug.apk
       stage: build

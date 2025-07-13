@@ -1,6 +1,5 @@
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.sangel.multiplatform.library)
     kotlin("plugin.serialization")
     id("kotlin-parcelize")
     id("kotlinx-serialization")
@@ -11,14 +10,6 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(libs.versions.jdk.get().toInt())
-
-    androidTarget()
-
-    iosX64()
-    iosArm64()
-    iosSimulatorArm64()
-
     sourceSets {
         androidMain.dependencies {
             implementation(libs.koin.android)
@@ -60,5 +51,4 @@ tasks.matching { it.name == "kspDebugKotlinAndroid" }.configureEach {
 
 android {
     namespace = "ru.sangel.auth.domain"
-    compileSdk = libs.versions.targetSdk.get().toInt()
 }

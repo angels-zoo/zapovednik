@@ -1,5 +1,6 @@
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 pluginManagement {
+    includeBuild("plugins")
     repositories {
         google()
         gradlePluginPortal()
@@ -9,8 +10,23 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
-        google()
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
         mavenCentral()
+    }
+}
+
+buildCache {
+    remote<HttpBuildCache> {
+        url = uri("http://192.168.0.4/cache")
+        isAllowUntrustedServer = true
+        isAllowInsecureProtocol = true
+        isPush = System.getenv("IS_CI") != null
     }
 }
 
