@@ -1,4 +1,4 @@
-package ru.sangel.auth.ui.signIn
+package ru.sangel.auth.ui.signIn.component
 
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue

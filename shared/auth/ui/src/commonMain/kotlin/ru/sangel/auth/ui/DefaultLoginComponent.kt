@@ -12,9 +12,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.serialization.Serializable
 import ru.sangel.auth.contract.AuthRepository
-import ru.sangel.auth.ui.checkCode.DefaultConfirmCodeComponent
-import ru.sangel.auth.ui.onboarding.DefaultOnboardingComponent
-import ru.sangel.auth.ui.signIn.DefaultSignInComponent
+import ru.sangel.auth.ui.checkCode.component.DefaultConfirmCodeComponent
+import ru.sangel.auth.ui.onboarding.component.DefaultOnboardingComponent
+import ru.sangel.auth.ui.signIn.component.DefaultSignInComponent
 import ru.sangel.auth.ui.signUp.component.DefaultSignUpComponent
 import ru.sangel.auth.ui.signUp.component.entities.PersonalInfo
 import ru.sangel.zaya.LOGIN_STACK

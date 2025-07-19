@@ -11,6 +11,7 @@ import org.junit.After
 import org.junit.Before
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
+import ru.sangel.auth.ui.onboarding.component.DefaultOnboardingComponent
 import kotlin.test.Test
 
 class DefaultOnboardingComponentTest {

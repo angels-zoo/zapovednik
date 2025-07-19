@@ -1,4 +1,4 @@
-package ru.sangel.auth.ui.components
+package ru.sangel.auth.ui.signIn
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -18,9 +18,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import ru.sangel.auth.ui.signIn.SignInComponent
+import org.jetbrains.compose.resources.stringResource
+import ru.sangel.auth.ui.signIn.component.SignInComponent
+import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.common.ui.theme.keyboardOpenOrOpening
 import ru.sangel.common.ui.theme.text.SangelBasicTextField
+import sangel.shared.auth.ui.generated.resources.Res
+import sangel.shared.auth.ui.generated.resources.phone_num_example
 
 @Composable
 fun SangelPhoneTextField(
@@ -48,15 +52,13 @@ fun SangelPhoneTextField(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Start
             ) {
-                AnimatedVisibility(hasPrefixText) {
-                    Text(text = "Номер телефона | ")
-                }
-                Text(text = "+7 ")
-                AnimatedVisibility(
-                    visible = !hasPrefixText,
-                    enter = fadeIn(),
-                    exit = fadeOut()
-                ) {
+                if (hasPrefixText) {
+                    Text(
+                        text = stringResource(Res.string.phone_num_example),
+                        color = SangelTheme.colors.minorGrey
+                    )
+                } else {
+                    Text(text = "+7 ")
                     innerTextField()
                 }
             }
