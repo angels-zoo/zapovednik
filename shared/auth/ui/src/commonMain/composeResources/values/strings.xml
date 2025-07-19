@@ -1,10 +1,11 @@
 <resources>
     <string name="enter_sangel">Вход SANGEL</string>
     <string name="enter">Войти</string>
-    <string name="enter_code">Введите код из SMS:</string>
-    <string name="code_has_been_sent_to_number">На номер %1$s был отправлен код-подтвержение.</string>
+    <string name="enter_code">Код подтверждения</string>
+    <string name="code_has_been_sent_to_number">Мы отправили код на номер</string>
     <string name="get_new_code_in">Получить новый код через</string>
     <string name="get_new_code">Получить новый код.</string>
+    <string name="phone_num_example">+7 (999) 999 99 99</string>
 
     <string name="user_agreement_title">Пользовательское соглашение</string>
     <string name="user_agreement">Полный текст пользовательского соглашения: TODO()</string>
@@ -31,5 +32,14 @@
     <string name="your_name">Ваше имя</string>
     <string name="your_middle_name">Ваше отчество</string>
     <string name="type_code">Введите код</string>
+
+    <string name="sign_in">Вход</string>
+    <string name="do_not_get_code">Не получили код?</string>
+    <string name="resend_code">Отправить повторно</string>
+    <string name="agreement_prefix">Используя приложение, вы соглашаетесь с </string>
+    <string name="privacy_policy">Политикой конфиденциальности</string>
+    <string name="terms_of_use">Правилами использования</string>
+    <string name="enter_your_phone_number">Введите свой номер телефона</string>
+    <string name="verification">Верификация</string>
 
 </resources>

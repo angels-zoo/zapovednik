@@ -7,14 +7,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.unit.dp
-import ru.sangel.auth.ui.R
+import sangel.shared.auth.ui.generated.resources.Res
+import sangel.shared.auth.ui.generated.resources.ic_login_background
+
 
 @Composable
 fun LoginImage(modifier: Modifier = Modifier) {
     Image(
-        painter = painterResource(id = R.drawable.ic_login_background),
+        painter = painterResource(Res.drawable.ic_login_background),
         contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = modifier

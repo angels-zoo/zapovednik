@@ -1,4 +1,4 @@
-package ru.sangel.auth.ui.checkCode
+package ru.sangel.auth.ui.checkCode.component
 
 import com.arkivanov.decompose.value.Value
 import ru.sangel.zaya.presentation.entities.States

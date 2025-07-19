@@ -15,6 +15,7 @@ import org.junit.Before
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import ru.sangel.auth.contract.AuthRepository
+import ru.sangel.auth.ui.checkCode.component.DefaultConfirmCodeComponent
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals

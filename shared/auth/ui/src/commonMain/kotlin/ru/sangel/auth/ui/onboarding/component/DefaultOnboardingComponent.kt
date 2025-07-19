@@ -1,4 +1,4 @@
-package ru.sangel.auth.ui.onboarding
+package ru.sangel.auth.ui.onboarding.component
 
 import com.arkivanov.decompose.ComponentContext
 

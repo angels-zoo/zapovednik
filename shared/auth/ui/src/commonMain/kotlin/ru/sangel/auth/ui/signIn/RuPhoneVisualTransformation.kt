@@ -1,4 +1,4 @@
-package ru.sangel.auth.ui.components
+package ru.sangel.auth.ui.signIn
 
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.OffsetMapping

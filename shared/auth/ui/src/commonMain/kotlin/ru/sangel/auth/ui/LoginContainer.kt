@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -24,16 +25,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.fade
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import ru.sangel.auth.ui.checkCode.ConfirmCodeScreen
 import ru.sangel.auth.ui.components.HandleSnackbarControllerEvents
-import ru.sangel.auth.ui.components.LoginImage
 import ru.sangel.auth.ui.components.OnboardingFirstCard
 import ru.sangel.auth.ui.components.rememberSangelSwipeToDismissBoxState
+import ru.sangel.auth.ui.onboarding.OnboardingScreen
+import ru.sangel.auth.ui.signIn.SignInScreen
 import ru.sangel.auth.ui.signUp.SignUpScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -75,13 +77,8 @@ fun LoginContainer(loginComponent: LoginComponent) {
             ) {
                 if (stack.active.instance is LoginComponent.Child.Onboarding) {
                     OnboardingFirstCard(paddingValues)
-                } else {
-                    LoginImage()
                 }
             }
-
-            val screenHeight = LocalConfiguration.current.screenHeightDp.dp +
-                    paddingValues.calculateTopPadding() + paddingValues.calculateBottomPadding()
 
             Children(
                 stack = loginComponent.stack,
@@ -90,11 +87,11 @@ fun LoginContainer(loginComponent: LoginComponent) {
                 },
                 modifier = Modifier
                     .animateContentSize(tween(400))
-                    .height(
-                        when (stack.active.instance) {
-                            is LoginComponent.Child.Onboarding -> 200.dp
-                            is LoginComponent.Child.SignUp -> screenHeight
-                            else -> 400.dp
+                    .then(
+                        if (stack.active.instance is LoginComponent.Child.Onboarding) {
+                            Modifier.height(200.dp)
+                        } else {
+                            Modifier.fillMaxHeight()
                         }
                     )
                     .background(MaterialTheme.colorScheme.background)
