@@ -6,6 +6,7 @@ import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 import ru.sangel.plugins.configureAndroidExtension
+import java.io.File
 import java.util.Properties
 
 class SangelAndroidApplication : Plugin<Project> {
@@ -50,6 +51,10 @@ class SangelAndroidApplication : Plugin<Project> {
                     }
                 }
 
+                testOptions {
+                    reportDir = rootDir.path + "/reports"
+                }
+
                 buildTypes {
                     release {
                         isMinifyEnabled = true
@@ -58,7 +63,6 @@ class SangelAndroidApplication : Plugin<Project> {
                         signingConfig = signingConfigs.getByName("release")
                     }
                 }
-
             }
         }
     }
