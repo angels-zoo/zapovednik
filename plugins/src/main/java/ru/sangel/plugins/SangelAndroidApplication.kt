@@ -55,6 +55,7 @@ class SangelAndroidApplication : Plugin<Project> {
                         isMinifyEnabled = true
                         isShrinkResources = true
                         proguardFiles("proguard-rules.pro")
+                        signingConfig = signingConfigs.getByName("release")
                     }
                 }
 
