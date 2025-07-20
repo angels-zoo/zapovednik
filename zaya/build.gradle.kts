@@ -18,15 +18,7 @@ android {
         buildConfig = true
         viewBinding = true
     }
-    buildTypes {
-        getByName("release") {
-            isMinifyEnabled = false
 
-            isShrinkResources = false
-
-            proguardFiles("proguard-rules.pro")
-        }
-    }
     dependencies {
         implementation(projects.shared.auth.domain)
         implementation(projects.shared.common)
