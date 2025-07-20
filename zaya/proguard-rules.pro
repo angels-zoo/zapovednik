@@ -5,3 +5,4 @@
 -dontwarn androidx.car.app.SurfaceCallback
 -dontwarn androidx.car.app.SurfaceContainer
 -dontwarn org.slf4j.impl.StaticLoggerBinder
+-dontobfuscate
