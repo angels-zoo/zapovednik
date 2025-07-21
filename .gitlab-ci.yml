@@ -23,8 +23,6 @@ include:
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
     inputs:
       gradle-script: testDebugUnitTest --stacktrace
-      zaya-apk-path: $CI_PROJECT_DIR/zaya/build/outputs/
-      wolfpack-apk-path: $CI_PROJECT_DIR/wolfpack/build/outputs/
       stage: test
     rules:
       - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
@@ -32,23 +30,18 @@ include:
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
     inputs:
       gradle-script: assemble --stacktrace
-      zaya-apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
-      wolfpack-apk-path: wolfpack/build/outputs/apk/debug/wolfpack-debug.apk
       stage: build
     rules:
       - if: $CI_COMMIT_TAG
 
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/create-release@$CI_DEFAULT_BRANCH
     inputs:
-      zaya-apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
-      wolfpack-apk-path: wolfpack/build/outputs/apk/debug/wolfpack-debug.apk
       stage: deploy
     rules:
       - if: $CI_COMMIT_TAG
+
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release@$CI_DEFAULT_BRANCH
     inputs:
-      zaya-apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
-      wolfpack-apk-path: wolfpack/build/outputs/apk/debug/wolfpack-debug.apk
       stage: deploy
     rules:
       - if: $CI_COMMIT_TAG
