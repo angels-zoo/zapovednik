@@ -19,7 +19,7 @@ kotlin {
 
         commonMain.dependencies {
             api(project(":shared:auth:contract"))
-            implementation(project(":shared:common"))
+            implementation(project(":shared:core"))
             implementation(libs.androidx.datastore.preferences.core)
 
             implementation(libs.koin.core)

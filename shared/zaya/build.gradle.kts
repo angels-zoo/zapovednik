@@ -14,7 +14,7 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":shared:auth:domain"))
             implementation(project(":shared:auth:ui"))
-            implementation(project(":shared:common"))
+            implementation(project(":shared:core"))
 
             implementation(libs.decompose)
             implementation(libs.koin.core)

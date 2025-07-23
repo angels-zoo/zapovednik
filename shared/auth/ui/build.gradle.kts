@@ -12,8 +12,8 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 implementation(project(":shared:auth:domain"))
-                implementation(project(":shared:common"))
-                implementation(project(":shared:common-ui"))
+                implementation(project(":shared:core"))
+                implementation(project(":shared:core-ui"))
 
                 implementation(compose.runtime)
                 implementation(compose.foundation)
