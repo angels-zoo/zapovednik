@@ -1,25 +1,43 @@
 package ru.sangel.wolfpack
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.fragment.app.FragmentActivity
+import com.arkivanov.decompose.defaultComponentContext
+import io.github.vinceglb.filekit.FileKit
+import io.github.vinceglb.filekit.dialogs.init
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import ru.sangel.common.ui.theme.SangelTheme
+import org.koin.android.ext.android.get
+import org.koin.android.ext.android.getKoin
+import ru.sangel.wolfpack.ui.root.RootScreen
+import org.koin.core.parameter.parametersOf
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            SangelTheme {
 
+        CoroutineScope(Dispatchers.Main).launch {
+            val startScreen = (get() as Deferred<DefaultRootComponent.TopConfig>).await()
+
+            val rootComponent =
+                getKoin().inject<DefaultRootComponent> {
+                    parametersOf(
+                        defaultComponentContext(),
+                        startScreen,
+                    )
+                }
+
+            enableEdgeToEdge()
+            setContent {
+                FileKit.init(this@MainActivity)
+                SangelTheme {
+                    RootScreen(component = rootComponent.value)
+                }
             }
         }
     }

@@ -1,4 +1,7 @@
 plugins {
+    kotlin("plugin.serialization")
+    id("com.google.devtools.ksp")
+    alias(libs.plugins.androidApplication)
     alias(libs.plugins.sangel.android.application)
     alias(libs.plugins.composeCompiler)
 }
@@ -17,8 +20,19 @@ android {
 }
 
 dependencies {
+    implementation(projects.shared.wolfpack)
     implementation(projects.shared.wolfpackSettings)
-    implementation(project(":shared:core-ui"))
+    implementation(projects.shared.core)
+    implementation(projects.shared.coreUi)
+    implementation(projects.shared.auth.domain)
+    implementation(projects.shared.auth.ui)
+
+    implementation(libs.decompose)
+    implementation(libs.decompose.extensions.compose)
+
+    implementation(libs.koin.core)
+    implementation(libs.koin.androidx.compose)
+    implementation(libs.androidx.ui.viewbinding)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
