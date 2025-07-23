@@ -12,7 +12,7 @@ import org.koin.core.component.get
 import org.koin.core.component.inject
 import ru.sangel.zaya.EmergencyNumberNotFoundException
 import ru.sangel.zaya.LocationNotFoundException
-import ru.sangel.zaya.common.R
+import ru.sangel.zaya.core.R
 import ru.sangel.zaya.data.contacts.ContactsRepository
 import ru.sangel.zaya.data.map.source.LocationSource
 import ru.sangel.zaya.data.messages.source.NotificationsSource

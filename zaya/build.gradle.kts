@@ -20,13 +20,13 @@ android {
     }
 
     dependencies {
-        implementation(projects.shared.auth.domain)
-        implementation(projects.shared.common)
+        implementation(projects.shared.core)
+        implementation(projects.shared.coreUi)
         implementation(projects.shared.zaya)
+        implementation(projects.shared.auth.domain)
         implementation(projects.shared.auth.ui)
-        implementation(project(":shared:common-ui"))
-        implementation(platform(libs.androidx.compose.bom))
 
+        implementation(platform(libs.androidx.compose.bom))
         implementation(libs.compose.ui)
         implementation(libs.compose.ui.tooling.preview)
         implementation(libs.compose.material3)
@@ -35,11 +35,13 @@ android {
 
         implementation(libs.decompose)
         implementation(libs.decompose.extensions.compose)
+
         implementation(libs.lottie.compose)
         implementation(libs.coil.compose)
 
         implementation(libs.koin.core)
         implementation(libs.koin.androidx.compose)
+
         implementation(libs.androidx.ui.viewbinding)
 
         implementation(libs.maps.mobile)
@@ -48,8 +50,8 @@ android {
 
         implementation(libs.kable.core)
 
-        implementation(libs.kotlinx.coroutines.test)
 
+        implementation(libs.kotlinx.coroutines.test)
         implementation(libs.koin.test.junit5)
         implementation(libs.koin.test)
         implementation(libs.koin.test.junit4)

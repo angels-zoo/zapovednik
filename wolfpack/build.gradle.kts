@@ -18,7 +18,7 @@ android {
 
 dependencies {
     implementation(projects.shared.wolfpackSettings)
-    implementation(project(":shared:common-ui"))
+    implementation(project(":shared:core-ui"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

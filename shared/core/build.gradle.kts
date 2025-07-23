@@ -1,11 +1,10 @@
 plugins {
     alias(libs.plugins.sangel.multiplatform.library)
-    kotlin("plugin.serialization")
     id("kotlin-parcelize")
-    id("kotlinx-serialization")
+    alias(libs.plugins.kotlinx.serialization)
 
     alias(libs.plugins.ksp)
-    id("de.jensklingenberg.ktorfit")
+    alias(libs.plugins.ktorfit)
 
     alias(libs.plugins.room)
     alias(libs.plugins.googleGmsGoogleServices)
@@ -75,7 +74,7 @@ kotlin {
 }
 
 android {
-    namespace = "ru.sangel.zaya.common"
+    namespace = "ru.sangel.zaya.core"
 }
 
 dependencies {

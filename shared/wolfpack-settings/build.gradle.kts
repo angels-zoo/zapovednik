@@ -7,8 +7,8 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(project(":shared:common"))
-            implementation(project(":shared:common-ui"))
+            implementation(project(":shared:core"))
+            implementation(project(":shared:core-ui"))
 
             implementation(compose.runtime)
             implementation(compose.foundation)

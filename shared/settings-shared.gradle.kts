@@ -1,6 +1,6 @@
 include(":shared")
-include(":shared:common")
-include(":shared:common-ui")
+include(":shared:core")
+include(":shared:core-ui")
 include(":shared:zaya")
 include(":shared:wolfpack-settings")
 apply(from = "auth/settings-auth.gradle.kts")
