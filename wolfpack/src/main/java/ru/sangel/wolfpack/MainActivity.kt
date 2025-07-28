@@ -11,26 +11,26 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import ru.sangel.common.ui.theme.SangelTheme
 import org.koin.android.ext.android.get
 import org.koin.android.ext.android.getKoin
-import ru.sangel.wolfpack.ui.root.RootScreen
 import org.koin.core.parameter.parametersOf
+import presentation.components.root.DefaultRootComponent
+import ru.sangel.common.ui.theme.SangelTheme
+import ru.sangel.wolfpack.ui.root.RootScreen
 
 class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         CoroutineScope(Dispatchers.Main).launch {
-            val startScreen = (get() as Deferred<DefaultRootComponent.TopConfig>).await()
+            val startScreen = (get() as Deferred<DefaultRootComponent.Config>).await()
 
-            val rootComponent =
-                getKoin().inject<DefaultRootComponent> {
-                    parametersOf(
-                        defaultComponentContext(),
-                        startScreen,
-                    )
-                }
+            val rootComponent = getKoin().inject<DefaultRootComponent> {
+                parametersOf(
+                    defaultComponentContext(),
+                    startScreen,
+                )
+            }
 
             enableEdgeToEdge()
             setContent {

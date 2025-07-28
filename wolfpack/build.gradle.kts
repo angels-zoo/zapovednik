@@ -21,7 +21,7 @@ android {
 
 dependencies {
     implementation(projects.shared.wolfpack)
-    implementation(projects.shared.wolfpackSettings)
+    implementation(projects.shared.wolfpack)
     implementation(projects.shared.core)
     implementation(projects.shared.coreUi)
     implementation(projects.shared.auth.domain)
