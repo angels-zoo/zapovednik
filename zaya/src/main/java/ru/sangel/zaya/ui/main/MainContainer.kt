@@ -11,16 +11,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -36,18 +33,17 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.times
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.fade
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import ru.sangel.common.ui.theme.SangelTheme
 import ru.sangel.zaya.R
+import ru.sangel.zaya.presentation.components.main.MainComponent
 import ru.sangel.zaya.ui.main.device.ConnectDeviceScreen
 import ru.sangel.zaya.ui.main.device.SosScreen
 import ru.sangel.zaya.ui.main.map.MapScreen
 import ru.sangel.zaya.ui.settings.SettingsContainer
-import ru.sangel.zaya.presentation.components.main.MainComponent
 import kotlin.reflect.KClass
 
 @Composable
@@ -70,8 +66,8 @@ fun MainContainer(component: MainComponent) {
                 is MainComponent.Child.Settings -> SettingsContainer(config.component)
                 is MainComponent.Child.Map -> MapScreen(config.component)
                 is MainComponent.Child.AddDevice -> ConnectDeviceScreen(
-                    paddingValues,
-                    config.compmonent
+                    paddingValues = paddingValues,
+                    component = config.compmonent
                 )
             }
         }
